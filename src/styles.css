@@ -92,7 +92,8 @@
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.91 0.01 150);
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  /* Anel de foco com o mesmo tom do primário (contraste 7:1 com o fundo). */
+  --ring: oklch(0.43 0.065 165);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -248,8 +249,7 @@ button {
 .axis-tab:hover {
   color: var(--primary);
 }
-.axis-tab:focus-visible,
-.status-page button:focus-visible {
+.axis-tab:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
@@ -331,25 +331,6 @@ button {
   margin: 0;
   font-size: 11px;
   color: var(--muted-foreground);
-}
-.empty-state {
-  color: var(--muted-foreground);
-  font-size: 14px;
-}
-.status-page {
-  max-width: 900px;
-  margin: 80px auto;
-  padding: 24px;
-}
-.status-page h1 {
-  font-size: 20px;
-}
-.status-page button {
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--card);
-  padding: 10px 16px;
-  margin-top: 16px;
 }
 @media (max-width: 640px) {
   .dashboard {

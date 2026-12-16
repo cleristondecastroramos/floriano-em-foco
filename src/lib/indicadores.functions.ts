@@ -1,18 +1,19 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { lerEnvServidor } from "@/lib/env";
 
-// Public read-only client: no session and no privileged credentials.
+// Cliente público, só leitura: sem sessão e sem credenciais privilegiadas.
+// As políticas RLS de SELECT controlam o acesso.
 export const listarIndicadores = createServerFn({ method: "GET" }).handler(async () => {
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-  if (!url || !key) throw new Error("Configuração de dados indisponível.");
+  const { SUPABASE_URL: url, SUPABASE_PUBLISHABLE_KEY: key } = lerEnvServidor();
 
   const client = createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     global: {
       fetch: (input, init) => {
         const headers = new Headers(init?.headers);
+        // Chaves novas (sb_publishable_) não são JWT e não vão no cabeçalho Authorization.
         if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) {
           headers.delete("Authorization");
         }
@@ -28,6 +29,9 @@ export const listarIndicadores = createServerFn({ method: "GET" }).handler(async
     .order("ano", { ascending: false })
     .order("id");
 
-  if (error) throw new Error("Não foi possível carregar os indicadores.");
+  if (error) {
+    console.error("Falha ao consultar indicadores:", error.message);
+    throw new Error("Não foi possível carregar os indicadores.");
+  }
   return data;
 });

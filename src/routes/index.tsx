@@ -14,6 +14,7 @@ import {
   indicadoresQueryOptions,
   normalizarEixo,
 } from "@/lib/indicadores";
+import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados";
 
 const descricao = "Indicadores de saúde, educação e assistência social de Floriano-PI.";
 
@@ -30,25 +31,26 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  pendingComponent: () => <main className="status-page">Carregando indicadores…</main>,
+  pendingComponent: () => (
+    <main>
+      <EstadoCarregando mensagem="Carregando indicadores…" />
+    </main>
+  ),
   errorComponent: ErroIndicadores,
-  notFoundComponent: () => <main className="status-page">Página não encontrada.</main>,
   component: Index,
 });
 
 function ErroIndicadores({ reset }: ErrorComponentProps) {
   const router = useRouter();
   return (
-    <main className="status-page">
-      <h1>Não foi possível carregar os indicadores.</h1>
-      <button
-        onClick={() => {
+    <main>
+      <EstadoErro
+        titulo="Não foi possível carregar os indicadores"
+        aoTentarNovamente={() => {
           void router.invalidate();
           reset();
         }}
-      >
-        Tentar novamente
-      </button>
+      />
     </main>
   );
 }
@@ -122,7 +124,7 @@ function Index() {
               ))}
             </div>
             {filtrarIndicadores(indicadores, item.id).length === 0 && (
-              <p className="empty-state">Nenhum indicador disponível neste eixo.</p>
+              <EstadoVazio titulo="Nenhum indicador disponível neste eixo" />
             )}
           </Tabs.Content>
         ))}
