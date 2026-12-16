@@ -8,3 +8,6 @@ bun.lock
 routeTree.gen.ts
 src/integrations/supabase/
 drizzle/
+.vercel
+.tanstack
+.wrangler
