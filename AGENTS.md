@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the public dashboard in `src/routes/index.tsx` and its axis selection in URL search state so links and reloads retain the selected tab.
+- Keep indicator reads in `src/lib/indicadores.functions.ts` using a sessionless publishable-key client so public SELECT policies enforce access without authentication.
+- Keep indicator types, axis definitions and filtering in `src/lib/indicadores.ts` so presentation and tests share one small data contract.
