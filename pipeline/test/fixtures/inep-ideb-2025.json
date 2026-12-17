@@ -1,0 +1,215 @@
+{
+  "anos_iniciais": {
+    "titulo": "Ensino Fundamental Regular - Anos Iniciais",
+    "cabecalho": {
+      "A": "Sigla da UF",
+      "B": "Código do Município",
+      "C": "Nome do Município",
+      "D": "Rede"
+    },
+    "edicoes": [
+      {
+        "coluna": "DK",
+        "titulo": "IDEB\r\n2005\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2005"
+      },
+      {
+        "coluna": "DL",
+        "titulo": "IDEB\r\n2007\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2007"
+      },
+      {
+        "coluna": "DM",
+        "titulo": "IDEB\r\n2009\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2009"
+      },
+      {
+        "coluna": "DN",
+        "titulo": "IDEB\r\n2011\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2011"
+      },
+      {
+        "coluna": "DO",
+        "titulo": "IDEB\r\n2013\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2013"
+      },
+      {
+        "coluna": "DP",
+        "titulo": "IDEB\r\n2015\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2015"
+      },
+      {
+        "coluna": "DQ",
+        "titulo": "IDEB\r\n2017\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2017"
+      },
+      {
+        "coluna": "DR",
+        "titulo": "IDEB\r\n2019\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2019"
+      },
+      {
+        "coluna": "DS",
+        "titulo": "IDEB\r\n20212\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2021"
+      },
+      {
+        "coluna": "DT",
+        "titulo": "IDEB\r\n2023\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2023"
+      },
+      {
+        "coluna": "DU",
+        "titulo": "IDEB\r\n2025\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2025"
+      }
+    ],
+    "floriano": {
+      "A": "PI",
+      "B": "2203909",
+      "C": "Floriano",
+      "D": "Pública",
+      "DK": "3.1",
+      "DL": "3.5",
+      "DM": "4.2",
+      "DN": "4.7",
+      "DO": "4.5999999999999996",
+      "DP": "5.3",
+      "DQ": "5.5",
+      "DR": "6",
+      "DS": "5.5",
+      "DT": "5.9",
+      "DU": "6.1"
+    }
+  },
+  "anos_finais": {
+    "titulo": "Ensino Fundamental Regular - Anos Finais",
+    "cabecalho": {
+      "A": "Sigla da UF",
+      "B": "Código do Município",
+      "C": "Nome do Município",
+      "D": "Rede"
+    },
+    "edicoes": [
+      {
+        "coluna": "CZ",
+        "titulo": "IDEB\r\n2005\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2005"
+      },
+      {
+        "coluna": "DA",
+        "titulo": "IDEB\r\n2007\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2007"
+      },
+      {
+        "coluna": "DB",
+        "titulo": "IDEB\r\n2009\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2009"
+      },
+      {
+        "coluna": "DC",
+        "titulo": "IDEB\r\n2011\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2011"
+      },
+      {
+        "coluna": "DD",
+        "titulo": "IDEB\r\n2013\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2013"
+      },
+      {
+        "coluna": "DE",
+        "titulo": "IDEB\r\n2015\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2015"
+      },
+      {
+        "coluna": "DF",
+        "titulo": "IDEB\r\n2017\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2017"
+      },
+      {
+        "coluna": "DG",
+        "titulo": "IDEB\r\n2019\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2019"
+      },
+      {
+        "coluna": "DH",
+        "titulo": "IDEB\r\n20212\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2021"
+      },
+      {
+        "coluna": "DI",
+        "titulo": "IDEB\r\n2023\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2023"
+      },
+      {
+        "coluna": "DJ",
+        "titulo": "IDEB\r\n2025\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2025"
+      }
+    ],
+    "floriano": {
+      "A": "PI",
+      "B": "2203909",
+      "C": "Floriano",
+      "D": "Pública",
+      "CZ": "3.4",
+      "DA": "3.3",
+      "DB": "3.7",
+      "DC": "4.3",
+      "DD": "4.2",
+      "DE": "4.8",
+      "DF": "4.7",
+      "DG": "4.9000000000000004",
+      "DH": "4.9000000000000004",
+      "DI": "5.4",
+      "DJ": "5.6"
+    }
+  },
+  "ensino_medio": {
+    "titulo": "Ensino Médio Regular",
+    "cabecalho": {
+      "A": "Sigla da UF",
+      "B": "Código do Município",
+      "C": "Nome do Município",
+      "D": "Rede"
+    },
+    "edicoes": [
+      {
+        "coluna": "AX",
+        "titulo": "IDEB\r\n2017\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2017"
+      },
+      {
+        "coluna": "AY",
+        "titulo": "IDEB\r\n2019\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2019"
+      },
+      {
+        "coluna": "AZ",
+        "titulo": "IDEB\r\n20211\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2021"
+      },
+      {
+        "coluna": "BA",
+        "titulo": "IDEB\r\n2023\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2023"
+      },
+      {
+        "coluna": "BB",
+        "titulo": "IDEB\r\n2025\r\n(N x P)",
+        "codigo": "VL_OBSERVADO_2025"
+      }
+    ],
+    "floriano": {
+      "A": "PI",
+      "B": "2203909",
+      "C": "Floriano",
+      "D": "Pública",
+      "AX": "3.5",
+      "AY": "4",
+      "AZ": "4.4000000000000004",
+      "BA": "4.4000000000000004",
+      "BB": "5"
+    }
+  }
+}
