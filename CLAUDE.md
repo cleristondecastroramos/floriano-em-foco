@@ -40,6 +40,7 @@ O **Lovable Cloud** continua apenas como backend (banco Postgres/Supabase). Leia
 | Testes de navegador   | `npm run test:e2e` (Playwright + axe)         |
 | Ingestão (sem gravar) | `npm run ingestao -- --seco`                  |
 | Ingestão CNES e INEP  | `npm run ingestao:local` (no computador)      |
+| Rotina mensal do CNES | `npm run ingestao:cnes` (no computador)       |
 
 O CI (`.github/workflows/ci.yml`) roda lint, formatação, typecheck, testes e build em cada PR,
 e os testes de navegador (Playwright, desktop e celular, com axe-core) contra o build de produção.
@@ -51,7 +52,8 @@ Ver `docs/qualidade.md` (Lighthouse, cabeçalhos de segurança, SEO).
 src/
   routes/                 páginas (file-based). __root.tsx = shell, cabeçalho, rodapé, erro e 404
                           index (abas por eixo), indicadores.$codigo (série, tabela, CSV),
-                          glossario, fontes ("Sobre os dados")
+                          glossario, fontes ("Sobre os dados"), situacao (status das fontes),
+                          sitemap[.]xml (rota de servidor)
   routeTree.gen.ts        GERADO pelo TanStack Router — não editar
   features/{saude,educacao,assistencia}/   código exclusivo de cada eixo
   components/             componentes compartilhados (estados, cartão, gráfico SVG, tabela, CSV)
@@ -63,6 +65,8 @@ src/
     territorios.ts            código IBGE de Floriano
     serie.ts, csv.ts          funções puras de série histórica (gráfico) e geração do CSV
     glossario.ts              termos do glossário, em ordem alfabética
+    situacao.ts               rotina de atualização e prazo de cada fonte (página /situacao)
+    site.ts, seguranca.ts, acessos.ts  metadados, cabeçalhos de segurança, GoatCounter
     error-capture.ts, error-page.ts  captura de erros do SSR e página de erro de último recurso
   types/banco.ts          tipos e esquemas zod das views do banco (mantidos à mão)
   test/                   setup e testes Vitest
@@ -70,7 +74,8 @@ src/
 pipeline/                 ingestão: lote.ts, cliente.ts, executar.ts, fontes/ (ver docs/ingestao.md)
 supabase/migrations/      migrações SQL (fonte da verdade do banco)
 supabase/seed/            dados de exemplo (fictícios) e script para removê-los
-docs/                     modelo de dados, dicionário de dados, migrações e ingestão
+docs/                     operação, dicionário e modelo de dados, migrações, ingestão, qualidade
+                          e modelo de relatório de extensão
 drizzle/                  histórico do Lovable — congelada
 supabase/config.toml      id do projeto Lovable Cloud
 ```

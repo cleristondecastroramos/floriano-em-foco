@@ -52,6 +52,7 @@ npm run dev            # http://localhost:3000 (ou a próxima porta livre)
 | `npm run test:e2e`                        | testes de navegador e acessibilidade (Playwright; ver docs/qualidade.md) |
 | `npm run ingestao -- --seco`              | baixa e valida os dados das fontes, sem gravar (ver docs/ingestao.md)    |
 | `npm run ingestao:local`                  | grava CNES e INEP a partir do computador do mantenedor                   |
+| `npm run ingestao:cnes`                   | rotina mensal: grava só o CNES (ver docs/operacao.md)                    |
 
 ## Variáveis de ambiente
 
@@ -73,7 +74,8 @@ secretas: o site só lê dados públicos e não precisa de permissão de escrita
 
 ```
 src/
-  routes/          páginas: início, indicador (série, tabela e CSV), glossário e "Sobre os dados"
+  routes/          páginas: início, indicador (série, tabela e CSV), glossário, "Sobre os dados" e
+                   "Situação dos dados"; sitemap.xml
   features/        código específico de cada eixo: saude, educacao, assistencia
   components/      componentes compartilhados (estados, cartão, gráfico, tabela e CSV)
   components/ui/   componentes base do shadcn/ui
@@ -83,7 +85,8 @@ src/
 pipeline/          ingestão dos dados oficiais (ver docs/ingestao.md)
 supabase/migrations/  migrações SQL do banco (ver docs/migracoes.md)
 supabase/seed/       dados fictícios de exemplo e script para removê-los
-docs/              modelo de dados, dicionário de dados, ingestão, migrações e qualidade
+docs/              operação (comece por aqui), dicionário de dados, modelo de dados, ingestão,
+                   migrações, qualidade e modelo de relatório de extensão
 e2e/               testes de navegador (Playwright + axe-core)
 drizzle/           histórico de migrações do Lovable (congelada)
 .github/workflows/ CI em cada PR e ingestão semanal agendada
