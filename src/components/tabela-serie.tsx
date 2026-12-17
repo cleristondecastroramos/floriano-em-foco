@@ -13,7 +13,8 @@ type Props = {
 export function TabelaSerie({ serie, granularidade, casasDecimais, unidade, titulo }: Props) {
   const linhas = [...serie].reverse();
   return (
-    <div className="table-wrapper">
+    // Área com rolagem: focável e com nome, para quem navega pelo teclado (WCAG 2.1.1).
+    <div className="table-wrapper" role="region" aria-label={titulo} tabIndex={0}>
       <table className="data-table">
         <caption>{titulo}</caption>
         <thead>
