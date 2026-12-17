@@ -7,7 +7,7 @@ import { URL_DO_SITE } from "@/lib/site";
  * Código do site no GoatCounter (o "MYCODE" de MYCODE.goatcounter.com). Não é segredo.
  * Vazio = medição desligada.
  */
-export const CODIGO_GOATCOUNTER = "";
+export const CODIGO_GOATCOUNTER = "cleriston";
 
 export const SCRIPT_GOATCOUNTER = "https://gc.zgo.at/count.js";
 

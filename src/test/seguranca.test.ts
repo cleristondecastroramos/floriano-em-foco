@@ -23,3 +23,11 @@ describe("cabeçalhos de segurança", () => {
     expect(csp).toContain("default-src 'self'");
   });
 });
+
+describe("CSP com a medição de acessos", () => {
+  it("libera só o script e o envio do GoatCounter", () => {
+    const csp = cabecalhosDeSeguranca["Content-Security-Policy"];
+    expect(csp).toContain("script-src 'self' 'unsafe-inline' https://gc.zgo.at;");
+    expect(csp).toContain("connect-src 'self' https://cleriston.goatcounter.com/count;");
+  });
+});
