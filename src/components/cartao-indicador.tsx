@@ -4,6 +4,8 @@ import {
   formatarData,
   formatarPeriodo,
   formatarValor,
+  comUnidade,
+  unidadeColada,
   type IndicadorRecente,
 } from "@/lib/indicadores";
 
@@ -30,8 +32,10 @@ export function CartaoIndicador({ indicador }: { indicador: IndicadorRecente }) 
         </span>
       </div>
       <p className="indicator-value">
-        {formatarValor(indicador)}
-        {temValor && <span>{indicador.unidade}</span>}
+        {temValor && unidadeColada(indicador.unidade)
+          ? comUnidade(formatarValor(indicador), indicador.unidade)
+          : formatarValor(indicador)}
+        {temValor && !unidadeColada(indicador.unidade) && <span>{indicador.unidade}</span>}
       </p>
       {indicador.situacao === "suprimido" && (
         <p className="indicator-note">

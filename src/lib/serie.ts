@@ -1,4 +1,4 @@
-import { formatarPeriodo } from "@/lib/indicadores";
+import { comUnidade, formatarPeriodo } from "@/lib/indicadores";
 import type { Granularidade, ValorSerie } from "@/types/banco";
 
 /** Funções puras sobre séries históricas, usadas pelo gráfico, pelo resumo e pelos testes. */
@@ -115,7 +115,7 @@ export function descreverSerie(
   const resumo = resumirSerie(serie);
   if (!resumo) return "Sem valores publicados.";
   const p = (periodo: string) => formatarPeriodo(periodo, granularidade);
-  const v = (valor: number) => `${formatar(valor, casas)} ${unidade}`;
+  const v = (valor: number) => comUnidade(formatar(valor, casas), unidade);
   return (
     `Série de ${p(resumo.primeiro.periodo)} a ${p(resumo.ultimo.periodo)}, com ${resumo.quantidade} valores. ` +
     `Primeiro valor: ${v(resumo.primeiro.valor)}. Último valor: ${v(resumo.ultimo.valor)}. ` +
