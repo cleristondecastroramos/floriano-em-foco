@@ -96,6 +96,60 @@ linha acima (e, na 3.1, o "Total" geral fica em E8), e o módulo confere cada an
 As notas de rodapé das duas tabelas têm o mesmo texto em todos os anos.
 Célula não numérica vira `indisponivel`.
 
+## INEP — Ideb
+
+| Campo         | Valor                                                                                               |
+| ------------- | --------------------------------------------------------------------------------------------------- |
+| Código        | `inep_ideb`                                                                                         |
+| Órgão         | INEP                                                                                                |
+| Endereço      | https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados |
+| Acesso        | um `.zip` por etapa (8 a 25 MB), com a série inteira; resultados por município                      |
+| Periodicidade | a cada dois anos (anos ímpares); granularidade `bienal`                                             |
+| Anos          | 2005 a 2025 (ensino médio por município: 2017 a 2025)                                               |
+| Licença       | portal do INEP sob CC BY-ND 3.0; números reproduzidos sem alteração, com citação                    |
+
+Rede **pública** (estadual, municipal e federal juntas), como o INEP divulga o resultado do
+município; escolas privadas não entram no Ideb municipal. Unidade: pontos de 0 a 10, uma casa
+decimal.
+
+| Código                    | Nome                   | Arquivo                                        |
+| ------------------------- | ---------------------- | ---------------------------------------------- |
+| `inep_ideb_anos_iniciais` | Ideb dos anos iniciais | `divulgacao_anos_iniciais_municipios_2025.zip` |
+| `inep_ideb_anos_finais`   | Ideb dos anos finais   | `divulgacao_anos_finais_municipios_2025.zip`   |
+| `inep_ideb_ensino_medio`  | Ideb do ensino médio   | `divulgacao_ensino_medio_municipios_2025.zip`  |
+
+A coluna de cada edição muda de etapa para etapa: o módulo a acha pelo título "IDEB <ano>" da
+linha 7 e confere o código `VL_OBSERVADO_<ano>`. "-" (índice não calculado) vira `indisponivel`;
+qualquer outra marca faz a carga falhar. O Ideb 2021 foi afetado pela pandemia (nota informativa
+do INEP), o que consta nas limitações de cada indicador.
+
+## INEP — Taxas de Rendimento Escolar
+
+| Campo         | Valor                                                                                                                |
+| ------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Código        | `inep_taxas_rendimento`                                                                                              |
+| Órgão         | INEP                                                                                                                 |
+| Endereço      | https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais/taxas-de-rendimento-escolar |
+| Acesso        | um `.zip` por ano (cerca de 30 MB), planilha de municípios                                                           |
+| Periodicidade | anual (Censo Escolar)                                                                                                |
+| Anos          | 2019 a 2025 (cabeçalho conferido em cada ano; igual em todos)                                                        |
+| Licença       | portal do INEP sob CC BY-ND 3.0; números reproduzidos sem alteração, com citação                                     |
+
+Todas as redes e as zonas urbana e rural juntas (linha com localização "Total" e dependência
+administrativa "Total"). Unidade: %, uma casa decimal.
+
+| Código                         | Nome                        | Coluna |
+| ------------------------------ | --------------------------- | ------ |
+| `inep_aprovacao_anos_iniciais` | Aprovação nos anos iniciais | I      |
+| `inep_aprovacao_anos_finais`   | Aprovação nos anos finais   | J      |
+| `inep_aprovacao_ensino_medio`  | Aprovação no ensino médio   | T      |
+| `inep_abandono_anos_iniciais`  | Abandono nos anos iniciais  | AS     |
+| `inep_abandono_anos_finais`    | Abandono nos anos finais    | AT     |
+| `inep_abandono_ensino_medio`   | Abandono no ensino médio    | BD     |
+
+Aprovação, reprovação e abandono somam 100% em cada etapa; a reprovação não é publicada aqui.
+"--" (etapa sem matrícula) vira `indisponivel`; qualquer outra marca faz a carga falhar.
+
 ## MDS — MI Social (Cadastro Único, Bolsa Família e CadSUAS)
 
 | Campo         | Valor                                                                              |

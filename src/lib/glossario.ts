@@ -81,6 +81,12 @@ export const glossario: Termo[] = [
       "Cálculo anual do IBGE do número de moradores de cada município nos anos em que não há censo. Por ser estimativa, pode diferir do número contado no censo seguinte.",
   },
   {
+    id: "ideb",
+    termo: "Ideb (Índice de Desenvolvimento da Educação Básica)",
+    definicao:
+      "Nota de 0 a 10 calculada pelo INEP a cada dois anos. Junta o aprendizado dos alunos no Saeb com a aprovação escolar. Quanto maior, melhor.",
+  },
+  {
     id: "indisponivel",
     termo: "Indisponível",
     definicao:
@@ -99,16 +105,28 @@ export const glossario: Termo[] = [
       "Ano ou mês a que o número se refere. Por exemplo, matrículas de 2025 contam a situação do Censo Escolar de 2025.",
   },
   {
+    id: "saeb",
+    termo: "Saeb (Sistema de Avaliação da Educação Básica)",
+    definicao:
+      "Provas de português e matemática aplicadas pelo INEP a cada dois anos nas escolas. As notas entram no cálculo do Ideb.",
+  },
+  {
     id: "serie-historica",
     termo: "Série histórica",
     definicao:
-      "Os valores de um mesmo indicador ao longo do tempo, um por ano ou por mês. Serve para ver se o número aumentou ou diminuiu.",
+      "Os valores de um mesmo indicador ao longo do tempo: por mês, por ano ou, no Ideb, a cada dois anos. Serve para ver se o número aumentou ou diminuiu.",
   },
   {
     id: "suprimido",
     termo: "Suprimido",
     definicao:
       "A fonte não divulga o número para proteger o sigilo de pessoas, em geral quando ele é muito pequeno. Não quer dizer zero.",
+  },
+  {
+    id: "taxas-de-rendimento",
+    termo: "Taxas de rendimento escolar",
+    definicao:
+      "Mostram o que aconteceu com os alunos no fim do ano: aprovados, reprovados ou que abandonaram a escola. As três taxas somam 100%.",
   },
   {
     id: "unidade-basica-de-saude",

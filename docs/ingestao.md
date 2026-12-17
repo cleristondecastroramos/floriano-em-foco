@@ -59,15 +59,20 @@ npm run ingestao:cnes              # rotina mensal: só o CNES (não baixa a Sin
 ```
 
 Frequência: o CNES é um retrato do cadastro no mês da coleta, então rode **uma vez por mês**
-(sem rodar, o mês fica sem dado). O INEP é anual: rode quando sair uma nova Sinopse do Censo
-Escolar e o ano for acrescentado em `ARQUIVOS` de `pipeline/fontes/inep-sinopse.ts`.
+(sem rodar, o mês fica sem dado). A Sinopse e as taxas de rendimento do INEP são anuais: rode quando
+sair um ano novo e ele for acrescentado em `ARQUIVOS` de `pipeline/fontes/inep-sinopse.ts` ou de
+`pipeline/fontes/inep-rendimento.ts`. O Ideb sai a cada dois anos, com a série inteira num
+arquivo novo por etapa: troque os endereços em `ETAPAS` de `pipeline/fontes/inep-ideb.ts`.
 
-**Custo do INEP.** Cada ano é um arquivo de 120 a 310 MB (2019 a 2025 somam cerca de 1,2 GB).
+**Custo do INEP.** Cada ano da Sinopse é um arquivo de 120 a 310 MB (2019 a 2025 somam cerca
+de 1,2 GB); cada ano das taxas de rendimento, cerca de 30 MB (230 MB ao todo); o Ideb, cerca de
+45 MB nos três arquivos.
 Sem configuração, o INEP baixa **todos** os anos conferidos: isso é o que se quer na carga
 inicial da série histórica, feita uma vez. Os números de anos passados não mudam, e a carga é
 idempotente (rodar de novo não duplica nem apaga nada), então nos anos seguintes basta baixar só
 o ano novo com a variável `INEP_ANOS` (lista separada por vírgulas; ano fora da lista conferida
-faz a carga falhar). Ela vale só para aquele comando; não a grave no `.env`.
+faz a carga falhar). Ela vale para a Sinopse e para as taxas de rendimento; o Ideb sempre baixa
+os três arquivos. Ela vale só para aquele comando; não a grave no `.env`.
 
 ```bash
 INEP_ANOS=2026 npm run ingestao:local -- --seco   # bash
@@ -110,11 +115,12 @@ no editor SQL.
 
 ## Situação das fontes
 
-| Fonte                                              | Situação                                                                                |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| IBGE — estimativas de população (6579)             | implementada                                                                            |
-| CNES — estabelecimentos ativos                     | implementada; roda no computador do mantenedor, uma vez por mês (API bloqueia o GitHub) |
-| INEP — Sinopse do Censo Escolar                    | implementada para 2019 a 2025; roda no computador do mantenedor (120 a 310 MB por ano)  |
-| CNES — leitos (`/assistencia-a-saude/cnes-leitos`) | descartada: a série para Floriano termina em 2014 e traz um único estabelecimento       |
-| INEP — Ideb e taxas de rendimento                  | arquivos não localizados nas páginas oficiais                                           |
-| MDS — CadÚnico, Bolsa Família, CRAS e CREAS        | implementada pelo serviço MI Social, sem documentação oficial dos campos (uso aprovado) |
+| Fonte                                              | Situação                                                                                 |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| IBGE — estimativas de população (6579)             | implementada                                                                             |
+| CNES — estabelecimentos ativos                     | implementada; roda no computador do mantenedor, uma vez por mês (API bloqueia o GitHub)  |
+| INEP — Sinopse do Censo Escolar                    | implementada para 2019 a 2025; roda no computador do mantenedor (120 a 310 MB por ano)   |
+| CNES — leitos (`/assistencia-a-saude/cnes-leitos`) | descartada: a série para Floriano termina em 2014 e traz um único estabelecimento        |
+| INEP — Ideb (rede pública, por etapa)              | implementada, 2005 a 2025; roda no computador do mantenedor (cerca de 45 MB)             |
+| INEP — Taxas de rendimento (aprovação e abandono)  | implementada para 2019 a 2025; roda no computador do mantenedor (cerca de 30 MB por ano) |
+| MDS — CadÚnico, Bolsa Família, CRAS e CREAS        | implementada pelo serviço MI Social, sem documentação oficial dos campos (uso aprovado)  |
