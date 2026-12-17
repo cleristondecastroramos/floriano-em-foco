@@ -72,9 +72,9 @@ secretas: o site só lê dados públicos e não precisa de permissão de escrita
 
 ```
 src/
-  routes/          páginas (cada arquivo é uma rota); __root.tsx é o layout geral
+  routes/          páginas: início, indicador (série, tabela e CSV), glossário e "Sobre os dados"
   features/        código específico de cada eixo: saude, educacao, assistencia
-  components/      componentes compartilhados (estados de carregamento, vazio e erro)
+  components/      componentes compartilhados (estados, cartão, gráfico, tabela e CSV)
   components/ui/   componentes base do shadcn/ui
   lib/             dados, validação de ambiente e utilitários
   types/           tipos compartilhados (banco.ts: formato das views do banco)
