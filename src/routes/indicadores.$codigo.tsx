@@ -1,0 +1,185 @@
+import {
+  Link,
+  createFileRoute,
+  notFound,
+  useRouter,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { ArrowLeft } from "lucide-react";
+
+import { BotaoCsv } from "@/components/botao-csv";
+import { EstadoCarregando, EstadoErro } from "@/components/estados";
+import { GraficoSerie } from "@/components/grafico-serie";
+import { TabelaSerie } from "@/components/tabela-serie";
+import {
+  formatarData,
+  formatarPeriodo,
+  formatarValor,
+  indicadorQueryOptions,
+  nomeDoEixo,
+} from "@/lib/indicadores";
+import { periodosSemDado, pontosComValor } from "@/lib/serie";
+
+export const Route = createFileRoute("/indicadores/$codigo")({
+  loader: async ({ context, params }) => {
+    const dados = await context.queryClient.ensureQueryData(indicadorQueryOptions(params.codigo));
+    if (!dados.indicador) throw notFound();
+    return { nome: dados.indicador.indicador_nome, descricao: dados.indicador.descricao };
+  },
+  head: ({ loaderData }) => {
+    const titulo = loaderData ? `${loaderData.nome} · Floriano em Foco` : "Floriano em Foco";
+    const descricao = loaderData?.descricao ?? "Indicador público de Floriano-PI.";
+    return {
+      meta: [
+        { title: titulo },
+        { name: "description", content: descricao },
+        { property: "og:title", content: titulo },
+        { property: "og:description", content: descricao },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary" },
+      ],
+    };
+  },
+  pendingComponent: () => (
+    <main id="conteudo" tabIndex={-1}>
+      <EstadoCarregando mensagem="Carregando indicador…" />
+    </main>
+  ),
+  errorComponent: ErroIndicador,
+  component: PaginaIndicador,
+});
+
+function ErroIndicador({ reset }: ErrorComponentProps) {
+  const router = useRouter();
+  return (
+    <main id="conteudo" tabIndex={-1}>
+      <EstadoErro
+        titulo="Não foi possível carregar o indicador"
+        aoTentarNovamente={() => {
+          void router.invalidate();
+          reset();
+        }}
+      />
+    </main>
+  );
+}
+
+function PaginaIndicador() {
+  const { codigo } = Route.useParams();
+  const { data } = useSuspenseQuery(indicadorQueryOptions(codigo));
+  const indicador = data.indicador;
+  if (!indicador) return null;
+
+  const { serie } = data;
+  const periodo = formatarPeriodo(indicador.periodo, indicador.granularidade);
+  const quantidade = pontosComValor(serie).length;
+  const lacunas = periodosSemDado(serie, indicador.granularidade);
+  const voltarPara = indicador.eixo === "contexto" ? undefined : indicador.eixo;
+  const tituloSerie = `${indicador.indicador_nome} em Floriano, por ${
+    indicador.granularidade === "mensal" ? "mês" : "ano"
+  }`;
+
+  return (
+    <main id="conteudo" tabIndex={-1} className="page">
+      <Link to="/" search={voltarPara ? { eixo: voltarPara } : {}} className="back-link">
+        <ArrowLeft size={16} aria-hidden="true" />
+        Voltar aos indicadores
+      </Link>
+
+      <header className="page-header">
+        <p className="eyebrow">{nomeDoEixo(indicador.eixo).toUpperCase()} · FLORIANO, PI</p>
+        <h1 className="page-title">{indicador.indicador_nome}</h1>
+        <p className="page-description">{indicador.descricao}</p>
+      </header>
+
+      <section className="highlight" aria-labelledby="valor-recente">
+        <h2 id="valor-recente" className="sr-only">
+          Valor mais recente
+        </h2>
+        <p className="highlight-label">
+          Valor mais recente <span className="sr-only">(período de referência: {periodo})</span>
+          <span className="year" aria-hidden="true">
+            {periodo}
+          </span>
+        </p>
+        <p className="indicator-value">
+          {formatarValor(indicador)}
+          {indicador.situacao === "ok" && <span>{indicador.unidade}</span>}
+        </p>
+        <dl className="indicator-source">
+          <div>
+            <dt>Fonte:</dt>
+            <dd>
+              <a href={indicador.fonte_url} target="_blank" rel="noreferrer">
+                {indicador.fonte_nome}
+                <span className="sr-only"> (abre em nova aba)</span>
+              </a>
+              {indicador.fonte_orgao && !indicador.fonte_nome.includes(indicador.fonte_orgao) && (
+                <> · {indicador.fonte_orgao}</>
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>Atualizado em:</dt>
+            <dd>
+              <time dateTime={indicador.atualizado_em}>
+                {formatarData(indicador.atualizado_em)}
+              </time>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="historico">
+        <div className="section-heading">
+          <h2 id="historico">Série histórica</h2>
+          <BotaoCsv indicador={indicador} serie={serie} />
+        </div>
+        {quantidade > 1 ? (
+          <>
+            <GraficoSerie
+              serie={serie}
+              granularidade={indicador.granularidade}
+              casasDecimais={indicador.casas_decimais}
+              unidade={indicador.unidade}
+              titulo={tituloSerie}
+            />
+            {lacunas > 0 && (
+              <p className="chart-note">
+                A linha é interrompida em {lacunas} {lacunas === 1 ? "período" : "períodos"} sem
+                dado publicado pela fonte.
+              </p>
+            )}
+          </>
+        ) : (
+          <p className="chart-note">
+            Por enquanto há só um valor publicado ({periodo}). O gráfico aparece quando a série
+            tiver mais períodos.
+          </p>
+        )}
+        <details className="table-details" open={serie.length <= 12}>
+          <summary>Ver os {serie.length} valores em tabela</summary>
+          <TabelaSerie
+            serie={serie}
+            granularidade={indicador.granularidade}
+            casasDecimais={indicador.casas_decimais}
+            unidade={indicador.unidade}
+            titulo={tituloSerie}
+          />
+        </details>
+      </section>
+
+      <section aria-labelledby="como-ler" className="reading">
+        <h2 id="como-ler">Como ler</h2>
+        <p>{indicador.como_ler}</p>
+        <h2>Limitações</h2>
+        <p>{indicador.limitacoes}</p>
+        <p>
+          Termos desconhecidos? Veja o <Link to="/glossario">glossário</Link>. Sobre as fontes e
+          licenças, veja <Link to="/fontes">Sobre os dados</Link>.
+        </p>
+      </section>
+    </main>
+  );
+}
