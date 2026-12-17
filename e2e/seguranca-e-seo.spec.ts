@@ -30,6 +30,7 @@ test.describe("cabeçalhos e SEO", () => {
     expect(sitemap.headers()["content-type"]).toContain("application/xml");
     const xml = await sitemap.text();
     expect(xml).toContain("<loc>https://floriano-em-foco.vercel.app/glossario</loc>");
+    expect(xml).toContain("<loc>https://floriano-em-foco.vercel.app/mapa</loc>");
     expect(xml).toContain("/indicadores/populacao_estimada</loc>");
     expect(xml).not.toContain("exemplo_");
     expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://");

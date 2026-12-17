@@ -8,7 +8,16 @@ import { z } from "zod";
 export const eixosDoBanco = ["saude", "educacao", "assistencia_social", "contexto"] as const;
 export const situacoesValor = ["ok", "suprimido", "indisponivel"] as const;
 export const granularidades = ["anual", "bienal", "mensal"] as const;
-export const niveisTerritoriais = ["municipio", "regiao", "estado", "pais"] as const;
+export const niveisTerritoriais = [
+  "municipio",
+  "regiao",
+  "estado",
+  "pais",
+  "distrito",
+  "bairro",
+  "setor_censitario",
+  "situacao",
+] as const;
 
 export type EixoDoBanco = (typeof eixosDoBanco)[number];
 export type SituacaoValor = (typeof situacoesValor)[number];

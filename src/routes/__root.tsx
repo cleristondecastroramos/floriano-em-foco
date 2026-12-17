@@ -142,6 +142,11 @@ function RootComponent() {
                 </Link>
               </li>
               <li>
+                <Link to="/mapa" activeOptions={{ includeSearch: false }}>
+                  Mapa
+                </Link>
+              </li>
+              <li>
                 <Link to="/fontes">Sobre os dados</Link>
               </li>
               <li>
@@ -159,7 +164,8 @@ function RootComponent() {
         </p>
         <p>
           <Link to="/fontes">Sobre os dados</Link> · <Link to="/situacao">Situação dos dados</Link>{" "}
-          · <Link to="/glossario">Glossário</Link>
+          · <Link to="/metodologia">Metodologia</Link> · <Link to="/glossario">Glossário</Link> ·{" "}
+          <Link to="/privacidade">Privacidade</Link>
         </p>
       </footer>
     </>

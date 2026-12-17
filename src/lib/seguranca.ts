@@ -4,9 +4,11 @@
  * que não lê cabeçalhos do vercel.json. O HSTS já é enviado pelo próprio Vercel.
  *
  * O CSP permite scripts inline porque o SSR do TanStack Start embute os dados da página em
- * <script> inline; tudo o mais fica restrito à própria origem.
+ * <script> inline; tudo o mais fica restrito à própria origem, exceto as imagens do mapa de
+ * fundo da página /mapa (src/lib/mapa.ts).
  */
 import { SCRIPT_GOATCOUNTER, enderecoDeContagem } from "@/lib/acessos";
+import { mapaDeFundo } from "@/lib/mapa";
 
 // Medição de acessos (GoatCounter), quando ligada: o script e o endereço de contagem.
 const goatcounter = enderecoDeContagem();
@@ -17,7 +19,7 @@ export const politicaDeConteudo = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${scriptsExternos}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  `img-src 'self' data: ${mapaDeFundo.origem}`,
   "font-src 'self'",
   `connect-src 'self'${conexoesExternas}`,
   "object-src 'none'",

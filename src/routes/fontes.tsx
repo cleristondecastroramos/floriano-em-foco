@@ -4,6 +4,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados";
 import { CODIGO_GOATCOUNTER } from "@/lib/acessos";
 import { fontesQueryOptions, formatarData } from "@/lib/indicadores";
+import { malha } from "@/lib/mapa";
 import { metaDaPagina } from "@/lib/site";
 
 const descricao =
@@ -130,6 +131,76 @@ function SobreOsDados() {
             ))}
           </div>
         )}
+      </section>
+
+      <section aria-labelledby="fontes-mapa">
+        <h2 id="fontes-mapa" className="section-title">
+          Fontes do mapa
+        </h2>
+        <div className="source-list">
+          <article className="source-card">
+            <h3>Malha de setores censitários do Censo 2022</h3>
+            <p className="source-org">IBGE</p>
+            <p>
+              Limites dos bairros, da área urbana e rural e dos setores censitários usados no{" "}
+              <Link to="/mapa">mapa</Link>. Só desenho, sem números. Detalhes em{" "}
+              <Link to="/metodologia" hash="mapa">
+                Metodologia
+              </Link>
+              .
+            </p>
+            <dl className="indicator-source">
+              <div>
+                <dt>Publicação do arquivo:</dt>
+                <dd>
+                  <time dateTime={malha.publicadaEm}>
+                    {malha.publicadaEm.split("-").reverse().join("/")}
+                  </time>
+                </dd>
+              </div>
+              <div>
+                <dt>Licença:</dt>
+                <dd>Dado público do IBGE; cite a fonte.</dd>
+              </div>
+              <div>
+                <dt>Endereço:</dt>
+                <dd>
+                  <a href={malha.url} target="_blank" rel="noreferrer">
+                    {malha.url}
+                    <span className="sr-only"> (abre em nova aba)</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+          <article className="source-card">
+            <h3>Mapa de fundo</h3>
+            <p className="source-org">Colaboradores do OpenStreetMap</p>
+            <p>
+              Ruas, rios e nomes de lugares no fundo do mapa, servidos pela Fundação OpenStreetMap
+              conforme a política de uso dela.
+            </p>
+            <dl className="indicator-source">
+              <div>
+                <dt>Licença:</dt>
+                <dd>Open Database License (ODbL), com atribuição.</dd>
+              </div>
+              <div>
+                <dt>Endereço:</dt>
+                <dd>
+                  <a
+                    href="https://www.openstreetmap.org/copyright"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    https://www.openstreetmap.org/copyright
+                    <span className="sr-only"> (abre em nova aba)</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+        </div>
       </section>
     </main>
   );

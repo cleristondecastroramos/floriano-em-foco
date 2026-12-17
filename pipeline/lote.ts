@@ -8,7 +8,6 @@ export const situacoes = ["ok", "suprimido", "indisponivel"] as const;
 export type Situacao = (typeof situacoes)[number];
 
 const codigoSlug = z.string().regex(/^[a-z0-9_]+$/, "use letras minúsculas, números e _");
-const codigoIbge = z.string().regex(/^\d+$/, "código do IBGE só com dígitos");
 
 export const esquemaFonte = z.object({
   codigo: codigoSlug,
@@ -20,11 +19,29 @@ export const esquemaFonte = z.object({
   descricao: z.string(),
 });
 
+/** Código do território: o do IBGE ou, para a situação do domicílio, 2203909_urbana/_rural. */
+const codigoTerritorio = z
+  .string()
+  .regex(/^\d+(_(urbana|rural))?$/, "código do IBGE, com _urbana ou _rural para a situação");
+
+export const niveisTerritoriais = [
+  "municipio",
+  "regiao",
+  "estado",
+  "pais",
+  "distrito",
+  "bairro",
+  "setor_censitario",
+  "situacao",
+] as const;
+
 export const esquemaTerritorio = z.object({
-  codigo: codigoIbge,
+  codigo: codigoTerritorio,
   nome: z.string().min(1),
-  nivel: z.enum(["municipio", "regiao", "estado", "pais"]),
+  nivel: z.enum(niveisTerritoriais),
   uf: z.string().length(2).nullable(),
+  pai_codigo: codigoTerritorio.nullable().optional(),
+  ano_malha: z.int().min(1990).max(2100).nullable().optional(),
 });
 
 export const esquemaIndicador = z.object({
@@ -34,7 +51,8 @@ export const esquemaIndicador = z.object({
   descricao: z.string().min(1),
   unidade: z.string().min(1),
   granularidade: z.enum(["anual", "bienal", "mensal"]),
-  nivel_territorial: z.enum(["municipio", "regiao", "estado", "pais"]),
+  nivel_territorial: z.enum(niveisTerritoriais),
+  pai_codigo: codigoSlug.nullable().optional(),
   formula: z.string(),
   como_ler: z.string(),
   limitacoes: z.string(),
@@ -45,7 +63,7 @@ export const esquemaIndicador = z.object({
 export const esquemaValor = z
   .object({
     indicador_codigo: codigoSlug,
-    territorio_codigo: codigoIbge,
+    territorio_codigo: codigoTerritorio,
     periodo: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])-01$/, "período no formato AAAA-MM-01"),
     valor: z.number().finite().nullable(),
     situacao: z.enum(situacoes),
