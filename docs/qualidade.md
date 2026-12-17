@@ -56,3 +56,18 @@ teste com `npm run test:e2e` (o teste falha se o console mostrar erros).
 - `public/robots.txt` libera tudo e aponta para o sitemap.
 - A imagem de compartilhamento (`public/compartilhar.png`, 1200 × 630) é gerada a partir de
   `scripts/imagem-compartilhar.html` com `node scripts/gerar-imagem-compartilhar.ts`.
+
+## Medição de acessos (GoatCounter)
+
+O site conta páginas vistas com o [GoatCounter](https://www.goatcounter.com), de código aberto,
+sem cookies e sem dados pessoais (escolha do mantenedor em 17/12/2026).
+
+- O código do site fica em `CODIGO_GOATCOUNTER` (`src/lib/acessos.ts`). Vazio, a medição fica
+  desligada e o CSP não libera nenhum domínio externo.
+- Só conta no endereço público (`URL_DO_SITE`): nem localhost nem previews do Vercel.
+- O `count.js` é carregado com `no_onload` e cada troca de página chama `goatcounter.count()`
+  com o caminho (sem parâmetros de busca), como na documentação para SPAs.
+- O CSP passa a aceitar `https://gc.zgo.at` (script) e `https://<código>.goatcounter.com/count`
+  (envio), conforme `goatcounter.com/help/csp`.
+- A página "Sobre os dados" informa a medição aos visitantes.
+- O painel fica em `https://<código>.goatcounter.com`, com a conta do mantenedor.

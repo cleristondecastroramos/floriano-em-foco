@@ -2,6 +2,7 @@ import { Link, createFileRoute, useRouter, type ErrorComponentProps } from "@tan
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados";
+import { CODIGO_GOATCOUNTER } from "@/lib/acessos";
 import { fontesQueryOptions, formatarData } from "@/lib/indicadores";
 import { metaDaPagina } from "@/lib/site";
 
@@ -65,6 +66,17 @@ function SobreOsDados() {
             . Nenhum dos dois é zero.
           </li>
           <li>Cada indicador tem uma página com a série histórica e um arquivo CSV para baixar.</li>
+          {CODIGO_GOATCOUNTER && (
+            <li>
+              Contamos as visitas com o{" "}
+              <a href="https://www.goatcounter.com" target="_blank" rel="noreferrer">
+                GoatCounter
+                <span className="sr-only"> (abre em nova aba)</span>
+              </a>
+              , ferramenta de código aberto que não usa cookies nem guarda dados pessoais. Só
+              sabemos quantas vezes cada página foi vista.
+            </li>
+          )}
         </ul>
       </section>
 

@@ -50,3 +50,9 @@ test("o CSP não bloqueia nada nas páginas (console sem erros)", async ({ page 
   await page.getByRole("tab", { name: "Saúde" }).click();
   expect(erros).toEqual([]);
 });
+
+test("não mede acessos fora do endereço público", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator("script[data-goatcounter]")).toHaveCount(0);
+});

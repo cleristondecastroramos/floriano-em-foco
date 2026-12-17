@@ -12,6 +12,7 @@ import {
 import { useEffect, useRef, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { carregarGoatCounter, contarPagina, deveMedir } from "@/lib/acessos";
 import { EstadoErro } from "@/components/estados";
 
 function NotFoundComponent() {
@@ -109,9 +110,20 @@ function useFocoAoNavegar() {
   }, [caminho]);
 }
 
+/** Conta cada página vista (só no endereço público e com o GoatCounter configurado). */
+function useMedicaoDeAcessos() {
+  const caminho = useRouterState({ select: (s) => s.resolvedLocation?.pathname });
+  useEffect(() => {
+    if (!caminho || !deveMedir(window.location.hostname)) return;
+    carregarGoatCounter();
+    contarPagina(caminho);
+  }, [caminho]);
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useFocoAoNavegar();
+  useMedicaoDeAcessos();
 
   return (
     <QueryClientProvider client={queryClient}>
