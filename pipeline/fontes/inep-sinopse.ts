@@ -16,6 +16,7 @@ import { unzipSync } from "fflate";
 import { z } from "zod";
 
 import { buscarBytes } from "../http.ts";
+import { anosDoInep } from "../inep-anos.ts";
 import {
   periodoAnual,
   validarLote,
@@ -60,13 +61,7 @@ export function urlDoAno(ano: number): string {
  * inicial, basta baixar o ano novo: `INEP_ANOS=2026`. Sem a variável, baixa todos.
  */
 export function anosDaExecucao(texto: string | undefined = process.env["INEP_ANOS"]): number[] {
-  if (!texto?.trim()) return [...ANOS];
-  const anos = texto.split(",").map((t) => Number(t.trim()));
-  const invalidos = anos.filter((a) => !ANOS.includes(a));
-  if (invalidos.length > 0 || anos.length === 0) {
-    throw new Error(`INEP_ANOS inválido: "${texto}" (anos conferidos: ${ANOS.join(", ")})`);
-  }
-  return [...new Set(anos)].sort((a, b) => a - b);
+  return anosDoInep(ANOS, texto);
 }
 
 const TABELAS = {
