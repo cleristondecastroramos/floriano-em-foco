@@ -1,7 +1,8 @@
 # Modelo de dados
 
 Definido em `supabase/migrations/20261217120000_modelo_de_dados.sql` e
-`supabase/migrations/20261217120100_funcoes_de_ingestao.sql`.
+`supabase/migrations/20261217120100_funcoes_de_ingestao.sql`, com as mudanças das migrações
+seguintes (`20261218120000_granularidade_bienal`, `20261219120000_territorios_intramunicipais`).
 
 ```
 fontes 1───n indicadores 1───n valores n───1 territorios
@@ -14,7 +15,7 @@ fontes 1───n indicadores 1───n valores n───1 territorios
 | Tabela        | Conteúdo                                                                                                              | Chave                                    |
 | ------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | `fontes`      | Órgão, URL, licença e periodicidade de cada fonte. `exemplo = true` só para dados fictícios.                          | `codigo` (ex.: `cnes`)                   |
-| `territorios` | Floriano, Piauí e Brasil, com códigos do IBGE (`2203909`, `22`, `1`).                                                 | `codigo` IBGE                            |
+| `territorios` | Floriano, Piauí e Brasil (`2203909`, `22`, `1`), bairros e áreas urbana/rural, com `pai_codigo` e `ano_malha`.        | `codigo` IBGE                            |
 | `indicadores` | Eixo, nome, descrição, unidade, fórmula, "como ler", limitações, granularidade e o menor nível territorial publicado. | `codigo` (ex.: `saude_estabelecimentos`) |
 | `valores`     | Um número por indicador, território e período, com a situação (`ok`, `suprimido`, `indisponivel`).                    | indicador + território + período         |
 | `cargas`      | Auditoria de cada execução da ingestão: início, fim, status, linhas e erros.                                          | `id`                                     |
@@ -36,6 +37,18 @@ No esquema `interno`, que não é exposto pela API, ficam `migracoes` (controle 
 - **Comparações Floriano × Piauí × Brasil** usam a mesma tabela `valores`, mudando só o
   território. O campo `indicadores.nivel_territorial` registra quando a fonte só publica em
   escala estadual ou nacional.
+- **Territórios dentro do município** (`20261219120000_territorios_intramunicipais`):
+  níveis `distrito`, `bairro`, `setor_censitario` e `situacao`. Bairros usam o código do IBGE
+  (`2203909001`); a área urbana e a rural, que não têm código numérico, usam `2203909_urbana`
+  e `2203909_rural`. `pai_codigo` liga o território ao que o contém (bairro → município) e
+  `ano_malha` diz de que malha do IBGE ele vem. **Toda consulta de cartão ou série filtra
+  pelo código do território** (o site usa sempre `2203909`), porque `v_indicadores_recentes`
+  traz uma linha por território; um teste com PGlite garante que valores por bairro não
+  aparecem nos cartões do município.
+- **Hierarquia de indicadores** (`indicadores.pai_codigo`), para índices compostos como o
+  IPS (índice → dimensão → componente → indicador).
+- **Geometria fora do banco.** Os limites do mapa são arquivos estáticos em `public/geo`
+  (ver `CLAUDE.md`); o banco guarda só códigos e nomes.
 - **Duas datas diferentes.** `valores.atualizado_em` só muda quando o número muda. A última
   verificação de cada fonte é o fim da carga mais recente, exibido em `v_status_fontes`.
 - **A tabela do protótipo é apagada.** As 6 linhas fictícias foram reproduzidas, marcadas

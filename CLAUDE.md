@@ -41,6 +41,7 @@ O **Lovable Cloud** continua apenas como backend (banco Postgres/Supabase). Leia
 | Ingestão (sem gravar) | `npm run ingestao -- --seco`                  |
 | Ingestão CNES e INEP  | `npm run ingestao:local` (no computador)      |
 | Rotina mensal do CNES | `npm run ingestao:cnes` (no computador)       |
+| Malha do mapa (IBGE)  | `npm run geo:malha` (grava em `public/geo/`)  |
 
 O CI (`.github/workflows/ci.yml`) roda lint, formatação, typecheck, testes e build em cada PR,
 e os testes de navegador (Playwright, desktop e celular, com axe-core) contra o build de produção.
@@ -52,10 +53,12 @@ Ver `docs/qualidade.md` (Lighthouse, cabeçalhos de segurança, SEO).
 src/
   routes/                 páginas (file-based). __root.tsx = shell, cabeçalho, rodapé, erro e 404
                           index (abas por eixo), indicadores.$codigo (série, tabela, CSV),
-                          glossario, fontes ("Sobre os dados"), situacao (status das fontes),
+                          mapa (Leaflet + tabela), glossario, fontes ("Sobre os dados"),
+                          situacao (status das fontes), metodologia, privacidade,
                           sitemap[.]xml (rota de servidor)
   routeTree.gen.ts        GERADO pelo TanStack Router — não editar
   features/{saude,educacao,assistencia}/   código exclusivo de cada eixo
+  features/mapa/          mapa (Leaflet só aqui, por import dinâmico), camadas e cores
   components/             componentes compartilhados (estados, cartão, gráfico SVG, tabela, CSV)
   components/ui/          componentes base do shadcn/ui
   lib/
@@ -65,6 +68,7 @@ src/
     territorios.ts            código IBGE de Floriano
     serie.ts, csv.ts          funções puras de série histórica (gráfico) e geração do CSV
     glossario.ts              termos do glossário, em ordem alfabética
+    mapa.ts                   mapa de fundo (blocos, atribuição, origem do CSP), divisões, tabela
     situacao.ts               rotina de atualização e prazo de cada fonte (página /situacao)
     site.ts, seguranca.ts, acessos.ts  metadados, cabeçalhos de segurança, GoatCounter
     error-capture.ts, error-page.ts  captura de erros do SSR e página de erro de último recurso
@@ -72,6 +76,8 @@ src/
   test/                   setup e testes Vitest
   server.ts, start.ts, router.tsx   entrada do servidor, middlewares, criação do router
 pipeline/                 ingestão: lote.ts, cliente.ts, executar.ts, fontes/ (ver docs/ingestao.md)
+pipeline/geo/             gerar-malha.ts (npm run geo:malha) e validar.ts (integridade da malha)
+public/geo/               camadas do mapa em GeoJSON, versionadas no Git
 supabase/migrations/      migrações SQL (fonte da verdade do banco)
 supabase/seed/            dados de exemplo (fictícios) e script para removê-los
 docs/                     operação, dicionário e modelo de dados, migrações, ingestão, qualidade
@@ -115,6 +121,15 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
 - Toda página tem `<main id="conteudo" tabIndex={-1}>` (alvo do "pular para o conteúdo" e do
   foco ao trocar de página).
 - Nomes de domínio em português (eixo, indicador, fonte, valor, carga).
+- **Mapas: arquivos estáticos, sem PostGIS** (decisão da Fase B). Os limites ficam em
+  `public/geo/` (GeoJSON simplificado, versionado no Git), gerados por `npm run geo:malha` a
+  partir da malha de setores do IBGE e conferidos por `pipeline/test/geo-malha.test.ts`
+  (geometria válida, tudo dentro do município). O banco guarda só códigos (`territorios`,
+  com `pai_codigo`). Bairros: só a divisão do IBGE (Censo 2022). Setores: só desenho, sem
+  números. Leaflet só na página do mapa; o provedor do mapa de fundo fica em
+  `src/lib/mapa.ts` (trocar ali troca também o CSP).
+- Consultas de cartões e séries **sempre filtram pelo território** (`CODIGO_IBGE_FLORIANO`):
+  as views têm uma linha por território, inclusive bairros e área urbana/rural.
 - Arquivos com fim de linha LF (`.gitattributes`).
 
 ## Regras do projeto

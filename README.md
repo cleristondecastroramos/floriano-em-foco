@@ -25,6 +25,8 @@ municipais, gestores, escolas, associações e moradores, em linguagem simples.
 - TanStack Query para cache de dados e zod para validação
 - Banco de dados Postgres no **Lovable Cloud** (Supabase), usado apenas como backend
 - Vitest e Testing Library; ESLint e Prettier
+- Mapa com [Leaflet](https://leafletjs.com) e fundo do [OpenStreetMap](https://www.openstreetmap.org/copyright);
+  limites do IBGE preparados com [mapshaper](https://github.com/mbloch/mapshaper)
 - Hospedagem no **Vercel**
 
 ## Como rodar
@@ -74,15 +76,16 @@ secretas: o site só lê dados públicos e não precisa de permissão de escrita
 
 ```
 src/
-  routes/          páginas: início, indicador (série, tabela e CSV), glossário, "Sobre os dados" e
-                   "Situação dos dados"; sitemap.xml
-  features/        código específico de cada eixo: saude, educacao, assistencia
+  routes/          páginas: início, indicador (série, tabela e CSV), mapa, glossário, "Sobre os
+                   dados", "Situação dos dados", metodologia e privacidade; sitemap.xml
+  features/        código específico de cada eixo (saude, educacao, assistencia) e do mapa
   components/      componentes compartilhados (estados, cartão, gráfico, tabela e CSV)
   components/ui/   componentes base do shadcn/ui
   lib/             dados, validação de ambiente e utilitários
   types/           tipos compartilhados (banco.ts: formato das views do banco)
   test/            testes
-pipeline/          ingestão dos dados oficiais (ver docs/ingestao.md)
+pipeline/          ingestão dos dados oficiais (ver docs/ingestao.md); geo/ gera a malha do mapa
+public/geo/        camadas do mapa (bairros, área urbana/rural, setores), geradas por npm run geo:malha
 supabase/migrations/  migrações SQL do banco (ver docs/migracoes.md)
 supabase/seed/       dados fictícios de exemplo e script para removê-los
 docs/              operação (comece por aqui), dicionário de dados, modelo de dados, ingestão,

@@ -15,6 +15,31 @@ Situação de um valor (`situacao`):
 Períodos são gravados como o primeiro dia do período: `2025-01-01` para o ano de 2025 e
 `2025-03-01` para março de 2025.
 
+## IBGE — Malha de setores censitários do Censo 2022 (mapa)
+
+Usada só para desenhar o mapa (`/mapa`); não grava valores no banco. Gerada por
+`npm run geo:malha` (`pipeline/geo/gerar-malha.ts`), que grava em `public/geo/`.
+
+| Item               | Valor                                                                                                                                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Órgão              | IBGE                                                                                                                                                                                                      |
+| Arquivo            | `PI_setores_CD2022.gpkg` (setores do Piauí), em `geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_de_setores_censitarios__divisoes_intramunicipais/censo_2022/setores/gpkg/UF/PI/` |
+| Conferência        | `PI_bairros_CD2022.gpkg` (bairros do IBGE) e contorno da API de malhas v3 (`/api/v3/malhas/municipios/2203909`, período 2022)                                                                             |
+| Revisão do arquivo | publicado em 12/11/2024 (data do servidor do IBGE, gravada em `public/geo/metadados.json`)                                                                                                                |
+| Referência         | SIRGAS 2000 (EPSG:4674), convertido para WGS 84                                                                                                                                                           |
+| Licença            | dado público do IBGE; cite a fonte                                                                                                                                                                        |
+
+Camadas em `public/geo/`:
+
+| Arquivo            | Conteúdo                                                        | Campos                                       |
+| ------------------ | --------------------------------------------------------------- | -------------------------------------------- |
+| `municipio.json`   | contorno de Floriano (junção dos setores)                       | `codigo`, `nome`                             |
+| `situacao.json`    | área urbana (104 setores) e rural (19 setores)                  | `codigo` (`2203909_urbana`/`_rural`), `nome` |
+| `bairros.json`     | 40 bairros do IBGE, só na área urbana                           | `codigo` (10 dígitos), `nome`                |
+| `setores.json`     | 123 setores, só como desenho (3 urbanos e 19 rurais sem bairro) | `codigo` (15 dígitos), `situacao`, `bairro`  |
+| `aglomerados.json` | pontos dos 3 aglomerados rurais com nome, só como rótulo        | `nome`                                       |
+| `metadados.json`   | fonte, data de publicação, simplificação e número de feições    |                                              |
+
 ## IBGE — Estimativas da população residente
 
 | Campo         | Valor                                                        |
