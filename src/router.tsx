@@ -1,5 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
+import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
 import { routeTree } from "./routeTree.gen";
 
 export const getRouter = () => {
@@ -16,6 +17,10 @@ export const getRouter = () => {
     // O TanStack Query controla a validade do cache, não o router.
     defaultPreloadStaleTime: 0,
   });
+
+  // Envia ao navegador o cache montado no servidor; sem isso, cada página buscava os
+  // mesmos dados de novo depois de carregar. Também envolve o app no QueryClientProvider.
+  setupRouterSsrQueryIntegration({ router, queryClient });
 
   return router;
 };

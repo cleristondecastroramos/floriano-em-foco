@@ -72,3 +72,17 @@ test.describe("navegação", () => {
     }
   });
 });
+
+test("a página usa os dados do servidor, sem buscá-los de novo no navegador", async ({ page }) => {
+  for (const caminho of ["/", "/indicadores/mds_cras", "/fontes"]) {
+    const buscas: string[] = [];
+    const registrar = (r: { url: () => string }) => {
+      if (r.url().includes("/_serverFn/")) buscas.push(r.url());
+    };
+    page.on("request", registrar);
+    await page.goto(caminho);
+    await page.waitForLoadState("networkidle");
+    page.off("request", registrar);
+    expect(buscas, caminho).toEqual([]);
+  }
+});
