@@ -51,6 +51,14 @@ async function buscar<T>(
       if (i < tentativas) await dormir(esperaBaseMs * i);
     }
   }
-  const motivo = ultimo instanceof Error ? ultimo.message : String(ultimo);
+  const motivo = descreverErro(ultimo);
   throw new Error(`falha ao buscar ${new URL(url).host} após ${tentativas} tentativas: ${motivo}`);
+}
+
+/** Mensagem do erro com a causa de rede, se houver (o fetch do Node esconde em `cause`). */
+export function descreverErro(erro: unknown): string {
+  if (!(erro instanceof Error)) return String(erro);
+  const causa = erro.cause as { code?: unknown; message?: unknown } | undefined;
+  const detalhe = [causa?.code, causa?.message].filter((x) => typeof x === "string").join(" ");
+  return detalhe ? `${erro.message} (${detalhe})` : erro.message;
 }
