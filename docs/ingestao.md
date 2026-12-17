@@ -55,6 +55,7 @@ Cole esse `insert` no editor SQL do Lovable Cloud. O token local tem a descriç�
 ```bash
 npm run ingestao:local -- --seco   # confere sem gravar
 npm run ingestao:local             # grava CNES e INEP
+npm run ingestao:cnes              # rotina mensal: só o CNES (não baixa os ~232 MB do INEP)
 ```
 
 Frequência: o CNES é um retrato do cadastro no mês da coleta, então rode **uma vez por mês**
