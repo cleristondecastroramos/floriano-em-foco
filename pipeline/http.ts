@@ -19,7 +19,22 @@ export class ErroHttp extends Error {
 
 const dormir = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export async function buscarJson(url: string, opcoes: OpcoesBusca = {}): Promise<unknown> {
+export function buscarJson(url: string, opcoes: OpcoesBusca = {}): Promise<unknown> {
+  return buscar(url, opcoes, (r) => r.json());
+}
+
+/** Baixa um arquivo binário (por exemplo, um .zip) com as mesmas regras de novas tentativas. */
+export function buscarBytes(url: string, opcoes: OpcoesBusca = {}): Promise<Uint8Array> {
+  return buscar(url, { timeoutMs: 15 * 60_000, ...opcoes }, async (r) => {
+    return new Uint8Array(await r.arrayBuffer());
+  });
+}
+
+async function buscar<T>(
+  url: string,
+  opcoes: OpcoesBusca,
+  ler: (resposta: Response) => Promise<T>,
+): Promise<T> {
   const { tentativas = 4, timeoutMs = 60_000, esperaBaseMs = 3_000, fetchImpl = fetch } = opcoes;
   let ultimo: unknown;
   for (let i = 1; i <= tentativas; i++) {
@@ -29,7 +44,7 @@ export async function buscarJson(url: string, opcoes: OpcoesBusca = {}): Promise
         throw new ErroHttp(`${new URL(url).host} respondeu ${resposta.status}`, resposta.status);
       }
       if (!resposta.ok) throw new Error(`${new URL(url).host} respondeu ${resposta.status}`);
-      return await resposta.json();
+      return await ler(resposta);
     } catch (e) {
       if (e instanceof ErroHttp) throw e;
       ultimo = e;

@@ -1,0 +1,47 @@
+{
+  "anos": [
+    {
+      "ano": 2025,
+      "matriculas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E7": "Total",
+          "F8": "Educação Infantil4",
+          "I8": "Ensino Fundamental5",
+          "L8": "Ensino Médio8",
+          "F10": "Total",
+          "I10": "Total",
+          "L10": "Total"
+        },
+        "floriano": {
+          "C": "Floriano",
+          "D": "2203909",
+          "E": "15635",
+          "F": "2670",
+          "I": "7923",
+          "L": "2900"
+        }
+      },
+      "escolas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E7": "Total",
+          "F8": "Educação Infantil4",
+          "I8": "Ensino Fundamental5",
+          "L8": "Ensino Médio8",
+          "F10": "Total",
+          "I10": "Total",
+          "L10": "Total"
+        },
+        "floriano": {
+          "C": "Floriano",
+          "D": "2203909",
+          "E": "74",
+          "F": "40",
+          "I": "56",
+          "L": "13"
+        }
+      }
+    }
+  ]
+}
