@@ -171,6 +171,40 @@ describe("ingestao_carregar", () => {
     expect(rows).toEqual([{ periodo: "2024-01-01", valor: "12" }]);
   });
 
+  it("aceita indicador bienal, como o Ideb", async () => {
+    const bienal = lote([], {
+      indicadores: [
+        {
+          codigo: "teste_ideb",
+          eixo: "educacao",
+          nome: "Ideb de teste",
+          descricao: "Índice bienal",
+          unidade: "nota",
+          granularidade: "bienal",
+          nivel_territorial: "municipio",
+          casas_decimais: 1,
+        },
+      ],
+    });
+    bienal.valores = [
+      {
+        indicador_codigo: "teste_ideb",
+        territorio_codigo: "2203909",
+        periodo: "2023-01-01",
+        valor: 5.4,
+        situacao: "ok",
+        observacao: null,
+      },
+    ];
+    await carregar(bienal);
+    const { rows } = await comoAnon(() =>
+      db.query<{ granularidade: string; valor: string }>(
+        "select granularidade::text, valor::text from public.v_indicadores_recentes where indicador_codigo = 'teste_ideb'",
+      ),
+    );
+    expect(rows).toEqual([{ granularidade: "bienal", valor: "5.4" }]);
+  });
+
   const falhar = (fonte: Record<string, unknown>) =>
     comoAnon(() =>
       db.query<{ id: number }>(

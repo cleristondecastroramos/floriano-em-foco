@@ -33,7 +33,7 @@ export const esquemaIndicador = z.object({
   nome: z.string().min(1),
   descricao: z.string().min(1),
   unidade: z.string().min(1),
-  granularidade: z.enum(["anual", "mensal"]),
+  granularidade: z.enum(["anual", "bienal", "mensal"]),
   nivel_territorial: z.enum(["municipio", "regiao", "estado", "pais"]),
   formula: z.string(),
   como_ler: z.string(),

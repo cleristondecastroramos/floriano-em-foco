@@ -5,13 +5,15 @@ import type { Granularidade, ValorSerie } from "@/types/banco";
 
 export type Ponto = { periodo: string; valor: number; indice: number };
 
-/** Posição do período no tempo, em meses (anual usa o mês de janeiro). */
+/** Posição do período no tempo, em meses (anual e bienal usam o mês de janeiro). */
 export function indiceDoPeriodo(periodo: string): number {
   const [ano, mes] = periodo.split("-").map(Number);
   return (ano ?? 0) * 12 + ((mes ?? 1) - 1);
 }
 
-const passo = (granularidade: Granularidade) => (granularidade === "mensal" ? 1 : 12);
+/** Distância, em meses, entre dois períodos seguidos da série. */
+const PASSO: Record<Granularidade, number> = { mensal: 1, anual: 12, bienal: 24 };
+const passo = (granularidade: Granularidade) => PASSO[granularidade];
 
 /** Pontos com valor, em ordem de período. */
 export function pontosComValor(serie: ValorSerie[]): Ponto[] {

@@ -70,8 +70,8 @@ function PaginaIndicador() {
   const quantidade = pontosComValor(serie).length;
   const lacunas = periodosSemDado(serie, indicador.granularidade);
   const voltarPara = indicador.eixo === "contexto" ? undefined : indicador.eixo;
-  const tituloSerie = `${indicador.indicador_nome} em Floriano, por ${
-    indicador.granularidade === "mensal" ? "mês" : "ano"
+  const tituloSerie = `${indicador.indicador_nome} em Floriano, ${
+    { mensal: "por mês", anual: "por ano", bienal: "a cada dois anos" }[indicador.granularidade]
   }`;
 
   return (
