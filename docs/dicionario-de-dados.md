@@ -73,9 +73,9 @@ se forma a cada coleta. Unidades mistas e hospitais-dia não entram em "Hospitai
 | Código        | `inep_sinopse_educacao_basica`                                                                        |
 | Órgão         | INEP                                                                                                  |
 | Endereço      | https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/sinopses-estatisticas/educacao-basica |
-| Acesso        | `sinopse_estatistica_censo_escolar_<ano>.zip` (~232 MB em 2025), planilhas 1.1 e 3.1                  |
+| Acesso        | um `.zip` por ano (120 a 310 MB; o nome muda entre anos), planilhas 1.1 e 3.1                         |
 | Periodicidade | anual; data de referência: última quarta-feira de maio                                                |
-| Anos          | 2025 (cada ano novo só entra depois de conferido o leiaute)                                           |
+| Anos          | 2019 a 2025 (cada ano novo só entra depois de conferido o leiaute)                                    |
 | Licença       | portal do INEP sob CC BY-ND 3.0; números reproduzidos sem alteração, com citação                      |
 
 Todas as redes (federal, estadual, municipal e privada).
@@ -90,7 +90,10 @@ Todas as redes (federal, estadual, municipal e privada).
 
 Notas do INEP: o mesmo aluno pode ter mais de uma matrícula; não inclui atividade complementar
 nem AEE; só conta escolas em atividade e com ao menos uma matrícula. O cabeçalho das planilhas é
-conferido a cada carga: se o leiaute mudar, a carga falha em vez de gravar a coluna errada.
+conferido a cada carga: se o leiaute mudar, a carga falha em vez de gravar a coluna errada. As
+colunas de dados são as mesmas de 2019 a 2025; de 2019 a 2021 o cabeçalho das etapas fica uma
+linha acima (e, na 3.1, o "Total" geral fica em E8), e o módulo confere cada ano no seu leiaute.
+As notas de rodapé das duas tabelas têm o mesmo texto em todos os anos.
 Célula não numérica vira `indisponivel`.
 
 ## MDS — MI Social (Cadastro Único, Bolsa Família e CadSUAS)

@@ -1,11 +1,12 @@
 // INEP — Sinopse Estatística da Educação Básica (Censo Escolar).
 // Página oficial: https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/sinopses-estatisticas/educacao-basica
-// Confirmado em 16/12/2026:
-//   - arquivo de 2025: .../dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip
-//     (~232 MB; contém um .xlsx e um .ods com o mesmo conteúdo)
+// Confirmado em 16/12/2026 (2025) e em 17/12/2026 (2019 a 2024, arquivo por arquivo):
+//   - cada ano tem um .zip (120 a 310 MB) com um .xlsx e um .ods de mesmo conteúdo; o nome do
+//     arquivo mudou ao longo dos anos (ver ARQUIVOS)
 //   - planilha "Educação Básica 1.1": matrículas por etapa, por município (coluna D = código IBGE)
 //   - planilha "Educação Básica 3.1": estabelecimentos por etapa, por município
-//   - colunas E (total), F (educação infantil), I (ensino fundamental), L (ensino médio)
+//   - colunas E (total), F (educação infantil), I (ensino fundamental), L (ensino médio),
+//     iguais de 2019 a 2025; só a linha do cabeçalho muda (ver cabecalhoEsperado)
 //   - notas do INEP: o mesmo aluno pode ter mais de uma matrícula; o mesmo estabelecimento pode
 //     oferecer mais de uma etapa; só conta estabelecimentos em atividade na data de referência
 //     (última quarta-feira de maio) e com ao menos uma matrícula.
@@ -28,10 +29,45 @@ import { abrirXlsx, type Linha } from "../xlsx.ts";
 export const CODIGO_FONTE = "inep_sinopse_educacao_basica";
 const TERRITORIO = "2203909";
 
-/** Anos cujo leiaute foi conferido. Para incluir um ano, confira o arquivo e as colunas. */
-export const ANOS = [2025] as const;
-export const urlDoAno = (ano: number) =>
-  `https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_${ano}.zip`;
+const DOWNLOAD = "https://download.inep.gov.br";
+/**
+ * Endereço oficial de cada ano, copiado da página da Sinopse. Para incluir um ano, confira o
+ * arquivo, o título e o cabeçalho das planilhas 1.1 e 3.1 e acrescente-o aqui.
+ */
+const ARQUIVOS: Readonly<Record<number, string>> = {
+  2019: `${DOWNLOAD}/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_educacao_basica_2019.zip`,
+  2020: `${DOWNLOAD}/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2020.zip`,
+  2021: `${DOWNLOAD}/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2021.zip`,
+  2022: `${DOWNLOAD}/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2022.zip`,
+  2023: `${DOWNLOAD}/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2023.zip`,
+  2024: `${DOWNLOAD}/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2024.zip`,
+  2025: `${DOWNLOAD}/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip`,
+};
+
+/** Anos cujo arquivo e leiaute foram conferidos, em ordem. */
+export const ANOS: readonly number[] = Object.keys(ARQUIVOS)
+  .map(Number)
+  .sort((a, b) => a - b);
+
+export function urlDoAno(ano: number): string {
+  const url = ARQUIVOS[ano];
+  if (!url) throw new Error(`ano ${ano} da Sinopse não conferido (anos: ${ANOS.join(", ")})`);
+  return url;
+}
+
+/**
+ * Anos a baixar nesta execução. Cada ano custa de 120 a 310 MB de download; depois da carga
+ * inicial, basta baixar o ano novo: `INEP_ANOS=2026`. Sem a variável, baixa todos.
+ */
+export function anosDaExecucao(texto: string | undefined = process.env["INEP_ANOS"]): number[] {
+  if (!texto?.trim()) return [...ANOS];
+  const anos = texto.split(",").map((t) => Number(t.trim()));
+  const invalidos = anos.filter((a) => !ANOS.includes(a));
+  if (invalidos.length > 0 || anos.length === 0) {
+    throw new Error(`INEP_ANOS inválido: "${texto}" (anos conferidos: ${ANOS.join(", ")})`);
+  }
+  return [...new Set(anos)].sort((a, b) => a - b);
+}
 
 const TABELAS = {
   matriculas: {
@@ -46,16 +82,24 @@ const TABELAS = {
 type Tabela = keyof typeof TABELAS;
 
 // Células do cabeçalho conferidas (texto sem as chamadas numéricas de nota).
-const CABECALHO: Record<string, string> = {
+// De 2022 em diante os subtotais das etapas ficam na linha 10. De 2019 a 2021 ficam na
+// linha 9, e na tabela 3.1 o "Total" geral fica em E8. As colunas de dados não mudam.
+const ETAPAS = { F8: "Educação Infantil", I8: "Ensino Fundamental", L8: "Ensino Médio" };
+const LINHA_10 = {
   D6: "Código do Município",
   E7: "Total",
-  F8: "Educação Infantil",
-  I8: "Ensino Fundamental",
-  L8: "Ensino Médio",
+  ...ETAPAS,
   F10: "Total",
   I10: "Total",
   L10: "Total",
 };
+const LINHA_9 = { ...ETAPAS, F9: "Total", I9: "Total", L9: "Total" };
+
+export function cabecalhoEsperado(ano: number, tabela: Tabela): Readonly<Record<string, string>> {
+  if (ano >= 2022) return LINHA_10;
+  if (tabela === "matriculas") return { D6: "Código do Município", E7: "Total", ...LINHA_9 };
+  return { D6: "Código do Município", E8: "Total", ...LINHA_9 };
+}
 const COLUNAS_DADOS = ["C", "D", "E", "F", "I", "L"] as const;
 
 const esquemaTabela = z.object({
@@ -73,7 +117,12 @@ const esquemaBruto = z.object({
 });
 export type Bruto = z.infer<typeof esquemaBruto>;
 
-const semNota = (texto: string) => texto.trim().replace(/\d+$/, "").trim();
+/** Tira a chamada de nota do fim do texto: "Total5" e "Total1-4" viram "Total". */
+const semNota = (texto: string) =>
+  texto
+    .trim()
+    .replace(/\d+(-\d+)?$/, "")
+    .trim();
 
 /** Extrai de uma planilha só o cabeçalho conferido e a linha de Floriano. */
 export function extrairTabela(linhas: Linha[], tabela: Tabela, ano: number) {
@@ -83,7 +132,7 @@ export function extrairTabela(linhas: Linha[], tabela: Tabela, ano: number) {
     throw new Error(`título inesperado em "${TABELAS[tabela].planilha}": ${titulo.slice(0, 120)}`);
   }
   const cabecalho: Record<string, string> = {};
-  for (const ref of Object.keys(CABECALHO)) {
+  for (const ref of Object.keys(cabecalhoEsperado(ano, tabela))) {
     const [, coluna, numero] = /^([A-Z]+)(\d+)$/.exec(ref)!;
     cabecalho[ref] = porNumero.get(Number(numero))?.[coluna!] ?? "";
   }
@@ -191,7 +240,7 @@ export function transformar(entrada: unknown): Lote {
   for (const a of bruto.anos) {
     for (const tabela of ["matriculas", "escolas"] as const) {
       const { cabecalho, floriano } = a[tabela];
-      for (const [ref, esperado] of Object.entries(CABECALHO)) {
+      for (const [ref, esperado] of Object.entries(cabecalhoEsperado(a.ano, tabela))) {
         if (semNota(cabecalho[ref] ?? "") !== esperado) {
           throw new Error(
             `leiaute da Sinopse ${a.ano} mudou: ${TABELAS[tabela].planilha} ${ref} = ` +
@@ -228,11 +277,12 @@ export function transformar(entrada: unknown): Lote {
 }
 
 export async function extrair(
-  opcoes: { baixar?: (url: string) => Promise<Uint8Array> } = {},
+  opcoes: { baixar?: (url: string) => Promise<Uint8Array>; anos?: readonly number[] } = {},
 ): Promise<Bruto> {
   const baixar = opcoes.baixar ?? ((url: string) => buscarBytes(url));
   const anos: Bruto["anos"] = [];
-  for (const ano of ANOS) {
+  // Um ano por vez: o zip de cada ano sai da memória antes de baixar o próximo.
+  for (const ano of opcoes.anos ?? anosDaExecucao()) {
     const zip = await baixar(urlDoAno(ano));
     const dentro = unzipSync(zip, { filter: (f) => f.name.toLowerCase().endsWith(".xlsx") });
     const arquivos = Object.values(dentro);

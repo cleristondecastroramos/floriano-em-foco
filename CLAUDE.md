@@ -87,6 +87,7 @@ supabase/config.toml      id do projeto Lovable Cloud
 | `SUPABASE_URL`             | servidor | URL do projeto                                            |
 | `SUPABASE_PUBLISHABLE_KEY` | servidor | chave pública; chaves secretas são recusadas por `env.ts` |
 | `INGESTAO_TOKEN`           | CI/local | segredo do GitHub Actions; token local só no `.env`       |
+| `INEP_ANOS`                | local    | opcional; anos da Sinopse a baixar (ex.: `2026`)          |
 
 Valores nunca vão para o repositório nem para respostas. `.env` é ignorado pelo git;
 use `.env.example`. Variáveis `VITE_*` são expostas no navegador: nunca coloque segredos nelas.

@@ -1,0 +1,262 @@
+{
+  "anos": [
+    {
+      "ano": 2019,
+      "matriculas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E7": "Total1-4",
+          "F8": "Educação Infantil",
+          "I8": "Ensino Fundamental",
+          "L8": "Ensino Médio",
+          "F9": "Total5",
+          "I9": "Total6",
+          "L9": "Total9"
+        },
+        "floriano": {
+          "C": "Floriano ",
+          "D": "2203909",
+          "E": "17589",
+          "F": "2615",
+          "I": "7928",
+          "L": "3105"
+        }
+      },
+      "escolas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E8": "Total1-3",
+          "F8": "Educação Infantil",
+          "I8": "Ensino Fundamental",
+          "L8": "Ensino Médio",
+          "F9": "Total4",
+          "I9": "Total5",
+          "L9": "Total8"
+        },
+        "floriano": {
+          "C": "Floriano ",
+          "D": "2203909",
+          "E": "82",
+          "F": "49",
+          "I": "67",
+          "L": "11"
+        }
+      }
+    },
+    {
+      "ano": 2020,
+      "matriculas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E7": "Total1-4",
+          "F8": "Educação Infantil",
+          "I8": "Ensino Fundamental",
+          "L8": "Ensino Médio",
+          "F9": "Total5",
+          "I9": "Total6",
+          "L9": "Total9"
+        },
+        "floriano": {
+          "C": "Floriano ",
+          "D": "2203909",
+          "E": "16572",
+          "F": "2633",
+          "I": "7841",
+          "L": "3126"
+        }
+      },
+      "escolas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E8": "Total1-3",
+          "F8": "Educação Infantil",
+          "I8": "Ensino Fundamental",
+          "L8": "Ensino Médio",
+          "F9": "Total4",
+          "I9": "Total5",
+          "L9": "Total8"
+        },
+        "floriano": {
+          "C": "Floriano ",
+          "D": "2203909",
+          "E": "81",
+          "F": "49",
+          "I": "67",
+          "L": "12"
+        }
+      }
+    },
+    {
+      "ano": 2021,
+      "matriculas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E7": "Total1-4",
+          "F8": "Educação Infantil",
+          "I8": "Ensino Fundamental",
+          "L8": "Ensino Médio",
+          "F9": "Total5",
+          "I9": "Total6",
+          "L9": "Total9"
+        },
+        "floriano": {
+          "C": "Floriano ",
+          "D": "2203909",
+          "E": "15797",
+          "F": "2293",
+          "I": "7836",
+          "L": "2970"
+        }
+      },
+      "escolas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E8": "Total1-3",
+          "F8": "Educação Infantil",
+          "I8": "Ensino Fundamental",
+          "L8": "Ensino Médio",
+          "F9": "Total4",
+          "I9": "Total5",
+          "L9": "Total8"
+        },
+        "floriano": {
+          "C": "Floriano ",
+          "D": "2203909",
+          "E": "82",
+          "F": "50",
+          "I": "67",
+          "L": "12"
+        }
+      }
+    },
+    {
+      "ano": 2022,
+      "matriculas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E7": "Total1-4",
+          "F8": "Educação Infantil",
+          "I8": "Ensino Fundamental",
+          "L8": "Ensino Médio",
+          "F10": "Total5",
+          "I10": "Total6",
+          "L10": "Total9"
+        },
+        "floriano": {
+          "C": "Floriano ",
+          "D": "2203909",
+          "E": "16455",
+          "F": "2641",
+          "I": "8039",
+          "L": "3120"
+        }
+      },
+      "escolas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E7": "Total1-3",
+          "F8": "Educação Infantil",
+          "I8": "Ensino Fundamental",
+          "L8": "Ensino Médio",
+          "F10": "Total4",
+          "I10": "Total5",
+          "L10": "Total8"
+        },
+        "floriano": {
+          "C": "Floriano ",
+          "D": "2203909",
+          "E": "82",
+          "F": "51",
+          "I": "64",
+          "L": "12"
+        }
+      }
+    },
+    {
+      "ano": 2023,
+      "matriculas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E7": "Total1-4",
+          "F8": "Educação Infantil",
+          "I8": "Ensino Fundamental",
+          "L8": "Ensino Médio",
+          "F10": "Total5",
+          "I10": "Total6",
+          "L10": "Total9"
+        },
+        "floriano": {
+          "C": "Floriano ",
+          "D": "2203909",
+          "E": "16039",
+          "F": "2761",
+          "I": "7964",
+          "L": "2849"
+        }
+      },
+      "escolas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E7": "Total1-3",
+          "F8": "Educação Infantil",
+          "I8": "Ensino Fundamental",
+          "L8": "Ensino Médio",
+          "F10": "Total4",
+          "I10": "Total5",
+          "L10": "Total8"
+        },
+        "floriano": {
+          "C": "Floriano ",
+          "D": "2203909",
+          "E": "79",
+          "F": "47",
+          "I": "61",
+          "L": "13"
+        }
+      }
+    },
+    {
+      "ano": 2024,
+      "matriculas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E7": "Total1-4",
+          "F8": "Educação Infantil",
+          "I8": "Ensino Fundamental",
+          "L8": "Ensino Médio",
+          "F10": "Total5",
+          "I10": "Total6",
+          "L10": "Total9"
+        },
+        "floriano": {
+          "C": "Floriano ",
+          "D": "2203909",
+          "E": "15834",
+          "F": "2677",
+          "I": "7945",
+          "L": "2928"
+        }
+      },
+      "escolas": {
+        "cabecalho": {
+          "D6": "Código do Município",
+          "E7": "Total1-3",
+          "F8": "Educação Infantil",
+          "I8": "Ensino Fundamental",
+          "L8": "Ensino Médio",
+          "F10": "Total4",
+          "I10": "Total5",
+          "L10": "Total8"
+        },
+        "floriano": {
+          "C": "Floriano ",
+          "D": "2203909",
+          "E": "77",
+          "F": "45",
+          "I": "59",
+          "L": "13"
+        }
+      }
+    }
+  ]
+}
