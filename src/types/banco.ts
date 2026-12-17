@@ -79,6 +79,15 @@ export const esquemaStatusFonte = z.object({
   ultima_carga_em: z.string().nullable(),
 });
 
+/** Colunas públicas de public.cargas (as mensagens de erro não são públicas). */
+export const esquemaCarga = z.object({
+  fonte_codigo: z.string(),
+  inicio: z.string(),
+  status: z.enum(["em_andamento", "sucesso", "falha"]),
+});
+
 export type FontePublica = z.infer<typeof esquemaFonte> & {
   ultima_carga_em: string | null;
+  /** Última tentativa de carga, bem-sucedida ou não. */
+  ultima_tentativa: { em: string; status: "em_andamento" | "sucesso" | "falha" } | null;
 };

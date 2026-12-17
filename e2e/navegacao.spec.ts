@@ -63,6 +63,7 @@ test.describe("navegação", () => {
       "/indicadores/mds_bolsa_familia_familias",
       "/glossario",
       "/fontes",
+      "/situacao",
     ]) {
       await page.goto(caminho);
       const sobra = await page.evaluate(
@@ -85,4 +86,19 @@ test("a página usa os dados do servidor, sem buscá-los de novo no navegador", 
     page.off("request", registrar);
     expect(buscas, caminho).toEqual([]);
   }
+});
+
+test("situação dos dados mostra cada fonte com data e situação", async ({ page }) => {
+  await page.goto("/situacao");
+  await expect(page.getByRole("heading", { level: 1, name: "Situação dos dados" })).toBeVisible();
+  const fontes = page.getByRole("table").first().getByRole("row");
+  await expect(fontes).toHaveCount(5);
+  for (const linha of (await fontes.all()).slice(1)) {
+    await expect(linha.getByRole("cell").nth(1)).toHaveText(/\d{2}\/\d{2}\/\d{4}/);
+    await expect(linha.getByRole("cell").nth(2)).toHaveText(
+      /Em dia|Atualização atrasada|Última tentativa falhou/,
+    );
+  }
+  await page.getByRole("link", { name: "População estimada" }).click();
+  await expect(page).toHaveURL(/\/indicadores\/populacao_estimada$/);
 });

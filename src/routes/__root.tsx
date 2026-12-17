@@ -158,7 +158,8 @@ function RootComponent() {
           oficiais e públicas, sem dados pessoais.
         </p>
         <p>
-          <Link to="/fontes">Sobre os dados</Link> · <Link to="/glossario">Glossário</Link>
+          <Link to="/fontes">Sobre os dados</Link> · <Link to="/situacao">Situação dos dados</Link>{" "}
+          · <Link to="/glossario">Glossário</Link>
         </p>
       </footer>
     </>

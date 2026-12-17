@@ -80,6 +80,10 @@ function SobreOsDados() {
         </ul>
       </section>
 
+      <p className="page-footer-note">
+        Para ver se cada fonte está em dia, veja a <Link to="/situacao">situação dos dados</Link>.
+      </p>
+
       <section aria-labelledby="lista-fontes">
         <h2 id="lista-fontes" className="section-title">
           Fontes

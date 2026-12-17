@@ -1,0 +1,38 @@
+import type { FontePublica } from "@/types/banco";
+
+/**
+ * Como cada fonte é atualizada neste site (ver docs/operacao.md) e o prazo, em dias, depois do
+ * qual a atualização é considerada atrasada. O prazo dá folga para feriados e instabilidade.
+ */
+export const rotinas: Record<string, { como: string; prazoDias: number }> = {
+  ibge_estimativas_populacao: { como: "automática, toda segunda-feira", prazoDias: 10 },
+  mds_misocial: { como: "automática, toda segunda-feira", prazoDias: 10 },
+  ms_cnes_estabelecimentos: { como: "manual, uma vez por mês", prazoDias: 40 },
+  inep_sinopse_educacao_basica: {
+    como: "manual, quando o INEP publica uma nova Sinopse (uma vez por ano)",
+    prazoDias: 400,
+  },
+};
+
+export type Situacao = "em_dia" | "atrasada" | "falhou" | "nunca_carregada";
+
+export const textoDaSituacao: Record<Situacao, string> = {
+  em_dia: "Em dia",
+  atrasada: "Atualização atrasada",
+  falhou: "Última tentativa falhou",
+  nunca_carregada: "Ainda não carregada",
+};
+
+const DIA = 24 * 60 * 60 * 1000;
+
+/** Situação de uma fonte na data `agora`. Uma falha recente aparece mesmo com dados válidos. */
+export function avaliarSituacao(
+  fonte: Pick<FontePublica, "codigo" | "ultima_carga_em" | "ultima_tentativa">,
+  agora: Date,
+): Situacao {
+  if (!fonte.ultima_carga_em) return "nunca_carregada";
+  if (fonte.ultima_tentativa?.status === "falha") return "falhou";
+  const prazo = rotinas[fonte.codigo]?.prazoDias ?? 40;
+  const dias = (agora.getTime() - new Date(fonte.ultima_carga_em).getTime()) / DIA;
+  return dias > prazo ? "atrasada" : "em_dia";
+}

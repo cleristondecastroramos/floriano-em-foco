@@ -673,6 +673,35 @@ summary:focus-visible {
   color: var(--muted-foreground);
   font-size: 13px;
 }
+.table-wrapper-plain {
+  max-height: none;
+}
+.table-wrapper:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.table-link {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-weight: 550;
+}
+.status-em_dia {
+  color: var(--primary);
+}
+.status-atrasada,
+.status-nunca_carregada {
+  color: oklch(0.47 0.11 70);
+}
+.status-falhou {
+  color: oklch(0.5 0.19 27);
+}
 .source-card .indicator-source a {
   overflow-wrap: anywhere;
 }
