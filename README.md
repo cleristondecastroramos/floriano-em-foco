@@ -50,6 +50,7 @@ npm run dev            # http://localhost:3000 (ou a próxima porta livre)
 | `npm run typecheck`                       | checagem de tipos (TypeScript)                                         |
 | `npm test`                                | testes (Vitest)                                                        |
 | `npm run ingestao -- --seco`              | baixa e valida os dados das fontes, sem gravar (ver docs/ingestao.md)  |
+| `npm run ingestao:local`                  | grava CNES e INEP a partir do computador do mantenedor                 |
 
 ## Variáveis de ambiente
 

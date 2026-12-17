@@ -31,14 +31,41 @@ npm run ingestao -- --seco ibge_estimativas_populacao
 ```
 
 O modo seco não precisa de variáveis de ambiente: ele baixa, transforma, valida e mostra um
-resumo. A gravação real roda no GitHub Actions; para rodar localmente, defina
-`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` e `INGESTAO_TOKEN` só na sessão do terminal.
+resumo. A gravação real de IBGE e MDS roda no GitHub Actions; CNES e INEP rodam no computador
+do mantenedor (ver "Execução local").
+
+## Execução local (CNES e INEP)
+
+As APIs do CNES e o servidor de downloads do INEP não respondem de forma confiável aos
+servidores do GitHub, que ficam fora do Brasil (timeout na conexão e no DNS), mas respondem
+normalmente a partir do Brasil. Por isso essas duas fontes rodam no computador do mantenedor.
+
+**Uma vez só, para criar o token local:**
+
+```bash
+npm run ingestao:token-local
+```
+
+O comando gera um token, grava em `.env` (ignorado pelo git) e mostra só o `insert` com o hash.
+Cole esse `insert` no editor SQL do Lovable Cloud. O token local tem a descrição
+"Execução local" e pode ser revogado sem afetar o do GitHub (ver `docs/migracoes.md`).
+
+**Para carregar:**
+
+```bash
+npm run ingestao:local -- --seco   # confere sem gravar
+npm run ingestao:local             # grava CNES e INEP
+```
+
+Frequência: o CNES é um retrato do cadastro no mês da coleta, então rode **uma vez por mês**
+(sem rodar, o mês fica sem dado). O INEP é anual: rode quando sair uma nova Sinopse do Censo
+Escolar e o ano for acrescentado em `ANOS` de `pipeline/fontes/inep-sinopse.ts`.
 
 ## Agendamento (GitHub Actions)
 
-O workflow `.github/workflows/ingestao.yml` roda toda segunda-feira às 9h UTC (6h em Brasília)
-e pode ser disparado à mão em _Actions → Ingestão de dados → Run workflow_, escolhendo fontes e
-o modo seco. Para ativá-lo:
+O workflow `.github/workflows/ingestao.yml` roda toda segunda-feira às 9h UTC (6h em Brasília),
+só com IBGE e MDS, e pode ser disparado à mão em _Actions → Ingestão de dados → Run workflow_,
+escolhendo fontes e o modo seco. Para ativá-lo:
 
 1. Crie o token de ingestão e registre o hash no banco (ver `docs/migracoes.md`).
 2. Em _Settings → Secrets and variables → Actions_, crie os **segredos** `SUPABASE_URL`,
@@ -56,18 +83,19 @@ no editor SQL.
 1. Confirme na documentação oficial o endereço, o formato, os códigos e a licença. Anote as
    evidências no topo do módulo.
 2. Grave uma resposta real reduzida em `pipeline/test/fixtures/`.
-3. Crie `pipeline/fontes/<fonte>.ts` com `extrair`, `transformar` e `CODIGO_FONTE`, e registre o
+3. Crie `pipeline/fontes/<fonte>.ts` com `extrair`, `transformar`, `CODIGO_FONTE` e `FONTE`
+   (dados da fonte, também enviados quando a carga falha), e registre o
    módulo na lista `fontes` de `pipeline/executar.ts`.
 4. Escreva os testes (transformação, símbolos de sigilo, lote aceito pelo banco).
 5. Documente os indicadores em `docs/dicionario-de-dados.md`.
 
 ## Situação das fontes
 
-| Fonte                                              | Situação                                                                                     |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| IBGE — estimativas de população (6579)             | implementada                                                                                 |
-| CNES — estabelecimentos ativos                     | implementada (API do Ministério da Saúde; instável, por isso as buscas têm novas tentativas) |
-| INEP — Sinopse do Censo Escolar                    | implementada para 2025; baixa ~232 MB a cada execução                                        |
-| CNES — leitos (`/assistencia-a-saude/cnes-leitos`) | descartada: a série para Floriano termina em 2014 e traz um único estabelecimento            |
-| INEP — Ideb e taxas de rendimento                  | arquivos não localizados nas páginas oficiais                                                |
-| MDS — CadÚnico, Bolsa Família, CRAS e CREAS        | implementada pelo serviço MI Social, sem documentação oficial dos campos (uso aprovado)      |
+| Fonte                                              | Situação                                                                                |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| IBGE — estimativas de população (6579)             | implementada                                                                            |
+| CNES — estabelecimentos ativos                     | implementada; roda no computador do mantenedor, uma vez por mês (API bloqueia o GitHub) |
+| INEP — Sinopse do Censo Escolar                    | implementada para 2025; roda no computador do mantenedor (~232 MB por execução)         |
+| CNES — leitos (`/assistencia-a-saude/cnes-leitos`) | descartada: a série para Floriano termina em 2014 e traz um único estabelecimento       |
+| INEP — Ideb e taxas de rendimento                  | arquivos não localizados nas páginas oficiais                                           |
+| MDS — CadÚnico, Bolsa Família, CRAS e CREAS        | implementada pelo serviço MI Social, sem documentação oficial dos campos (uso aprovado) |

@@ -61,13 +61,19 @@ node -e "const c=require('crypto');const t=c.randomBytes(32).toString('base64url
    values ('GitHub Actions', '<HASH>');
    ```
 
-**Revogar um token** (por exemplo, se vazar):
+**Revogar um token** (por exemplo, se vazar). Primeiro veja os tokens e anote o `id` do que
+vai sair; revogue só ele, para não derrubar os outros:
 
 ```sql
-update interno.tokens_ingestao set revogado_em = now() where revogado_em is null;
+select id, descricao, criado_em, revogado_em from interno.tokens_ingestao order by id;
+update interno.tokens_ingestao set revogado_em = now() where id = <id>;
 ```
 
-Depois, crie um token novo e atualize o segredo no GitHub.
+Depois, crie um token novo e atualize o segredo no GitHub (ou rode de novo
+`npm run ingestao:token-local`, se for o token local).
+
+O token local (descrição "Execução local") é separado do token do GitHub e fica só no `.env`
+do computador do mantenedor; ver "Execução local" em `docs/ingestao.md`.
 
 ## Conferências úteis
 
