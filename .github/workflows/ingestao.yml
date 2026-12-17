@@ -42,6 +42,8 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
           INGESTAO_TOKEN: ${{ secrets.INGESTAO_TOKEN }}
+          # Intermediária que o servidor do INEP não envia (ver pipeline/certificados/README.md).
+          NODE_EXTRA_CA_CERTS: pipeline/certificados/rnp-icpedu-gr46-ov-tls-ca-2025.pem
           FONTES: ${{ inputs.fontes }}
           SECO: ${{ inputs.seco && '--seco' || '' }}
         # FONTES e SECO entram por variável de ambiente, nunca interpolados no script.

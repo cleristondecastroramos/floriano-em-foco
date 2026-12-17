@@ -95,6 +95,21 @@ describe("buscarJson", () => {
     expect(naoAchou).toHaveBeenCalledTimes(1);
   });
 
+  it("mostra a causa de rede da falha", async () => {
+    const recusa = vi.fn(async () => {
+      throw new TypeError("fetch failed", {
+        cause: Object.assign(new Error("connect ECONNREFUSED"), { code: "ECONNREFUSED" }),
+      });
+    });
+    await expect(
+      buscarJson("https://x.gov.br/a", {
+        fetchImpl: recusa as never,
+        esperaBaseMs: 0,
+        tentativas: 1,
+      }),
+    ).rejects.toThrow("fetch failed (ECONNREFUSED connect ECONNREFUSED)");
+  });
+
   it("desiste depois do número máximo de tentativas", async () => {
     const fora = vi.fn(async () => new Response("", { status: 503 }));
     await expect(
