@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { QueryClient } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
@@ -121,12 +121,11 @@ function useMedicaoDeAcessos() {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
   useFocoAoNavegar();
   useMedicaoDeAcessos();
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
       <a href="#conteudo" className="skip-link">
         Pular para o conteúdo
       </a>
@@ -162,6 +161,6 @@ function RootComponent() {
           <Link to="/fontes">Sobre os dados</Link> · <Link to="/glossario">Glossário</Link>
         </p>
       </footer>
-    </QueryClientProvider>
+    </>
   );
 }
