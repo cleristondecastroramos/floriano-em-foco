@@ -1,4 +1,5 @@
 import {
+  Link,
   createFileRoute,
   useHydrated,
   useRouter,
@@ -11,6 +12,8 @@ import { z } from "zod";
 import {
   eixos,
   filtrarIndicadores,
+  formatarPeriodo,
+  formatarValor,
   indicadoresQueryOptions,
   normalizarEixo,
   temDadosDeExemplo,
@@ -34,7 +37,7 @@ export const Route = createFileRoute("/")({
     ],
   }),
   pendingComponent: () => (
-    <main>
+    <main id="conteudo" tabIndex={-1}>
       <EstadoCarregando mensagem="Carregando indicadores…" />
     </main>
   ),
@@ -45,7 +48,7 @@ export const Route = createFileRoute("/")({
 function ErroIndicadores({ reset }: ErrorComponentProps) {
   const router = useRouter();
   return (
-    <main>
+    <main id="conteudo" tabIndex={-1}>
       <EstadoErro
         titulo="Não foi possível carregar os indicadores"
         aoTentarNovamente={() => {
@@ -63,9 +66,10 @@ function Index() {
   const { eixo } = Route.useSearch();
   const navigate = Route.useNavigate();
   const eixoAtivo = normalizarEixo(eixo);
+  const populacao = indicadores.find((i) => i.indicador_codigo === "populacao_estimada");
 
   return (
-    <main className="dashboard" aria-busy={!hydrated}>
+    <main id="conteudo" tabIndex={-1} className="dashboard" aria-busy={!hydrated}>
       <header className="page-header">
         <p className="eyebrow">DADOS PÚBLICOS · FLORIANO, PI</p>
         <h1>
@@ -74,6 +78,20 @@ function Index() {
         <p className="page-description">
           Um olhar sobre a saúde, a educação e a assistência social do município.
         </p>
+        {populacao && (
+          <p className="context-strip">
+            População estimada:{" "}
+            <strong>
+              {formatarValor(populacao)} {populacao.situacao === "ok" && populacao.unidade}
+            </strong>{" "}
+            em {formatarPeriodo(populacao.periodo, populacao.granularidade)} (
+            {populacao.fonte_orgao}
+            ).{" "}
+            <Link to="/indicadores/$codigo" params={{ codigo: populacao.indicador_codigo }}>
+              Ver série histórica
+            </Link>
+          </p>
+        )}
       </header>
 
       {temDadosDeExemplo(indicadores) && (

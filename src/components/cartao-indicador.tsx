@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+
 import {
   formatarData,
   formatarPeriodo,
@@ -13,8 +15,17 @@ export function CartaoIndicador({ indicador }: { indicador: IndicadorRecente }) 
   return (
     <article className="indicator-card">
       <div className="card-heading">
-        <h3>{indicador.indicador_nome}</h3>
-        <span className="year" title="Período de referência">
+        <h3>
+          <Link
+            to="/indicadores/$codigo"
+            params={{ codigo: indicador.indicador_codigo }}
+            className="card-link"
+          >
+            {indicador.indicador_nome}
+          </Link>
+        </h3>
+        <span className="year">
+          <span className="sr-only">Período de referência: </span>
           {periodo}
         </span>
       </div>

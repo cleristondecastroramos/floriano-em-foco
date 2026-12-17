@@ -4,18 +4,23 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { EstadoErro } from "@/components/estados";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <main
+      id="conteudo"
+      tabIndex={-1}
+      className="flex min-h-[60vh] items-center justify-center bg-background px-4"
+    >
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
@@ -31,7 +36,7 @@ function NotFoundComponent() {
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -40,7 +45,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
-    <main className="min-h-screen bg-background">
+    <main id="conteudo" tabIndex={-1} className="min-h-[60vh] bg-background">
       <EstadoErro
         titulo="Não foi possível carregar a página"
         descricao="Ocorreu um erro. Tente novamente ou volte ao início."
@@ -95,12 +100,58 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+/** Ao trocar de página, leva o foco ao conteúdo, para leitores de tela anunciarem a mudança. */
+function useFocoAoNavegar() {
+  const caminho = useRouterState({ select: (s) => s.location.pathname });
+  const anterior = useRef(caminho);
+  useEffect(() => {
+    if (anterior.current === caminho) return;
+    anterior.current = caminho;
+    document.getElementById("conteudo")?.focus();
+  }, [caminho]);
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useFocoAoNavegar();
 
   return (
     <QueryClientProvider client={queryClient}>
+      <a href="#conteudo" className="skip-link">
+        Pular para o conteúdo
+      </a>
+      <header className="site-header">
+        <div className="site-header-inner">
+          <Link to="/" className="brand">
+            Floriano <span>em Foco</span>
+          </Link>
+          <nav aria-label="Principal">
+            <ul className="site-nav">
+              <li>
+                <Link to="/" activeOptions={{ exact: true, includeSearch: false }}>
+                  Indicadores
+                </Link>
+              </li>
+              <li>
+                <Link to="/fontes">Sobre os dados</Link>
+              </li>
+              <li>
+                <Link to="/glossario">Glossário</Link>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </header>
       <Outlet />
+      <footer className="site-footer">
+        <p>
+          Projeto de extensão da UFPI (CST em Gestão de Dados, Polo de Floriano). Números de fontes
+          oficiais e públicas, sem dados pessoais.
+        </p>
+        <p>
+          <Link to="/fontes">Sobre os dados</Link> · <Link to="/glossario">Glossário</Link>
+        </p>
+      </footer>
     </QueryClientProvider>
   );
 }
