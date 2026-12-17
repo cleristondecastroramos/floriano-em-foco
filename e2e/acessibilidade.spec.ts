@@ -9,6 +9,8 @@ const paginas = [
   "/glossario",
   "/fontes",
   "/situacao",
+  "/metodologia",
+  "/privacidade",
 ];
 
 test.describe("acessibilidade (WCAG 2.1 AA, axe-core)", () => {

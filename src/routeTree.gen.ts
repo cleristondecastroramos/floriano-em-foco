@@ -12,6 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FontesRouteImport } from './routes/fontes'
 import { Route as GlossarioRouteImport } from './routes/glossario'
+import { Route as MapaRouteImport } from './routes/mapa'
+import { Route as MetodologiaRouteImport } from './routes/metodologia'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SituacaoRouteImport } from './routes/situacao'
 import { Route as IndicadoresCodigoRouteImport } from './routes/indicadores.$codigo'
@@ -29,6 +32,21 @@ const FontesRoute = FontesRouteImport.update({
 const GlossarioRoute = GlossarioRouteImport.update({
   id: '/glossario',
   path: '/glossario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapaRoute = MapaRouteImport.update({
+  id: '/mapa',
+  path: '/mapa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MetodologiaRoute = MetodologiaRouteImport.update({
+  id: '/metodologia',
+  path: '/metodologia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -51,6 +69,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/fontes': typeof FontesRoute
   '/glossario': typeof GlossarioRoute
+  '/mapa': typeof MapaRoute
+  '/metodologia': typeof MetodologiaRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/situacao': typeof SituacaoRoute
   '/indicadores/$codigo': typeof IndicadoresCodigoRoute
@@ -59,6 +80,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/fontes': typeof FontesRoute
   '/glossario': typeof GlossarioRoute
+  '/mapa': typeof MapaRoute
+  '/metodologia': typeof MetodologiaRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/situacao': typeof SituacaoRoute
   '/indicadores/$codigo': typeof IndicadoresCodigoRoute
@@ -68,6 +92,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/fontes': typeof FontesRoute
   '/glossario': typeof GlossarioRoute
+  '/mapa': typeof MapaRoute
+  '/metodologia': typeof MetodologiaRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/situacao': typeof SituacaoRoute
   '/indicadores/$codigo': typeof IndicadoresCodigoRoute
@@ -78,6 +105,9 @@ export interface FileRouteTypes {
     | '/'
     | '/fontes'
     | '/glossario'
+    | '/mapa'
+    | '/metodologia'
+    | '/privacidade'
     | '/sitemap.xml'
     | '/situacao'
     | '/indicadores/$codigo'
@@ -86,6 +116,9 @@ export interface FileRouteTypes {
     | '/'
     | '/fontes'
     | '/glossario'
+    | '/mapa'
+    | '/metodologia'
+    | '/privacidade'
     | '/sitemap.xml'
     | '/situacao'
     | '/indicadores/$codigo'
@@ -94,6 +127,9 @@ export interface FileRouteTypes {
     | '/'
     | '/fontes'
     | '/glossario'
+    | '/mapa'
+    | '/metodologia'
+    | '/privacidade'
     | '/sitemap.xml'
     | '/situacao'
     | '/indicadores/$codigo'
@@ -103,6 +139,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FontesRoute: typeof FontesRoute
   GlossarioRoute: typeof GlossarioRoute
+  MapaRoute: typeof MapaRoute
+  MetodologiaRoute: typeof MetodologiaRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SituacaoRoute: typeof SituacaoRoute
   IndicadoresCodigoRoute: typeof IndicadoresCodigoRoute
@@ -129,6 +168,27 @@ declare module '@tanstack/react-router' {
       path: '/glossario'
       fullPath: '/glossario'
       preLoaderRoute: typeof GlossarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mapa': {
+      id: '/mapa'
+      path: '/mapa'
+      fullPath: '/mapa'
+      preLoaderRoute: typeof MapaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/metodologia': {
+      id: '/metodologia'
+      path: '/metodologia'
+      fullPath: '/metodologia'
+      preLoaderRoute: typeof MetodologiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -159,6 +219,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FontesRoute: FontesRoute,
   GlossarioRoute: GlossarioRoute,
+  MapaRoute: MapaRoute,
+  MetodologiaRoute: MetodologiaRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SituacaoRoute: SituacaoRoute,
   IndicadoresCodigoRoute: IndicadoresCodigoRoute,

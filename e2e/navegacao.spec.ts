@@ -66,6 +66,8 @@ test.describe("navegação", () => {
       "/glossario",
       "/fontes",
       "/situacao",
+      "/metodologia",
+      "/privacidade",
     ]) {
       await page.goto(caminho);
       const sobra = await page.evaluate(
