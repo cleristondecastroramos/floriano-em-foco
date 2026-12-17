@@ -19,7 +19,8 @@ O **Lovable Cloud** continua apenas como backend (banco Postgres/Supabase). Leia
 - **Tailwind CSS 4** + **shadcn/ui** (só `button` e `skeleton` instalados; adicione outros
   com `npx shadcn@latest add <componente>`) + `lucide-react`.
 - **TanStack Query** (cache), **zod 4** (validação), **Supabase JS** (leitura pública via PostgREST).
-- **Testes:** Vitest 4 + Testing Library + jsdom; migrações testadas em Postgres em memória (PGlite). **Qualidade:** ESLint 9 + Prettier 3.
+- **Testes:** Vitest 4 + Testing Library + jsdom; migrações testadas em Postgres em memória (PGlite);
+  Playwright + axe-core no navegador (`e2e/`). **Qualidade:** ESLint 9 + Prettier 3.
 - **TypeScript estrito** (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`).
 - Gerenciador de pacotes: **npm** (`package-lock.json`). Não usar bun, yarn ou pnpm.
 - Deploy: **Vercel, plano Hobby** (projeto sem fins comerciais).
@@ -36,10 +37,13 @@ O **Lovable Cloud** continua apenas como backend (banco Postgres/Supabase). Leia
 | Formatar / conferir   | `npm run format` / `npm run format:check`     |
 | Typecheck             | `npm run typecheck`                           |
 | Testes                | `npm test` (ou `npm run test:watch`)          |
+| Testes de navegador   | `npm run test:e2e` (Playwright + axe)         |
 | Ingestão (sem gravar) | `npm run ingestao -- --seco`                  |
 | Ingestão CNES e INEP  | `npm run ingestao:local` (no computador)      |
 
-O CI (`.github/workflows/ci.yml`) roda lint, formatação, typecheck, testes e build em cada PR.
+O CI (`.github/workflows/ci.yml`) roda lint, formatação, typecheck, testes e build em cada PR,
+e os testes de navegador (Playwright, desktop e celular, com axe-core) contra o build de produção.
+Ver `docs/qualidade.md` (Lighthouse, cabeçalhos de segurança, SEO).
 
 ## Estrutura de pastas
 
@@ -98,6 +102,10 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
 - Estados de carregamento, vazio e erro usam `src/components/estados.tsx`.
 - Gráficos em SVG próprio (`grafico-serie.tsx`), sem biblioteca: eixo a partir de zero, linha
   interrompida onde não há dado, descrição em texto e tabela com todos os valores.
+- Metadados de página só com `metaDaPagina()` (`src/lib/site.ts`). Cabeçalhos de segurança em
+  `src/lib/seguranca.ts` (não no `vercel.json`, que o Nitro não usa).
+- Código que vai para o navegador não importa `zod` (pesa no pacote); validação com zod fica no
+  servidor.
 - Toda página tem `<main id="conteudo" tabIndex={-1}>` (alvo do "pular para o conteúdo" e do
   foco ao trocar de página).
 - Nomes de domínio em português (eixo, indicador, fonte, valor, carga).

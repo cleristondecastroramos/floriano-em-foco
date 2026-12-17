@@ -40,17 +40,18 @@ cp .env.example .env   # preencha os valores (veja abaixo)
 npm run dev            # http://localhost:3000 (ou a próxima porta livre)
 ```
 
-| Comando                                   | O que faz                                                              |
-| ----------------------------------------- | ---------------------------------------------------------------------- |
-| `npm run dev`                             | servidor de desenvolvimento                                            |
-| `npm run build`                           | build de produção (`.output/` localmente, `.vercel/output/` no Vercel) |
-| `npm run preview`                         | serve o build localmente                                               |
-| `npm run lint`                            | ESLint                                                                 |
-| `npm run format` / `npm run format:check` | formata / confere a formatação (Prettier)                              |
-| `npm run typecheck`                       | checagem de tipos (TypeScript)                                         |
-| `npm test`                                | testes (Vitest)                                                        |
-| `npm run ingestao -- --seco`              | baixa e valida os dados das fontes, sem gravar (ver docs/ingestao.md)  |
-| `npm run ingestao:local`                  | grava CNES e INEP a partir do computador do mantenedor                 |
+| Comando                                   | O que faz                                                                |
+| ----------------------------------------- | ------------------------------------------------------------------------ |
+| `npm run dev`                             | servidor de desenvolvimento                                              |
+| `npm run build`                           | build de produção (`.output/` localmente, `.vercel/output/` no Vercel)   |
+| `npm run preview`                         | serve o build localmente                                                 |
+| `npm run lint`                            | ESLint                                                                   |
+| `npm run format` / `npm run format:check` | formata / confere a formatação (Prettier)                                |
+| `npm run typecheck`                       | checagem de tipos (TypeScript)                                           |
+| `npm test`                                | testes (Vitest)                                                          |
+| `npm run test:e2e`                        | testes de navegador e acessibilidade (Playwright; ver docs/qualidade.md) |
+| `npm run ingestao -- --seco`              | baixa e valida os dados das fontes, sem gravar (ver docs/ingestao.md)    |
+| `npm run ingestao:local`                  | grava CNES e INEP a partir do computador do mantenedor                   |
 
 ## Variáveis de ambiente
 
@@ -82,7 +83,8 @@ src/
 pipeline/          ingestão dos dados oficiais (ver docs/ingestao.md)
 supabase/migrations/  migrações SQL do banco (ver docs/migracoes.md)
 supabase/seed/       dados fictícios de exemplo e script para removê-los
-docs/              modelo de dados, dicionário de dados e guias
+docs/              modelo de dados, dicionário de dados, ingestão, migrações e qualidade
+e2e/               testes de navegador (Playwright + axe-core)
 drizzle/           histórico de migrações do Lovable (congelada)
 .github/workflows/ CI em cada PR e ingestão semanal agendada
 ```
