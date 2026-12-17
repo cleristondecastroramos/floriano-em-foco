@@ -17,6 +17,7 @@ import type { Lote } from "./lote.ts";
 import * as cnesEstabelecimentos from "./fontes/cnes-estabelecimentos.ts";
 import * as ibgePopulacao from "./fontes/ibge-populacao.ts";
 import * as inepSinopse from "./fontes/inep-sinopse.ts";
+import * as mdsMisocial from "./fontes/mds-misocial.ts";
 
 export type ModuloFonte = {
   CODIGO_FONTE: string;
@@ -24,7 +25,12 @@ export type ModuloFonte = {
   transformar: (bruto: unknown) => Lote;
 };
 
-export const fontes: readonly ModuloFonte[] = [ibgePopulacao, cnesEstabelecimentos, inepSinopse];
+export const fontes: readonly ModuloFonte[] = [
+  ibgePopulacao,
+  cnesEstabelecimentos,
+  inepSinopse,
+  mdsMisocial,
+];
 
 export type Resultado =
   | { fonte: string; ok: true; lote: Lote; carga?: ResultadoCarga }
