@@ -37,6 +37,7 @@ O **Lovable Cloud** continua apenas como backend (banco Postgres/Supabase). Leia
 | Typecheck             | `npm run typecheck`                           |
 | Testes                | `npm test` (ou `npm run test:watch`)          |
 | Ingestão (sem gravar) | `npm run ingestao -- --seco`                  |
+| Ingestão CNES e INEP  | `npm run ingestao:local` (no computador)      |
 
 O CI (`.github/workflows/ci.yml`) roda lint, formatação, typecheck, testes e build em cada PR.
 
@@ -72,7 +73,7 @@ supabase/config.toml      id do projeto Lovable Cloud
 | -------------------------- | -------- | --------------------------------------------------------- |
 | `SUPABASE_URL`             | servidor | URL do projeto                                            |
 | `SUPABASE_PUBLISHABLE_KEY` | servidor | chave pública; chaves secretas são recusadas por `env.ts` |
-| `INGESTAO_TOKEN`           | CI       | token de ingestão; só como segredo do GitHub Actions      |
+| `INGESTAO_TOKEN`           | CI/local | segredo do GitHub Actions; token local só no `.env`       |
 
 Valores nunca vão para o repositório nem para respostas. `.env` é ignorado pelo git;
 use `.env.example`. Variáveis `VITE_*` são expostas no navegador: nunca coloque segredos nelas.

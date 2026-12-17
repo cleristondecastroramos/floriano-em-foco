@@ -14,7 +14,9 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "format:check": "prettier --check .",
-    "ingestao": "node pipeline/executar.ts"
+    "ingestao": "node pipeline/executar.ts",
+    "ingestao:local": "node --env-file-if-exists=.env pipeline/executar.ts ms_cnes_estabelecimentos inep_sinopse_educacao_basica",
+    "ingestao:token-local": "node pipeline/gerar-token-local.ts"
   },
   "overrides": {
     "rolldown": "1.2.1",

@@ -15,7 +15,14 @@ import { unzipSync } from "fflate";
 import { z } from "zod";
 
 import { buscarBytes } from "../http.ts";
-import { periodoAnual, validarLote, type Indicador, type Lote, type Valor } from "../lote.ts";
+import {
+  periodoAnual,
+  validarLote,
+  type Indicador,
+  type Lote,
+  type Valor,
+  type Fonte,
+} from "../lote.ts";
 import { abrirXlsx, type Linha } from "../xlsx.ts";
 
 export const CODIGO_FONTE = "inep_sinopse_educacao_basica";
@@ -165,6 +172,18 @@ function lerNumero(texto: string): Pick<Valor, "valor" | "situacao" | "observaca
   return { valor: null, situacao: "indisponivel", observacao: `célula na Sinopse: "${limpo}"` };
 }
 
+export const FONTE: Fonte = {
+  codigo: CODIGO_FONTE,
+  nome: "Sinopse Estatística da Educação Básica (Censo Escolar)",
+  orgao: "INEP",
+  url: "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/sinopses-estatisticas/educacao-basica",
+  licenca:
+    "Conteúdo do portal do INEP sob Creative Commons Atribuição-SemDerivações 3.0; " +
+    "os números são reproduzidos sem alteração, com citação da fonte.",
+  periodicidade: "anual (data de referência: última quarta-feira de maio)",
+  descricao: "Matrículas e escolas de educação básica de Floriano, de todas as redes.",
+};
+
 export function transformar(entrada: unknown): Lote {
   const bruto = esquemaBruto.parse(entrada);
   if (bruto.anos.length === 0) throw new Error("nenhum ano da Sinopse foi lido");
@@ -195,17 +214,7 @@ export function transformar(entrada: unknown): Lote {
   }
 
   return validarLote({
-    fonte: {
-      codigo: CODIGO_FONTE,
-      nome: "Sinopse Estatística da Educação Básica (Censo Escolar)",
-      orgao: "INEP",
-      url: "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/sinopses-estatisticas/educacao-basica",
-      licenca:
-        "Conteúdo do portal do INEP sob Creative Commons Atribuição-SemDerivações 3.0; " +
-        "os números são reproduzidos sem alteração, com citação da fonte.",
-      periodicidade: "anual (data de referência: última quarta-feira de maio)",
-      descricao: "Matrículas e escolas de educação básica de Floriano, de todas as redes.",
-    },
+    fonte: FONTE,
     territorios: [],
     indicadores: INDICADORES.map(({ tabela: _t, coluna: _c, ...r }) => ({
       ...r,

@@ -9,7 +9,7 @@
 import { z } from "zod";
 
 import { buscarJson } from "../http.ts";
-import { validarLote, type Indicador, type Lote, type Valor } from "../lote.ts";
+import { validarLote, type Indicador, type Lote, type Valor, type Fonte } from "../lote.ts";
 
 export const CODIGO_FONTE = "mds_misocial";
 const MUNICIPIO_6 = "220390";
@@ -104,6 +104,20 @@ const esquemaResposta = z.object({
   }),
 });
 
+export const FONTE: Fonte = {
+  codigo: CODIGO_FONTE,
+  nome: "MI Social (Cadastro Único, Bolsa Família e CadSUAS)",
+  orgao: "Ministério do Desenvolvimento e Assistência Social (MDS)",
+  url: "https://aplicacoes.mds.gov.br/sagi/servicos/misocial",
+  licenca:
+    "Conteúdo do portal do MDS sob Creative Commons Atribuição-SemDerivações 3.0; " +
+    "os números são reproduzidos sem alteração, com citação da fonte.",
+  periodicidade: "mensal",
+  descricao:
+    "Séries mensais do MDS para Floriano. O serviço não publica documentação dos campos; " +
+    "só são usados campos de nome inequívoco.",
+};
+
 export function transformar(entrada: unknown): Lote {
   const { response } = esquemaResposta.parse(entrada);
   if (response.docs.length === 0) throw new Error("o MI Social não devolveu meses para Floriano");
@@ -141,19 +155,7 @@ export function transformar(entrada: unknown): Lote {
     throw new Error("o MI Social não trouxe nenhum valor dos campos usados");
 
   return validarLote({
-    fonte: {
-      codigo: CODIGO_FONTE,
-      nome: "MI Social (Cadastro Único, Bolsa Família e CadSUAS)",
-      orgao: "Ministério do Desenvolvimento e Assistência Social (MDS)",
-      url: "https://aplicacoes.mds.gov.br/sagi/servicos/misocial",
-      licenca:
-        "Conteúdo do portal do MDS sob Creative Commons Atribuição-SemDerivações 3.0; " +
-        "os números são reproduzidos sem alteração, com citação da fonte.",
-      periodicidade: "mensal",
-      descricao:
-        "Séries mensais do MDS para Floriano. O serviço não publica documentação dos campos; " +
-        "só são usados campos de nome inequívoco.",
-    },
+    fonte: FONTE,
     territorios: [],
     indicadores: INDICADORES.map(({ campo: _c, ...r }) => ({
       ...r,
