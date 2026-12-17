@@ -1,0 +1,1342 @@
+{
+  "coletado_em": "2026-12-16",
+  "estabelecimentos": [
+    {
+      "codigo_cnes": 131601,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 276456,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 410187,
+      "codigo_tipo_unidade": 43,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 479152,
+      "codigo_tipo_unidade": 84,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 612464,
+      "codigo_tipo_unidade": 50,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 647861,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 764388,
+      "codigo_tipo_unidade": 85,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-11-17"
+    },
+    {
+      "codigo_cnes": 983926,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 984140,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 991325,
+      "codigo_tipo_unidade": 80,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 993131,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2323710,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-10-10"
+    },
+    {
+      "codigo_cnes": 2323974,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2323982,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2324032,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-01-29"
+    },
+    {
+      "codigo_cnes": 2324237,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2324385,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-08-21"
+    },
+    {
+      "codigo_cnes": 2324393,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-08-21"
+    },
+    {
+      "codigo_cnes": 2324407,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-10-10"
+    },
+    {
+      "codigo_cnes": 2324415,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-08-21"
+    },
+    {
+      "codigo_cnes": 2324423,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-01-13"
+    },
+    {
+      "codigo_cnes": 2324598,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2364611,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2364638,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2364646,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2364654,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2364662,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2364670,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2364689,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2364697,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2365146,
+      "codigo_tipo_unidade": 5,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2365189,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2365197,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-08-21"
+    },
+    {
+      "codigo_cnes": 2609630,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2669129,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2694247,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2694328,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-10-25"
+    },
+    {
+      "codigo_cnes": 2694336,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2694344,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2694581,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2694743,
+      "codigo_tipo_unidade": 7,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-08-21"
+    },
+    {
+      "codigo_cnes": 2766906,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-01-29"
+    },
+    {
+      "codigo_cnes": 2777541,
+      "codigo_tipo_unidade": 68,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2777843,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2777916,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2778041,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2778092,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2778157,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2778181,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2778246,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2778254,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2778289,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2778319,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2778335,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2778432,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2855828,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-10-10"
+    },
+    {
+      "codigo_cnes": 2858185,
+      "codigo_tipo_unidade": 4,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2915332,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-11-18"
+    },
+    {
+      "codigo_cnes": 2931273,
+      "codigo_tipo_unidade": 74,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2931303,
+      "codigo_tipo_unidade": 74,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2938421,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2942003,
+      "codigo_tipo_unidade": 43,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2942151,
+      "codigo_tipo_unidade": 43,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2954745,
+      "codigo_tipo_unidade": 43,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2989379,
+      "codigo_tipo_unidade": 73,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 2995395,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 3012549,
+      "codigo_tipo_unidade": 68,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 3036170,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 3036200,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 3144534,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-10-10"
+    },
+    {
+      "codigo_cnes": 3208699,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 3288781,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 3289117,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 3332152,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 3361306,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-01-29"
+    },
+    {
+      "codigo_cnes": 3627691,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 3809471,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 3888355,
+      "codigo_tipo_unidade": 70,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 3963918,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-10-25"
+    },
+    {
+      "codigo_cnes": 3991865,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4008693,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4008723,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-10-10"
+    },
+    {
+      "codigo_cnes": 4008766,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-10-10"
+    },
+    {
+      "codigo_cnes": 4065891,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4121228,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4153863,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4185943,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4221478,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4226313,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4226321,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-04-04"
+    },
+    {
+      "codigo_cnes": 4240111,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4240154,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4242254,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4255879,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4256867,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4262174,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4262182,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4335422,
+      "codigo_tipo_unidade": 43,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4352548,
+      "codigo_tipo_unidade": 69,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4378903,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4399684,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-10-10"
+    },
+    {
+      "codigo_cnes": 4409574,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4773977,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4879058,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4890175,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4936450,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4953622,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4984978,
+      "codigo_tipo_unidade": 77,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 4997360,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5005671,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-09-19"
+    },
+    {
+      "codigo_cnes": 5149959,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-10-25"
+    },
+    {
+      "codigo_cnes": 5162858,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5374871,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5394392,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5397383,
+      "codigo_tipo_unidade": 50,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5440661,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5456126,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5459583,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5478766,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-08-21"
+    },
+    {
+      "codigo_cnes": 5490111,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5491258,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-10-10"
+    },
+    {
+      "codigo_cnes": 5496292,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5525772,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5574889,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-10-10"
+    },
+    {
+      "codigo_cnes": 5576172,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5611725,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5612659,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5704510,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5708206,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-10-10"
+    },
+    {
+      "codigo_cnes": 5733162,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5872715,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5888395,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5943817,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5943825,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5974607,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 5978386,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 6126758,
+      "codigo_tipo_unidade": 42,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-10-08"
+    },
+    {
+      "codigo_cnes": 6137504,
+      "codigo_tipo_unidade": 5,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 6152597,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-03-17"
+    },
+    {
+      "codigo_cnes": 6240682,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-10-10"
+    },
+    {
+      "codigo_cnes": 6464521,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 6497594,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 6537855,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 6643469,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 6723764,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 6737935,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 6804918,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 6823815,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-10-10"
+    },
+    {
+      "codigo_cnes": 6970419,
+      "codigo_tipo_unidade": 70,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 7015240,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-10-14"
+    },
+    {
+      "codigo_cnes": 7029810,
+      "codigo_tipo_unidade": 42,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 7102445,
+      "codigo_tipo_unidade": 7,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-06-18"
+    },
+    {
+      "codigo_cnes": 7212224,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-01-29"
+    },
+    {
+      "codigo_cnes": 7215347,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 7301537,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 7630972,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 7660030,
+      "codigo_tipo_unidade": 39,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 7680724,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 7689276,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 7689381,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 7770391,
+      "codigo_tipo_unidade": 77,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-10-10"
+    },
+    {
+      "codigo_cnes": 7773439,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 7828993,
+      "codigo_tipo_unidade": 42,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 7836767,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 8114870,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-02-14"
+    },
+    {
+      "codigo_cnes": 8157383,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-03-17"
+    },
+    {
+      "codigo_cnes": 8167818,
+      "codigo_tipo_unidade": 40,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-04-14"
+    },
+    {
+      "codigo_cnes": 8176388,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-04-16"
+    },
+    {
+      "codigo_cnes": 8190453,
+      "codigo_tipo_unidade": 43,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-04-16"
+    },
+    {
+      "codigo_cnes": 8208298,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-05-14"
+    },
+    {
+      "codigo_cnes": 8349460,
+      "codigo_tipo_unidade": 2,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-07-15"
+    },
+    {
+      "codigo_cnes": 8390789,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-07-15"
+    },
+    {
+      "codigo_cnes": 8417687,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-07-15"
+    },
+    {
+      "codigo_cnes": 8556792,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-10-16"
+    },
+    {
+      "codigo_cnes": 8587280,
+      "codigo_tipo_unidade": 84,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-11-17"
+    },
+    {
+      "codigo_cnes": 8604266,
+      "codigo_tipo_unidade": 4,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2026-11-17"
+    },
+    {
+      "codigo_cnes": 8615055,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2026-11-17"
+    },
+    {
+      "codigo_cnes": 9066187,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 9112693,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 9286942,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 9308504,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 9308512,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "SIM",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 9308741,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 9426361,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 9549420,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 9615342,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 9708200,
+      "codigo_tipo_unidade": 74,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 9739890,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 9791787,
+      "codigo_tipo_unidade": 36,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 9891587,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    },
+    {
+      "codigo_cnes": 9990038,
+      "codigo_tipo_unidade": 22,
+      "codigo_municipio": 220390,
+      "estabelecimento_faz_atendimento_ambulatorial_sus": "NAO",
+      "data_atualizacao": "2025-09-03"
+    }
+  ]
+}

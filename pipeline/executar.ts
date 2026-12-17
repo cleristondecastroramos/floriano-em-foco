@@ -1,0 +1,113 @@
+// Executa a ingestão das fontes. Uso:
+//   npm run ingestao -- --seco              extrai e valida tudo, sem enviar ao banco
+//   npm run ingestao -- ibge_estimativas_populacao
+//   npm run ingestao                        todas as fontes (precisa das variáveis de ambiente)
+// Cada fonte roda isolada: a falha de uma é registrada no banco e não impede as outras.
+// O processo termina com código 1 se alguma fonte falhar, para o CI acusar.
+import { pathToFileURL } from "node:url";
+
+import {
+  carregarLote,
+  lerConfigIngestao,
+  registrarFalha,
+  type ConfigIngestao,
+  type ResultadoCarga,
+} from "./cliente.ts";
+import type { Lote } from "./lote.ts";
+import * as cnesEstabelecimentos from "./fontes/cnes-estabelecimentos.ts";
+import * as ibgePopulacao from "./fontes/ibge-populacao.ts";
+import * as inepSinopse from "./fontes/inep-sinopse.ts";
+import * as mdsMisocial from "./fontes/mds-misocial.ts";
+
+export type ModuloFonte = {
+  CODIGO_FONTE: string;
+  extrair: () => Promise<unknown>;
+  transformar: (bruto: unknown) => Lote;
+};
+
+export const fontes: readonly ModuloFonte[] = [
+  ibgePopulacao,
+  cnesEstabelecimentos,
+  inepSinopse,
+  mdsMisocial,
+];
+
+export type Resultado =
+  | { fonte: string; ok: true; lote: Lote; carga?: ResultadoCarga }
+  | { fonte: string; ok: false; erro: string };
+
+export async function executar(
+  selecionadas: readonly ModuloFonte[],
+  opcoes: { seco: boolean; config?: ConfigIngestao | undefined },
+  dependencias: { carregar?: typeof carregarLote; falhar?: typeof registrarFalha } = {},
+): Promise<Resultado[]> {
+  const carregar = dependencias.carregar ?? carregarLote;
+  const falhar = dependencias.falhar ?? registrarFalha;
+  const resultados: Resultado[] = [];
+  for (const fonte of selecionadas) {
+    try {
+      const lote = fonte.transformar(await fonte.extrair());
+      if (opcoes.seco || !opcoes.config) {
+        resultados.push({ fonte: fonte.CODIGO_FONTE, ok: true, lote });
+      } else {
+        const carga = await carregar(opcoes.config, lote);
+        resultados.push({ fonte: fonte.CODIGO_FONTE, ok: true, lote, carga });
+      }
+    } catch (e) {
+      const erro = e instanceof Error ? e.message : String(e);
+      resultados.push({ fonte: fonte.CODIGO_FONTE, ok: false, erro });
+      if (!opcoes.seco && opcoes.config) {
+        try {
+          await falhar(opcoes.config, fonte.CODIGO_FONTE, erro);
+        } catch (e2) {
+          const msg = e2 instanceof Error ? e2.message : String(e2);
+          console.error(`[${fonte.CODIGO_FONTE}] não foi possível registrar a falha: ${msg}`);
+        }
+      }
+    }
+  }
+  return resultados;
+}
+
+export function resumir(r: Resultado): string {
+  if (!r.ok) return `[${r.fonte}] FALHOU: ${r.erro}`;
+  const { lote } = r;
+  const periodos = lote.valores.map((v) => v.periodo).sort();
+  const contagem = (s: string) => lote.valores.filter((v) => v.situacao === s).length;
+  const base =
+    `[${r.fonte}] ${lote.valores.length} valores, ${lote.indicadores.length} indicador(es), ` +
+    `períodos ${periodos[0] ?? "-"} a ${periodos.at(-1) ?? "-"} ` +
+    `(ok ${contagem("ok")}, suprimido ${contagem("suprimido")}, indisponível ${contagem("indisponivel")})`;
+  return r.carga
+    ? `${base}; carga ${r.carga.carga_id}: ${r.carga.valores_alterados} alterado(s)`
+    : `${base}; não enviado (modo seco)`;
+}
+
+async function principal(argv: string[]): Promise<number> {
+  const seco = argv.includes("--seco");
+  const nomes = argv.filter((a) => !a.startsWith("--"));
+  const desconhecidas = nomes.filter((n) => !fontes.some((f) => f.CODIGO_FONTE === n));
+  if (desconhecidas.length > 0) {
+    console.error(`fonte(s) desconhecida(s): ${desconhecidas.join(", ")}`);
+    console.error(`disponíveis: ${fontes.map((f) => f.CODIGO_FONTE).join(", ")}`);
+    return 2;
+  }
+  const selecionadas = nomes.length ? fontes.filter((f) => nomes.includes(f.CODIGO_FONTE)) : fontes;
+  const config = seco ? undefined : lerConfigIngestao();
+  const resultados = await executar(selecionadas, { seco, config });
+  for (const r of resultados) (r.ok ? console.log : console.error)(resumir(r));
+  return resultados.every((r) => r.ok) ? 0 : 1;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  principal(process.argv.slice(2)).then(
+    (codigo) => {
+      // exitCode em vez de exit(): deixa o Node fechar as conexões do fetch antes de sair.
+      process.exitCode = codigo;
+    },
+    (e: unknown) => {
+      console.error(e instanceof Error ? e.message : e);
+      process.exitCode = 1;
+    },
+  );
+}

@@ -1,0 +1,48 @@
+name: Ingestão de dados
+
+# Roda toda segunda-feira às 9h UTC (6h em Brasília) e pode ser disparada à mão
+# na aba Actions. Só roda depois que a variável do repositório INGESTAO_ATIVA for
+# "true" (ver docs/ingestao.md), para não falhar antes de o token existir.
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      fontes:
+        description: "Códigos das fontes separados por espaço (vazio = todas)"
+        required: false
+        default: ""
+      seco:
+        description: "Modo seco: extrai e valida, sem gravar no banco"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingestao
+  cancel-in-progress: false
+
+jobs:
+  ingestao:
+    name: Ingestão
+    if: vars.INGESTAO_ATIVA == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Executar ingestão
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          INGESTAO_TOKEN: ${{ secrets.INGESTAO_TOKEN }}
+          FONTES: ${{ inputs.fontes }}
+          SECO: ${{ inputs.seco && '--seco' || '' }}
+        # FONTES e SECO entram por variável de ambiente, nunca interpolados no script.
+        run: npm run --silent ingestao -- $SECO $FONTES

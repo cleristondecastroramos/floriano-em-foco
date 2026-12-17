@@ -49,6 +49,7 @@ npm run dev            # http://localhost:3000 (ou a próxima porta livre)
 | `npm run format` / `npm run format:check` | formata / confere a formatação (Prettier)                              |
 | `npm run typecheck`                       | checagem de tipos (TypeScript)                                         |
 | `npm test`                                | testes (Vitest)                                                        |
+| `npm run ingestao -- --seco`              | baixa e valida os dados das fontes, sem gravar (ver docs/ingestao.md)  |
 
 ## Variáveis de ambiente
 
@@ -77,11 +78,12 @@ src/
   lib/             dados, validação de ambiente e utilitários
   types/           tipos compartilhados (banco.ts: formato das views do banco)
   test/            testes
+pipeline/          ingestão dos dados oficiais (ver docs/ingestao.md)
 supabase/migrations/  migrações SQL do banco (ver docs/migracoes.md)
 supabase/seed/       dados fictícios de exemplo e script para removê-los
-docs/              modelo de dados e guias
+docs/              modelo de dados, dicionário de dados e guias
 drizzle/           histórico de migrações do Lovable (congelada)
-.github/workflows/ CI: lint, formatação, typecheck, testes e build em cada PR
+.github/workflows/ CI em cada PR e ingestão semanal agendada
 ```
 
 ## Deploy (Vercel)

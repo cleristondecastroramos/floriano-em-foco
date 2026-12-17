@@ -1,23 +1,21 @@
 // @vitest-environment node
-import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createHash } from "node:crypto";
 
-import { PGlite } from "@electric-sql/pglite";
+import type { PGlite } from "@electric-sql/pglite";
 import { beforeAll, describe, expect, it } from "vitest";
 
+import {
+  criarBancoDeTeste,
+  lerSql,
+  migracoes,
+  pastaMigracoes,
+  pastaSeed,
+  TOKEN_TESTE as TOKEN,
+  type BancoDeTeste,
+} from "./banco-de-teste";
+
 // Aplica as migrações reais num Postgres em memória (PGlite) e verifica permissões,
-// RLS e as funções de ingestão. Os papéis do Supabase são criados aqui para o teste.
-
-const raiz = join(__dirname, "..", "..", "supabase");
-const pastaMigracoes = join(raiz, "migrations");
-const migracoes = readdirSync(pastaMigracoes)
-  .filter((nome) => nome.endsWith(".sql"))
-  .sort();
-const lerSql = (caminho: string) => readFileSync(caminho, "utf8");
-
-const TOKEN = "token-de-teste-com-mais-de-32-caracteres-0123456789";
-const hash = (token: string) => createHash("sha256").update(token, "utf8").digest("hex");
+// RLS e as funções de ingestão. Os papéis do Supabase são simulados em banco-de-teste.ts.
 
 const lote = (valores: unknown[], extra: Record<string, unknown> = {}) => ({
   fonte: {
@@ -43,43 +41,11 @@ const lote = (valores: unknown[], extra: Record<string, unknown> = {}) => ({
 });
 
 let db: PGlite;
-
-async function comoAnon<T>(fn: () => Promise<T>): Promise<T> {
-  await db.exec("set role anon");
-  try {
-    return await fn();
-  } finally {
-    await db.exec("reset role");
-  }
-}
-
-async function carregar(dados: unknown, token = TOKEN) {
-  return comoAnon(async () => {
-    const { rows } = await db.query<{ r: Record<string, number> }>(
-      "select public.ingestao_carregar($1, $2::jsonb) as r",
-      [token, JSON.stringify(dados)],
-    );
-    return rows[0]!.r;
-  });
-}
+let comoAnon: BancoDeTeste["comoAnon"];
+let carregar: BancoDeTeste["carregar"];
 
 beforeAll(async () => {
-  db = new PGlite();
-  await db.exec(`
-    create role anon nologin;
-    create role authenticated nologin;
-    create role service_role nologin bypassrls;
-    grant usage on schema public to anon, authenticated, service_role;
-    -- Mesmos privilégios padrão que o Supabase concede em objetos novos do esquema public.
-    alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-    alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
-    alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
-  `);
-  for (const nome of migracoes) await db.exec(lerSql(join(pastaMigracoes, nome)));
-  await db.query("insert into interno.tokens_ingestao (descricao, hash_sha256) values ($1, $2)", [
-    "teste",
-    hash(TOKEN),
-  ]);
+  ({ db, comoAnon, carregar } = await criarBancoDeTeste());
 }, 60_000);
 
 describe("migrações", () => {
@@ -224,8 +190,8 @@ describe("ingestao_carregar", () => {
 
 describe("seed de exemplo", () => {
   it("é aplicado, recusa cargas reais e é removido por completo", async () => {
-    await db.exec(lerSql(join(raiz, "seed", "exemplo.sql")));
-    await db.exec(lerSql(join(raiz, "seed", "exemplo.sql")));
+    await db.exec(lerSql(join(pastaSeed, "exemplo.sql")));
+    await db.exec(lerSql(join(pastaSeed, "exemplo.sql")));
     const { rows } = await db.query<{ total: number }>(
       "select count(*)::int as total from public.v_indicadores_recentes where exemplo",
     );
@@ -235,7 +201,7 @@ describe("seed de exemplo", () => {
       carregar({ ...lote([]), fonte: { ...lote([]).fonte, codigo: "exemplo" }, indicadores: [] }),
     ).rejects.toThrow(/de exemplo/);
 
-    await db.exec(lerSql(join(raiz, "seed", "remover_exemplo.sql")));
+    await db.exec(lerSql(join(pastaSeed, "remover_exemplo.sql")));
     const { rows: depois } = await db.query<{ total: number }>(
       "select count(*)::int as total from public.fontes where exemplo",
     );

@@ -1,0 +1,1831 @@
+{
+  "responseHeader": {
+    "status": 0,
+    "QTime": 1,
+    "params": {
+      "q": "*:*",
+      "fl": "codigo_ibge,anomes_s,cadun_qtd_familias_cadastradas_i,cadun_qtd_pessoas_cadastradas_i,qtd_familias_beneficiarias_bolsa_familia_i,cadsuas_qtd_cras_i,cadsuas_qtd_creas_i",
+      "fq": "codigo_ibge:220390",
+      "sort": "anomes_s asc",
+      "rows": "1000",
+      "wt": "json"
+    }
+  },
+  "response": {
+    "numFound": 288,
+    "start": 0,
+    "docs": [
+      {
+        "anomes_s": "200301",
+        "codigo_ibge": "220390"
+      },
+      {
+        "anomes_s": "200302",
+        "codigo_ibge": "220390"
+      },
+      {
+        "anomes_s": "200303",
+        "codigo_ibge": "220390"
+      },
+      {
+        "anomes_s": "200304",
+        "codigo_ibge": "220390"
+      },
+      {
+        "anomes_s": "200305",
+        "codigo_ibge": "220390"
+      },
+      {
+        "anomes_s": "200306",
+        "codigo_ibge": "220390"
+      },
+      {
+        "anomes_s": "200307",
+        "codigo_ibge": "220390"
+      },
+      {
+        "anomes_s": "200308",
+        "codigo_ibge": "220390"
+      },
+      {
+        "anomes_s": "200309",
+        "codigo_ibge": "220390"
+      },
+      {
+        "anomes_s": "200310",
+        "codigo_ibge": "220390"
+      },
+      {
+        "anomes_s": "200311",
+        "codigo_ibge": "220390"
+      },
+      {
+        "anomes_s": "200312",
+        "codigo_ibge": "220390"
+      },
+      {
+        "anomes_s": "200401",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 1978
+      },
+      {
+        "anomes_s": "200402",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 1978
+      },
+      {
+        "anomes_s": "200403",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 1978
+      },
+      {
+        "anomes_s": "200404",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 1978
+      },
+      {
+        "anomes_s": "200405",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 1978
+      },
+      {
+        "anomes_s": "200406",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 1978
+      },
+      {
+        "anomes_s": "200407",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 1978
+      },
+      {
+        "anomes_s": "200408",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 1978
+      },
+      {
+        "anomes_s": "200409",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 2072
+      },
+      {
+        "anomes_s": "200410",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 2152
+      },
+      {
+        "anomes_s": "200411",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 2184
+      },
+      {
+        "anomes_s": "200412",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 2878
+      },
+      {
+        "anomes_s": "200501",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 2879
+      },
+      {
+        "anomes_s": "200502",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 2871
+      },
+      {
+        "anomes_s": "200503",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 2871
+      },
+      {
+        "anomes_s": "200504",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 2982
+      },
+      {
+        "anomes_s": "200505",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3112
+      },
+      {
+        "anomes_s": "200506",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3113
+      },
+      {
+        "anomes_s": "200507",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3413
+      },
+      {
+        "anomes_s": "200508",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3410
+      },
+      {
+        "anomes_s": "200509",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3413
+      },
+      {
+        "anomes_s": "200510",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3415
+      },
+      {
+        "anomes_s": "200511",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3977
+      },
+      {
+        "anomes_s": "200512",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4078
+      },
+      {
+        "anomes_s": "200601",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4032
+      },
+      {
+        "anomes_s": "200602",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4015
+      },
+      {
+        "anomes_s": "200603",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4025
+      },
+      {
+        "anomes_s": "200604",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4396
+      },
+      {
+        "anomes_s": "200605",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4525
+      },
+      {
+        "anomes_s": "200606",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5080
+      },
+      {
+        "anomes_s": "200607",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5208
+      },
+      {
+        "anomes_s": "200608",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5198
+      },
+      {
+        "anomes_s": "200609",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5139
+      },
+      {
+        "anomes_s": "200610",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5099
+      },
+      {
+        "anomes_s": "200611",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5260
+      },
+      {
+        "anomes_s": "200612",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5136
+      },
+      {
+        "anomes_s": "200701",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5124
+      },
+      {
+        "anomes_s": "200702",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5551
+      },
+      {
+        "anomes_s": "200703",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5553
+      },
+      {
+        "anomes_s": "200704",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5861
+      },
+      {
+        "anomes_s": "200705",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5841
+      },
+      {
+        "anomes_s": "200706",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5688
+      },
+      {
+        "anomes_s": "200707",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5666
+      },
+      {
+        "anomes_s": "200708",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5655
+      },
+      {
+        "anomes_s": "200709",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5620
+      },
+      {
+        "anomes_s": "200710",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5849
+      },
+      {
+        "anomes_s": "200711",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5810
+      },
+      {
+        "anomes_s": "200712",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5648
+      },
+      {
+        "anomes_s": "200801",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5671
+      },
+      {
+        "anomes_s": "200802",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5749
+      },
+      {
+        "anomes_s": "200803",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5545
+      },
+      {
+        "anomes_s": "200804",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5812
+      },
+      {
+        "anomes_s": "200805",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5866
+      },
+      {
+        "anomes_s": "200806",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5400
+      },
+      {
+        "anomes_s": "200807",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5789
+      },
+      {
+        "anomes_s": "200808",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5832
+      },
+      {
+        "anomes_s": "200809",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5737
+      },
+      {
+        "anomes_s": "200810",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5783
+      },
+      {
+        "anomes_s": "200811",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5767
+      },
+      {
+        "anomes_s": "200812",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5745
+      },
+      {
+        "anomes_s": "200901",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6261
+      },
+      {
+        "anomes_s": "200902",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5764
+      },
+      {
+        "anomes_s": "200903",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5734
+      },
+      {
+        "anomes_s": "200904",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5708
+      },
+      {
+        "anomes_s": "200905",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5720
+      },
+      {
+        "anomes_s": "200906",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5705
+      },
+      {
+        "anomes_s": "200907",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5695
+      },
+      {
+        "anomes_s": "200908",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5680
+      },
+      {
+        "anomes_s": "200909",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5680
+      },
+      {
+        "anomes_s": "200910",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6250
+      },
+      {
+        "anomes_s": "200911",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6245
+      },
+      {
+        "anomes_s": "200912",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6226
+      },
+      {
+        "anomes_s": "201001",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6166
+      },
+      {
+        "anomes_s": "201002",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6257
+      },
+      {
+        "anomes_s": "201003",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6237
+      },
+      {
+        "anomes_s": "201004",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6245
+      },
+      {
+        "anomes_s": "201005",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6240
+      },
+      {
+        "anomes_s": "201006",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6227
+      },
+      {
+        "anomes_s": "201007",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6171
+      },
+      {
+        "anomes_s": "201008",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6192
+      },
+      {
+        "anomes_s": "201009",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6205
+      },
+      {
+        "anomes_s": "201010",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6200
+      },
+      {
+        "anomes_s": "201011",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6146
+      },
+      {
+        "anomes_s": "201012",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6128
+      },
+      {
+        "anomes_s": "201101",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6376
+      },
+      {
+        "anomes_s": "201102",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6460
+      },
+      {
+        "anomes_s": "201103",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6443
+      },
+      {
+        "anomes_s": "201104",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6456
+      },
+      {
+        "anomes_s": "201105",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6456
+      },
+      {
+        "anomes_s": "201106",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6442
+      },
+      {
+        "anomes_s": "201107",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6444
+      },
+      {
+        "anomes_s": "201108",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6460
+      },
+      {
+        "anomes_s": "201109",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6477
+      },
+      {
+        "anomes_s": "201110",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6446
+      },
+      {
+        "anomes_s": "201111",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6427
+      },
+      {
+        "anomes_s": "201112",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6414
+      },
+      {
+        "anomes_s": "201201",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6345
+      },
+      {
+        "anomes_s": "201202",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6366
+      },
+      {
+        "anomes_s": "201203",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6317
+      },
+      {
+        "anomes_s": "201204",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6311
+      },
+      {
+        "anomes_s": "201205",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6255
+      },
+      {
+        "anomes_s": "201206",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6245
+      },
+      {
+        "anomes_s": "201207",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6198
+      },
+      {
+        "anomes_s": "201208",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6219,
+        "cadun_qtd_familias_cadastradas_i": 9884,
+        "cadun_qtd_pessoas_cadastradas_i": 32557
+      },
+      {
+        "anomes_s": "201209",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6212,
+        "cadun_qtd_familias_cadastradas_i": 9915,
+        "cadun_qtd_pessoas_cadastradas_i": 32606
+      },
+      {
+        "anomes_s": "201210",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6215,
+        "cadun_qtd_familias_cadastradas_i": 9978,
+        "cadun_qtd_pessoas_cadastradas_i": 32723
+      },
+      {
+        "anomes_s": "201211",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6248,
+        "cadun_qtd_familias_cadastradas_i": 10001,
+        "cadun_qtd_pessoas_cadastradas_i": 32771
+      },
+      {
+        "anomes_s": "201212",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6266,
+        "cadun_qtd_familias_cadastradas_i": 10024,
+        "cadun_qtd_pessoas_cadastradas_i": 32779
+      },
+      {
+        "anomes_s": "201301",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6235,
+        "cadun_qtd_familias_cadastradas_i": 10038,
+        "cadun_qtd_pessoas_cadastradas_i": 32765
+      },
+      {
+        "anomes_s": "201302",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6118,
+        "cadun_qtd_familias_cadastradas_i": 10059,
+        "cadun_qtd_pessoas_cadastradas_i": 32751
+      },
+      {
+        "anomes_s": "201303",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6139,
+        "cadun_qtd_familias_cadastradas_i": 10084,
+        "cadun_qtd_pessoas_cadastradas_i": 32681
+      },
+      {
+        "anomes_s": "201304",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6056,
+        "cadun_qtd_familias_cadastradas_i": 9966,
+        "cadun_qtd_pessoas_cadastradas_i": 32242
+      },
+      {
+        "anomes_s": "201305",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 6053,
+        "cadun_qtd_familias_cadastradas_i": 9958,
+        "cadun_qtd_pessoas_cadastradas_i": 32222
+      },
+      {
+        "anomes_s": "201306",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5923,
+        "cadun_qtd_familias_cadastradas_i": 9995,
+        "cadun_qtd_pessoas_cadastradas_i": 32300
+      },
+      {
+        "anomes_s": "201307",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5910,
+        "cadun_qtd_familias_cadastradas_i": 10181,
+        "cadun_qtd_pessoas_cadastradas_i": 32779
+      },
+      {
+        "anomes_s": "201308",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5824,
+        "cadun_qtd_familias_cadastradas_i": 10235,
+        "cadun_qtd_pessoas_cadastradas_i": 32862
+      },
+      {
+        "anomes_s": "201309",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5768,
+        "cadun_qtd_familias_cadastradas_i": 10262,
+        "cadun_qtd_pessoas_cadastradas_i": 32884
+      },
+      {
+        "anomes_s": "201310",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5740,
+        "cadun_qtd_familias_cadastradas_i": 10310,
+        "cadun_qtd_pessoas_cadastradas_i": 32937
+      },
+      {
+        "anomes_s": "201311",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5583,
+        "cadun_qtd_familias_cadastradas_i": 10310,
+        "cadun_qtd_pessoas_cadastradas_i": 32903
+      },
+      {
+        "anomes_s": "201312",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5676,
+        "cadun_qtd_familias_cadastradas_i": 10308,
+        "cadun_qtd_pessoas_cadastradas_i": 32868
+      },
+      {
+        "anomes_s": "201401",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5614,
+        "cadun_qtd_familias_cadastradas_i": 10305,
+        "cadun_qtd_pessoas_cadastradas_i": 32847
+      },
+      {
+        "anomes_s": "201402",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5756,
+        "cadun_qtd_familias_cadastradas_i": 10299,
+        "cadun_qtd_pessoas_cadastradas_i": 32781
+      },
+      {
+        "anomes_s": "201403",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5883,
+        "cadun_qtd_familias_cadastradas_i": 10316,
+        "cadun_qtd_pessoas_cadastradas_i": 32737
+      },
+      {
+        "anomes_s": "201404",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5831,
+        "cadun_qtd_familias_cadastradas_i": 10323,
+        "cadun_qtd_pessoas_cadastradas_i": 32715
+      },
+      {
+        "anomes_s": "201405",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5586,
+        "cadun_qtd_familias_cadastradas_i": 10348,
+        "cadun_qtd_pessoas_cadastradas_i": 32743
+      },
+      {
+        "anomes_s": "201406",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5568,
+        "cadun_qtd_familias_cadastradas_i": 10330,
+        "cadun_qtd_pessoas_cadastradas_i": 32574
+      },
+      {
+        "anomes_s": "201407",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5479,
+        "cadun_qtd_familias_cadastradas_i": 10209,
+        "cadun_qtd_pessoas_cadastradas_i": 32149
+      },
+      {
+        "anomes_s": "201408",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5400,
+        "cadun_qtd_familias_cadastradas_i": 10365,
+        "cadun_qtd_pessoas_cadastradas_i": 32478
+      },
+      {
+        "anomes_s": "201409",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5410,
+        "cadun_qtd_familias_cadastradas_i": 10434,
+        "cadun_qtd_pessoas_cadastradas_i": 32599
+      },
+      {
+        "anomes_s": "201410",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5415,
+        "cadun_qtd_familias_cadastradas_i": 10459,
+        "cadun_qtd_pessoas_cadastradas_i": 32659
+      },
+      {
+        "anomes_s": "201411",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5403,
+        "cadun_qtd_familias_cadastradas_i": 10353,
+        "cadun_qtd_pessoas_cadastradas_i": 32303
+      },
+      {
+        "anomes_s": "201412",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5365,
+        "cadun_qtd_familias_cadastradas_i": 10402,
+        "cadun_qtd_pessoas_cadastradas_i": 32428
+      },
+      {
+        "anomes_s": "201501",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5364,
+        "cadun_qtd_familias_cadastradas_i": 9449,
+        "cadun_qtd_pessoas_cadastradas_i": 29649
+      },
+      {
+        "anomes_s": "201502",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5299,
+        "cadun_qtd_familias_cadastradas_i": 9480,
+        "cadun_qtd_pessoas_cadastradas_i": 29692
+      },
+      {
+        "anomes_s": "201503",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5268,
+        "cadun_qtd_familias_cadastradas_i": 9498,
+        "cadun_qtd_pessoas_cadastradas_i": 29674
+      },
+      {
+        "anomes_s": "201504",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5028,
+        "cadun_qtd_familias_cadastradas_i": 9509,
+        "cadun_qtd_pessoas_cadastradas_i": 29666
+      },
+      {
+        "anomes_s": "201505",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5028,
+        "cadun_qtd_familias_cadastradas_i": 9533,
+        "cadun_qtd_pessoas_cadastradas_i": 29721
+      },
+      {
+        "anomes_s": "201506",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5022,
+        "cadun_qtd_familias_cadastradas_i": 9565,
+        "cadun_qtd_pessoas_cadastradas_i": 29731
+      },
+      {
+        "anomes_s": "201507",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5015,
+        "cadun_qtd_familias_cadastradas_i": 9393,
+        "cadun_qtd_pessoas_cadastradas_i": 29191
+      },
+      {
+        "anomes_s": "201508",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5006,
+        "cadun_qtd_familias_cadastradas_i": 9435,
+        "cadun_qtd_pessoas_cadastradas_i": 29262
+      },
+      {
+        "anomes_s": "201509",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5290,
+        "cadun_qtd_familias_cadastradas_i": 9441,
+        "cadun_qtd_pessoas_cadastradas_i": 29240
+      },
+      {
+        "anomes_s": "201510",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5266,
+        "cadun_qtd_familias_cadastradas_i": 9444,
+        "cadun_qtd_pessoas_cadastradas_i": 29225
+      },
+      {
+        "anomes_s": "201511",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5089,
+        "cadun_qtd_familias_cadastradas_i": 9472,
+        "cadun_qtd_pessoas_cadastradas_i": 29210
+      },
+      {
+        "anomes_s": "201512",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 5136,
+        "cadun_qtd_familias_cadastradas_i": 9533,
+        "cadun_qtd_pessoas_cadastradas_i": 29276
+      },
+      {
+        "anomes_s": "201601",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4804,
+        "cadun_qtd_familias_cadastradas_i": 9147,
+        "cadun_qtd_pessoas_cadastradas_i": 28389
+      },
+      {
+        "anomes_s": "201602",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4806,
+        "cadun_qtd_familias_cadastradas_i": 9214,
+        "cadun_qtd_pessoas_cadastradas_i": 28509
+      },
+      {
+        "anomes_s": "201603",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4736,
+        "cadun_qtd_familias_cadastradas_i": 9314,
+        "cadun_qtd_pessoas_cadastradas_i": 28659
+      },
+      {
+        "anomes_s": "201604",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4729,
+        "cadun_qtd_familias_cadastradas_i": 9388,
+        "cadun_qtd_pessoas_cadastradas_i": 28756
+      },
+      {
+        "anomes_s": "201605",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4708,
+        "cadun_qtd_familias_cadastradas_i": 9460,
+        "cadun_qtd_pessoas_cadastradas_i": 28853
+      },
+      {
+        "anomes_s": "201606",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4664,
+        "cadun_qtd_familias_cadastradas_i": 9501,
+        "cadun_qtd_pessoas_cadastradas_i": 28903
+      },
+      {
+        "anomes_s": "201607",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4760,
+        "cadun_qtd_familias_cadastradas_i": 9583,
+        "cadun_qtd_pessoas_cadastradas_i": 29089
+      },
+      {
+        "anomes_s": "201608",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4741,
+        "cadun_qtd_familias_cadastradas_i": 9603,
+        "cadun_qtd_pessoas_cadastradas_i": 29095
+      },
+      {
+        "anomes_s": "201609",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4726,
+        "cadun_qtd_familias_cadastradas_i": 9608,
+        "cadun_qtd_pessoas_cadastradas_i": 29055
+      },
+      {
+        "anomes_s": "201610",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4737,
+        "cadun_qtd_familias_cadastradas_i": 9639,
+        "cadun_qtd_pessoas_cadastradas_i": 29089
+      },
+      {
+        "anomes_s": "201611",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4645,
+        "cadun_qtd_familias_cadastradas_i": 9648,
+        "cadun_qtd_pessoas_cadastradas_i": 29097
+      },
+      {
+        "anomes_s": "201612",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4440,
+        "cadun_qtd_familias_cadastradas_i": 8845,
+        "cadun_qtd_pessoas_cadastradas_i": 27057
+      },
+      {
+        "anomes_s": "201701",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4289,
+        "cadun_qtd_familias_cadastradas_i": 8858,
+        "cadun_qtd_pessoas_cadastradas_i": 27045
+      },
+      {
+        "anomes_s": "201702",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4302,
+        "cadun_qtd_familias_cadastradas_i": 8861,
+        "cadun_qtd_pessoas_cadastradas_i": 27043
+      },
+      {
+        "anomes_s": "201703",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4284,
+        "cadun_qtd_familias_cadastradas_i": 8859,
+        "cadun_qtd_pessoas_cadastradas_i": 27012
+      },
+      {
+        "anomes_s": "201704",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4240,
+        "cadun_qtd_familias_cadastradas_i": 8895,
+        "cadun_qtd_pessoas_cadastradas_i": 27040
+      },
+      {
+        "anomes_s": "201705",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4121,
+        "cadun_qtd_familias_cadastradas_i": 8895,
+        "cadun_qtd_pessoas_cadastradas_i": 27022
+      },
+      {
+        "anomes_s": "201706",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4150,
+        "cadun_qtd_familias_cadastradas_i": 8932,
+        "cadun_qtd_pessoas_cadastradas_i": 27039
+      },
+      {
+        "anomes_s": "201707",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3888,
+        "cadun_qtd_familias_cadastradas_i": 8959,
+        "cadun_qtd_pessoas_cadastradas_i": 27060
+      },
+      {
+        "anomes_s": "201708",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3981,
+        "cadun_qtd_familias_cadastradas_i": 9039,
+        "cadun_qtd_pessoas_cadastradas_i": 27152
+      },
+      {
+        "anomes_s": "201709",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3970,
+        "cadun_qtd_familias_cadastradas_i": 8095,
+        "cadun_qtd_pessoas_cadastradas_i": 24322
+      },
+      {
+        "anomes_s": "201710",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4046,
+        "cadun_qtd_familias_cadastradas_i": 8215,
+        "cadun_qtd_pessoas_cadastradas_i": 24539
+      },
+      {
+        "anomes_s": "201711",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3929,
+        "cadun_qtd_familias_cadastradas_i": 8344,
+        "cadun_qtd_pessoas_cadastradas_i": 24806
+      },
+      {
+        "anomes_s": "201712",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4009,
+        "cadun_qtd_familias_cadastradas_i": 8499,
+        "cadun_qtd_pessoas_cadastradas_i": 25132
+      },
+      {
+        "anomes_s": "201801",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4010,
+        "cadun_qtd_familias_cadastradas_i": 8654,
+        "cadun_qtd_pessoas_cadastradas_i": 25426
+      },
+      {
+        "anomes_s": "201802",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4103,
+        "cadun_qtd_familias_cadastradas_i": 8768,
+        "cadun_qtd_pessoas_cadastradas_i": 25667
+      },
+      {
+        "anomes_s": "201803",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4157,
+        "cadun_qtd_familias_cadastradas_i": 8377,
+        "cadun_qtd_pessoas_cadastradas_i": 24425
+      },
+      {
+        "anomes_s": "201804",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4083,
+        "cadun_qtd_familias_cadastradas_i": 8480,
+        "cadun_qtd_pessoas_cadastradas_i": 24616
+      },
+      {
+        "anomes_s": "201805",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4119,
+        "cadun_qtd_familias_cadastradas_i": 8597,
+        "cadun_qtd_pessoas_cadastradas_i": 24841
+      },
+      {
+        "anomes_s": "201806",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4136,
+        "cadun_qtd_familias_cadastradas_i": 8693,
+        "cadun_qtd_pessoas_cadastradas_i": 25033
+      },
+      {
+        "anomes_s": "201807",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4154,
+        "cadun_qtd_familias_cadastradas_i": 8741,
+        "cadun_qtd_pessoas_cadastradas_i": 25115
+      },
+      {
+        "anomes_s": "201808",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4193,
+        "cadun_qtd_familias_cadastradas_i": 8244,
+        "cadun_qtd_pessoas_cadastradas_i": 23741
+      },
+      {
+        "anomes_s": "201809",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4078,
+        "cadun_qtd_familias_cadastradas_i": 8392,
+        "cadun_qtd_pessoas_cadastradas_i": 24054
+      },
+      {
+        "anomes_s": "201810",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4130,
+        "cadun_qtd_familias_cadastradas_i": 8525,
+        "cadun_qtd_pessoas_cadastradas_i": 24347
+      },
+      {
+        "anomes_s": "201811",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4191,
+        "cadun_qtd_familias_cadastradas_i": 8591,
+        "cadun_qtd_pessoas_cadastradas_i": 24462
+      },
+      {
+        "anomes_s": "201812",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4129,
+        "cadun_qtd_familias_cadastradas_i": 8124,
+        "cadun_qtd_pessoas_cadastradas_i": 23077
+      },
+      {
+        "anomes_s": "201901",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4071,
+        "cadun_qtd_familias_cadastradas_i": 8253,
+        "cadun_qtd_pessoas_cadastradas_i": 23371
+      },
+      {
+        "anomes_s": "201902",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4102,
+        "cadun_qtd_familias_cadastradas_i": 8343,
+        "cadun_qtd_pessoas_cadastradas_i": 23599
+      },
+      {
+        "anomes_s": "201903",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4131,
+        "cadun_qtd_familias_cadastradas_i": 8400,
+        "cadun_qtd_pessoas_cadastradas_i": 23715
+      },
+      {
+        "anomes_s": "201904",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4147,
+        "cadun_qtd_familias_cadastradas_i": 8309,
+        "cadun_qtd_pessoas_cadastradas_i": 23493
+      },
+      {
+        "anomes_s": "201905",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4187,
+        "cadun_qtd_familias_cadastradas_i": 8663,
+        "cadun_qtd_pessoas_cadastradas_i": 24125
+      },
+      {
+        "anomes_s": "201906",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4087,
+        "cadun_qtd_familias_cadastradas_i": 9228,
+        "cadun_qtd_pessoas_cadastradas_i": 25010
+      },
+      {
+        "anomes_s": "201907",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4048,
+        "cadun_qtd_familias_cadastradas_i": 9363,
+        "cadun_qtd_pessoas_cadastradas_i": 25264
+      },
+      {
+        "anomes_s": "201908",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4042,
+        "cadun_qtd_familias_cadastradas_i": 9529,
+        "cadun_qtd_pessoas_cadastradas_i": 25539
+      },
+      {
+        "anomes_s": "201909",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3960,
+        "cadun_qtd_familias_cadastradas_i": 9364,
+        "cadun_qtd_pessoas_cadastradas_i": 24906
+      },
+      {
+        "anomes_s": "201910",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3958,
+        "cadun_qtd_familias_cadastradas_i": 9578,
+        "cadun_qtd_pessoas_cadastradas_i": 25335
+      },
+      {
+        "anomes_s": "201911",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3881,
+        "cadun_qtd_familias_cadastradas_i": 9718,
+        "cadun_qtd_pessoas_cadastradas_i": 25611
+      },
+      {
+        "anomes_s": "201912",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3864,
+        "cadun_qtd_familias_cadastradas_i": 9862,
+        "cadun_qtd_pessoas_cadastradas_i": 25931
+      },
+      {
+        "anomes_s": "202001",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3836,
+        "cadun_qtd_familias_cadastradas_i": 9967,
+        "cadun_qtd_pessoas_cadastradas_i": 26130
+      },
+      {
+        "anomes_s": "202002",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3836,
+        "cadun_qtd_familias_cadastradas_i": 9821,
+        "cadun_qtd_pessoas_cadastradas_i": 25684
+      },
+      {
+        "anomes_s": "202003",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 3785,
+        "cadun_qtd_familias_cadastradas_i": 9939,
+        "cadun_qtd_pessoas_cadastradas_i": 25924
+      },
+      {
+        "anomes_s": "202004",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4298,
+        "cadun_qtd_familias_cadastradas_i": 9948,
+        "cadun_qtd_pessoas_cadastradas_i": 25942
+      },
+      {
+        "anomes_s": "202005",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4299,
+        "cadun_qtd_familias_cadastradas_i": 9953,
+        "cadun_qtd_pessoas_cadastradas_i": 25950
+      },
+      {
+        "anomes_s": "202006",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4299,
+        "cadun_qtd_familias_cadastradas_i": 10137,
+        "cadun_qtd_pessoas_cadastradas_i": 26355
+      },
+      {
+        "anomes_s": "202007",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4299,
+        "cadun_qtd_familias_cadastradas_i": 10341,
+        "cadun_qtd_pessoas_cadastradas_i": 26797
+      },
+      {
+        "anomes_s": "202008",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4299,
+        "cadun_qtd_familias_cadastradas_i": 10453,
+        "cadun_qtd_pessoas_cadastradas_i": 27009
+      },
+      {
+        "anomes_s": "202009",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4302,
+        "cadun_qtd_familias_cadastradas_i": 10498,
+        "cadun_qtd_pessoas_cadastradas_i": 27070
+      },
+      {
+        "anomes_s": "202010",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4302,
+        "cadun_qtd_familias_cadastradas_i": 10567,
+        "cadun_qtd_pessoas_cadastradas_i": 27177
+      },
+      {
+        "anomes_s": "202011",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4302,
+        "cadun_qtd_familias_cadastradas_i": 10233,
+        "cadun_qtd_pessoas_cadastradas_i": 26325
+      },
+      {
+        "anomes_s": "202012",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4302,
+        "cadun_qtd_familias_cadastradas_i": 10305,
+        "cadun_qtd_pessoas_cadastradas_i": 26467
+      },
+      {
+        "anomes_s": "202101",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4292,
+        "cadun_qtd_familias_cadastradas_i": 10338,
+        "cadun_qtd_pessoas_cadastradas_i": 26526
+      },
+      {
+        "anomes_s": "202102",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4385,
+        "cadun_qtd_familias_cadastradas_i": 10404,
+        "cadun_qtd_pessoas_cadastradas_i": 26630
+      },
+      {
+        "anomes_s": "202103",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4412,
+        "cadun_qtd_familias_cadastradas_i": 10527,
+        "cadun_qtd_pessoas_cadastradas_i": 26809
+      },
+      {
+        "anomes_s": "202104",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4456,
+        "cadun_qtd_familias_cadastradas_i": 10581,
+        "cadun_qtd_pessoas_cadastradas_i": 26854
+      },
+      {
+        "anomes_s": "202105",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4565,
+        "cadun_qtd_familias_cadastradas_i": 10661,
+        "cadun_qtd_pessoas_cadastradas_i": 26957
+      },
+      {
+        "anomes_s": "202106",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4565,
+        "cadun_qtd_familias_cadastradas_i": 10744,
+        "cadun_qtd_pessoas_cadastradas_i": 27043
+      },
+      {
+        "anomes_s": "202107",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4565,
+        "cadun_qtd_familias_cadastradas_i": 10812,
+        "cadun_qtd_pessoas_cadastradas_i": 27125
+      },
+      {
+        "anomes_s": "202108",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4564,
+        "cadun_qtd_familias_cadastradas_i": 10891,
+        "cadun_qtd_pessoas_cadastradas_i": 27247
+      },
+      {
+        "anomes_s": "202109",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4564,
+        "cadun_qtd_familias_cadastradas_i": 10958,
+        "cadun_qtd_pessoas_cadastradas_i": 27335
+      },
+      {
+        "anomes_s": "202110",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 4563,
+        "cadun_qtd_familias_cadastradas_i": 11069,
+        "cadun_qtd_pessoas_cadastradas_i": 27469
+      },
+      {
+        "anomes_s": "202111",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 11385,
+        "cadun_qtd_pessoas_cadastradas_i": 27940
+      },
+      {
+        "anomes_s": "202112",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 11624,
+        "cadun_qtd_pessoas_cadastradas_i": 28310
+      },
+      {
+        "anomes_s": "202201",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 11717,
+        "cadun_qtd_pessoas_cadastradas_i": 28422
+      },
+      {
+        "anomes_s": "202202",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 12036,
+        "cadun_qtd_pessoas_cadastradas_i": 28821
+      },
+      {
+        "anomes_s": "202203",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 12306,
+        "cadun_qtd_pessoas_cadastradas_i": 29182
+      },
+      {
+        "anomes_s": "202204",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 12674,
+        "cadun_qtd_pessoas_cadastradas_i": 29576
+      },
+      {
+        "anomes_s": "202205",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 12946,
+        "cadun_qtd_pessoas_cadastradas_i": 29824
+      },
+      {
+        "anomes_s": "202206",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 13240,
+        "cadun_qtd_pessoas_cadastradas_i": 30154
+      },
+      {
+        "anomes_s": "202207",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 13500,
+        "cadun_qtd_pessoas_cadastradas_i": 30377
+      },
+      {
+        "anomes_s": "202208",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 13786,
+        "cadun_qtd_pessoas_cadastradas_i": 30710
+      },
+      {
+        "anomes_s": "202209",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 14346,
+        "cadun_qtd_pessoas_cadastradas_i": 31424
+      },
+      {
+        "anomes_s": "202210",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 15003,
+        "cadun_qtd_pessoas_cadastradas_i": 32242
+      },
+      {
+        "anomes_s": "202211",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 15262,
+        "cadun_qtd_pessoas_cadastradas_i": 32557
+      },
+      {
+        "anomes_s": "202212",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 15469,
+        "cadun_qtd_pessoas_cadastradas_i": 32822
+      },
+      {
+        "anomes_s": "202301",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 15525,
+        "cadun_qtd_pessoas_cadastradas_i": 32928
+      },
+      {
+        "anomes_s": "202302",
+        "codigo_ibge": "220390",
+        "cadun_qtd_familias_cadastradas_i": 15698,
+        "cadun_qtd_pessoas_cadastradas_i": 33140
+      },
+      {
+        "anomes_s": "202303",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7454,
+        "cadun_qtd_familias_cadastradas_i": 15824,
+        "cadun_qtd_pessoas_cadastradas_i": 33356
+      },
+      {
+        "anomes_s": "202304",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7420,
+        "cadun_qtd_familias_cadastradas_i": 15800,
+        "cadun_qtd_pessoas_cadastradas_i": 33171
+      },
+      {
+        "anomes_s": "202305",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7659,
+        "cadun_qtd_familias_cadastradas_i": 15919,
+        "cadun_qtd_pessoas_cadastradas_i": 33348
+      },
+      {
+        "anomes_s": "202306",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7669,
+        "cadun_qtd_familias_cadastradas_i": 16053,
+        "cadun_qtd_pessoas_cadastradas_i": 33549
+      },
+      {
+        "anomes_s": "202307",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7440,
+        "cadun_qtd_familias_cadastradas_i": 16175,
+        "cadun_qtd_pessoas_cadastradas_i": 33724
+      },
+      {
+        "anomes_s": "202308",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7752,
+        "cadun_qtd_familias_cadastradas_i": 16286,
+        "cadun_qtd_pessoas_cadastradas_i": 33919
+      },
+      {
+        "anomes_s": "202309",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7785,
+        "cadun_qtd_familias_cadastradas_i": 16360,
+        "cadun_qtd_pessoas_cadastradas_i": 34031
+      },
+      {
+        "anomes_s": "202310",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7694,
+        "cadun_qtd_familias_cadastradas_i": 16437,
+        "cadun_qtd_pessoas_cadastradas_i": 34147
+      },
+      {
+        "anomes_s": "202311",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7529,
+        "cadun_qtd_familias_cadastradas_i": 16574,
+        "cadun_qtd_pessoas_cadastradas_i": 34341
+      },
+      {
+        "anomes_s": "202312",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7531,
+        "cadun_qtd_familias_cadastradas_i": 16714,
+        "cadun_qtd_pessoas_cadastradas_i": 34521
+      },
+      {
+        "anomes_s": "202401",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7544,
+        "cadun_qtd_familias_cadastradas_i": 15504,
+        "cadun_qtd_pessoas_cadastradas_i": 33132
+      },
+      {
+        "anomes_s": "202402",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7618,
+        "cadun_qtd_familias_cadastradas_i": 15485,
+        "cadun_qtd_pessoas_cadastradas_i": 33177
+      },
+      {
+        "anomes_s": "202403",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7630,
+        "cadun_qtd_familias_cadastradas_i": 15628,
+        "cadun_qtd_pessoas_cadastradas_i": 33385
+      },
+      {
+        "anomes_s": "202404",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7577,
+        "cadun_qtd_familias_cadastradas_i": 15622,
+        "cadun_qtd_pessoas_cadastradas_i": 33410
+      },
+      {
+        "anomes_s": "202405",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7470,
+        "cadun_qtd_familias_cadastradas_i": 15566,
+        "cadun_qtd_pessoas_cadastradas_i": 33430
+      },
+      {
+        "anomes_s": "202406",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7379,
+        "cadun_qtd_familias_cadastradas_i": 15712,
+        "cadun_qtd_pessoas_cadastradas_i": 33694
+      },
+      {
+        "anomes_s": "202407",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7318,
+        "cadun_qtd_familias_cadastradas_i": 15147,
+        "cadun_qtd_pessoas_cadastradas_i": 32755
+      },
+      {
+        "anomes_s": "202408",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7282,
+        "cadun_qtd_familias_cadastradas_i": 15268,
+        "cadun_qtd_pessoas_cadastradas_i": 32950
+      },
+      {
+        "anomes_s": "202409",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7271,
+        "cadun_qtd_familias_cadastradas_i": 15204,
+        "cadun_qtd_pessoas_cadastradas_i": 32752
+      },
+      {
+        "anomes_s": "202410",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7354,
+        "cadun_qtd_familias_cadastradas_i": 15333,
+        "cadun_qtd_pessoas_cadastradas_i": 32923
+      },
+      {
+        "anomes_s": "202411",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7421,
+        "cadun_qtd_familias_cadastradas_i": 15447,
+        "cadun_qtd_pessoas_cadastradas_i": 33125
+      },
+      {
+        "anomes_s": "202412",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7389,
+        "cadun_qtd_familias_cadastradas_i": 15513,
+        "cadun_qtd_pessoas_cadastradas_i": 33232
+      },
+      {
+        "anomes_s": "202501",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7308,
+        "cadun_qtd_familias_cadastradas_i": 15178,
+        "cadun_qtd_pessoas_cadastradas_i": 32710
+      },
+      {
+        "anomes_s": "202502",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 8141,
+        "cadun_qtd_familias_cadastradas_i": 15239,
+        "cadun_qtd_pessoas_cadastradas_i": 32728
+      },
+      {
+        "anomes_s": "202503",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 8105,
+        "cadun_qtd_familias_cadastradas_i": 15327,
+        "cadun_qtd_pessoas_cadastradas_i": 32880
+      },
+      {
+        "anomes_s": "202504",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 8103
+      },
+      {
+        "anomes_s": "202505",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 8097,
+        "cadun_qtd_familias_cadastradas_i": 15669,
+        "cadun_qtd_pessoas_cadastradas_i": 33413
+      },
+      {
+        "anomes_s": "202506",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 8136,
+        "cadun_qtd_familias_cadastradas_i": 15829,
+        "cadun_qtd_pessoas_cadastradas_i": 33612
+      },
+      {
+        "anomes_s": "202507",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7762,
+        "cadun_qtd_familias_cadastradas_i": 15823,
+        "cadun_qtd_pessoas_cadastradas_i": 33577
+      },
+      {
+        "anomes_s": "202508",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7719,
+        "cadun_qtd_familias_cadastradas_i": 15815,
+        "cadun_qtd_pessoas_cadastradas_i": 33491
+      },
+      {
+        "anomes_s": "202509",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7676,
+        "cadun_qtd_familias_cadastradas_i": 16091,
+        "cadun_qtd_pessoas_cadastradas_i": 33941
+      },
+      {
+        "anomes_s": "202510",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7451,
+        "cadun_qtd_familias_cadastradas_i": 16169,
+        "cadun_qtd_pessoas_cadastradas_i": 34011
+      },
+      {
+        "anomes_s": "202511",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7343,
+        "cadun_qtd_familias_cadastradas_i": 16263,
+        "cadun_qtd_pessoas_cadastradas_i": 34179
+      },
+      {
+        "anomes_s": "202512",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7624,
+        "cadun_qtd_familias_cadastradas_i": 16278,
+        "cadun_qtd_pessoas_cadastradas_i": 34130
+      },
+      {
+        "anomes_s": "202601",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7610,
+        "cadun_qtd_familias_cadastradas_i": 16270,
+        "cadun_qtd_pessoas_cadastradas_i": 34102
+      },
+      {
+        "anomes_s": "202602",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7421,
+        "cadun_qtd_familias_cadastradas_i": 16427,
+        "cadun_qtd_pessoas_cadastradas_i": 34287
+      },
+      {
+        "anomes_s": "202603",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7389,
+        "cadun_qtd_familias_cadastradas_i": 16375,
+        "cadun_qtd_pessoas_cadastradas_i": 34183
+      },
+      {
+        "anomes_s": "202604",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7713,
+        "cadun_qtd_familias_cadastradas_i": 16422,
+        "cadun_qtd_pessoas_cadastradas_i": 34258
+      },
+      {
+        "anomes_s": "202605",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7706,
+        "cadun_qtd_familias_cadastradas_i": 16459,
+        "cadun_qtd_pessoas_cadastradas_i": 34310
+      },
+      {
+        "anomes_s": "202606",
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7735,
+        "cadun_qtd_familias_cadastradas_i": 16471,
+        "cadun_qtd_pessoas_cadastradas_i": 34329
+      },
+      {
+        "anomes_s": "202607",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7625,
+        "cadun_qtd_familias_cadastradas_i": 16561,
+        "cadun_qtd_pessoas_cadastradas_i": 34419
+      },
+      {
+        "anomes_s": "202608",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7647,
+        "cadun_qtd_familias_cadastradas_i": 16668,
+        "cadun_qtd_pessoas_cadastradas_i": 34522
+      },
+      {
+        "anomes_s": "202609",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7646,
+        "cadun_qtd_familias_cadastradas_i": 16679,
+        "cadun_qtd_pessoas_cadastradas_i": 34526
+      },
+      {
+        "anomes_s": "202610",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7592,
+        "cadun_qtd_familias_cadastradas_i": 16720,
+        "cadun_qtd_pessoas_cadastradas_i": 34590
+      },
+      {
+        "anomes_s": "202611",
+        "cadsuas_qtd_cras_i": 2,
+        "cadsuas_qtd_creas_i": 1,
+        "codigo_ibge": "220390",
+        "qtd_familias_beneficiarias_bolsa_familia_i": 7478,
+        "cadun_qtd_familias_cadastradas_i": 16761,
+        "cadun_qtd_pessoas_cadastradas_i": 34665
+      },
+      {
+        "anomes_s": "202612",
+        "codigo_ibge": "220390"
+      }
+    ]
+  }
+}
