@@ -10,3 +10,6 @@ drizzle/
 .vercel
 .tanstack
 .wrangler
+# Camadas do mapa geradas por npm run geo:malha (compactas de propósito)
+public/geo/*.json
+!public/geo/metadados.json
