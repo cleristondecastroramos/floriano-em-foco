@@ -45,3 +45,40 @@ export type IndicadorRecente = z.infer<typeof esquemaIndicadorRecente>;
 
 /** Colunas de v_indicadores_recentes, na ordem do esquema acima. */
 export const colunasIndicadorRecente = Object.keys(esquemaIndicadorRecente.shape).join(", ");
+
+/** Linha de public.v_valores usada nas séries históricas (só as colunas necessárias). */
+export const esquemaValorSerie = z.object({
+  periodo: z.iso.date(),
+  valor: z.number().nullable(),
+  situacao: z.enum(situacoesValor),
+  observacao: z.string().nullable(),
+  atualizado_em: z.string(),
+});
+
+export type ValorSerie = z.infer<typeof esquemaValorSerie>;
+
+export const colunasValorSerie = Object.keys(esquemaValorSerie.shape).join(", ");
+
+/** Linha de public.fontes (dados descritivos e licença), lida pela página "Sobre os dados". */
+export const esquemaFonte = z.object({
+  codigo: z.string(),
+  nome: z.string(),
+  orgao: z.string(),
+  url: z.string(),
+  licenca: z.string(),
+  periodicidade: z.string(),
+  descricao: z.string(),
+  exemplo: z.boolean(),
+});
+
+export const colunasFonte = Object.keys(esquemaFonte.shape).join(", ");
+
+/** Colunas usadas de public.v_status_fontes. */
+export const esquemaStatusFonte = z.object({
+  codigo: z.string(),
+  ultima_carga_em: z.string().nullable(),
+});
+
+export type FontePublica = z.infer<typeof esquemaFonte> & {
+  ultima_carga_em: string | null;
+};

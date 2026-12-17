@@ -45,16 +45,20 @@ O CI (`.github/workflows/ci.yml`) roda lint, formatação, typecheck, testes e b
 
 ```
 src/
-  routes/                 páginas (file-based). __root.tsx = shell, head, erro e 404
+  routes/                 páginas (file-based). __root.tsx = shell, cabeçalho, rodapé, erro e 404
+                          index (abas por eixo), indicadores.$codigo (série, tabela, CSV),
+                          glossario, fontes ("Sobre os dados")
   routeTree.gen.ts        GERADO pelo TanStack Router — não editar
   features/{saude,educacao,assistencia}/   código exclusivo de cada eixo
-  components/             componentes compartilhados (estados.tsx, cartao-indicador.tsx)
+  components/             componentes compartilhados (estados, cartão, gráfico SVG, tabela, CSV)
   components/ui/          componentes base do shadcn/ui
   lib/
     env.ts                    validação das variáveis de ambiente (zod)
     indicadores.ts            tipos, eixos, filtro e queryOptions (contrato de dados)
     indicadores.functions.ts  server function de leitura pública (chave publishable, sem sessão)
     territorios.ts            código IBGE de Floriano
+    serie.ts, csv.ts          funções puras de série histórica (gráfico) e geração do CSV
+    glossario.ts              termos do glossário, em ordem alfabética
     error-capture.ts, error-page.ts  captura de erros do SSR e página de erro de último recurso
   types/banco.ts          tipos e esquemas zod das views do banco (mantidos à mão)
   test/                   setup e testes Vitest
@@ -92,6 +96,10 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
 - Leituras públicas via server function com chave publishable e sem sessão: as políticas
   RLS de SELECT controlam o acesso.
 - Estados de carregamento, vazio e erro usam `src/components/estados.tsx`.
+- Gráficos em SVG próprio (`grafico-serie.tsx`), sem biblioteca: eixo a partir de zero, linha
+  interrompida onde não há dado, descrição em texto e tabela com todos os valores.
+- Toda página tem `<main id="conteudo" tabIndex={-1}>` (alvo do "pular para o conteúdo" e do
+  foco ao trocar de página).
 - Nomes de domínio em português (eixo, indicador, fonte, valor, carga).
 - Arquivos com fim de linha LF (`.gitattributes`).
 

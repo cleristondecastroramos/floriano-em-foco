@@ -1,10 +1,10 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import type { Granularidade, IndicadorRecente } from "@/types/banco";
-import { listarIndicadores } from "./indicadores.functions";
+import type { EixoDoBanco, Granularidade, IndicadorRecente, ValorSerie } from "@/types/banco";
+import { listarFontes, listarIndicadores, obterIndicador } from "./indicadores.functions";
 import { CODIGO_IBGE_FLORIANO } from "./territorios";
 
-export type { IndicadorRecente };
+export type { IndicadorRecente, ValorSerie };
 export { CODIGO_IBGE_FLORIANO };
 
 export const eixos = [
@@ -14,6 +14,17 @@ export const eixos = [
 ] as const;
 
 export type Eixo = (typeof eixos)[number]["id"];
+
+const nomesDosEixos: Record<EixoDoBanco, string> = {
+  saude: "Saúde",
+  educacao: "Educação",
+  assistencia_social: "Assistência Social",
+  contexto: "Contexto do município",
+};
+
+export function nomeDoEixo(eixo: EixoDoBanco) {
+  return nomesDosEixos[eixo];
+}
 
 export function normalizarEixo(eixo?: string): Eixo {
   return eixos.find((item) => item.id === eixo)?.id ?? "saude";
@@ -59,4 +70,16 @@ export const indicadoresQueryOptions = () =>
   queryOptions({
     queryKey: ["indicadores", CODIGO_IBGE_FLORIANO],
     queryFn: () => listarIndicadores(),
+  });
+
+export const indicadorQueryOptions = (codigo: string) =>
+  queryOptions({
+    queryKey: ["indicador", CODIGO_IBGE_FLORIANO, codigo],
+    queryFn: () => obterIndicador({ data: { codigo } }),
+  });
+
+export const fontesQueryOptions = () =>
+  queryOptions({
+    queryKey: ["fontes"],
+    queryFn: () => listarFontes(),
   });

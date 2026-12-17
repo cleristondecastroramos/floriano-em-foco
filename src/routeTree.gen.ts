@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FontesRouteImport } from './routes/fontes'
+import { Route as GlossarioRouteImport } from './routes/glossario'
+import { Route as IndicadoresCodigoRouteImport } from './routes/indicadores.$codigo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FontesRoute = FontesRouteImport.update({
+  id: '/fontes',
+  path: '/fontes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GlossarioRoute = GlossarioRouteImport.update({
+  id: '/glossario',
+  path: '/glossario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndicadoresCodigoRoute = IndicadoresCodigoRouteImport.update({
+  id: '/indicadores/$codigo',
+  path: '/indicadores/$codigo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/fontes': typeof FontesRoute
+  '/glossario': typeof GlossarioRoute
+  '/indicadores/$codigo': typeof IndicadoresCodigoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/fontes': typeof FontesRoute
+  '/glossario': typeof GlossarioRoute
+  '/indicadores/$codigo': typeof IndicadoresCodigoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/fontes': typeof FontesRoute
+  '/glossario': typeof GlossarioRoute
+  '/indicadores/$codigo': typeof IndicadoresCodigoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/fontes' | '/glossario' | '/indicadores/$codigo'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/fontes' | '/glossario' | '/indicadores/$codigo'
+  id: '__root__' | '/' | '/fontes' | '/glossario' | '/indicadores/$codigo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FontesRoute: typeof FontesRoute
+  GlossarioRoute: typeof GlossarioRoute
+  IndicadoresCodigoRoute: typeof IndicadoresCodigoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fontes': {
+      id: '/fontes'
+      path: '/fontes'
+      fullPath: '/fontes'
+      preLoaderRoute: typeof FontesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/glossario': {
+      id: '/glossario'
+      path: '/glossario'
+      fullPath: '/glossario'
+      preLoaderRoute: typeof GlossarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/indicadores/$codigo': {
+      id: '/indicadores/$codigo'
+      path: '/indicadores/$codigo'
+      fullPath: '/indicadores/$codigo'
+      preLoaderRoute: typeof IndicadoresCodigoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FontesRoute: FontesRoute,
+  GlossarioRoute: GlossarioRoute,
+  IndicadoresCodigoRoute: IndicadoresCodigoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

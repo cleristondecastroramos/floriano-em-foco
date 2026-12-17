@@ -1,10 +1,15 @@
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/indicadores.functions", () => ({ listarIndicadores: vi.fn() }));
+vi.mock("@/lib/indicadores.functions", () => ({
+  listarIndicadores: vi.fn(),
+  obterIndicador: vi.fn(),
+  listarFontes: vi.fn(),
+}));
 
 import { CartaoIndicador } from "@/components/cartao-indicador";
 import type { IndicadorRecente } from "@/lib/indicadores";
+import { renderizarComRotas } from "./renderizar";
 
 const base: IndicadorRecente = {
   indicador_codigo: "estabelecimentos",
@@ -33,11 +38,20 @@ const base: IndicadorRecente = {
 };
 
 describe("CartaoIndicador", () => {
-  it("mostra valor, período, fonte com link e data de atualização", () => {
-    render(<CartaoIndicador indicador={base} />);
-    expect(screen.getByRole("heading", { name: "Estabelecimentos de saúde" })).toBeInTheDocument();
+  it("mostra valor, período, fonte com link e data de atualização", async () => {
+    await renderizarComRotas(<CartaoIndicador indicador={base} />);
+    expect(
+      await screen.findByRole("heading", { name: "Estabelecimentos de saúde" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Estabelecimentos de saúde" })).toHaveAttribute(
+      "href",
+      "/indicadores/estabelecimentos",
+    );
     expect(screen.getByText("1.234")).toBeInTheDocument();
-    expect(screen.getByText("2024")).toBeInTheDocument();
+    // O período é lido junto com o rótulo pelo leitor de tela.
+    expect(
+      screen.getByText("Período de referência:", { exact: false }).parentElement,
+    ).toHaveTextContent("Período de referência: 2024");
     expect(screen.getByRole("link", { name: /CNES/ })).toHaveAttribute(
       "href",
       "https://cnes.datasus.gov.br",
@@ -45,16 +59,18 @@ describe("CartaoIndicador", () => {
     expect(screen.getByText("16/12/2026")).toBeInTheDocument();
   });
 
-  it("explica valor suprimido em vez de mostrar número", () => {
-    render(<CartaoIndicador indicador={{ ...base, valor: null, situacao: "suprimido" }} />);
-    expect(screen.getByText("Suprimido")).toBeInTheDocument();
+  it("explica valor suprimido em vez de mostrar número", async () => {
+    await renderizarComRotas(
+      <CartaoIndicador indicador={{ ...base, valor: null, situacao: "suprimido" }} />,
+    );
+    expect(await screen.findByText("Suprimido")).toBeInTheDocument();
     expect(screen.getByText(/sigilo/)).toBeInTheDocument();
     expect(screen.queryByText("estabelecimentos")).not.toBeInTheDocument();
   });
 
-  it("identifica dado de exemplo sem link de fonte", () => {
-    render(<CartaoIndicador indicador={{ ...base, exemplo: true }} />);
-    expect(screen.getByText("Dado de exemplo (fictício)")).toBeInTheDocument();
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  it("identifica dado de exemplo sem link de fonte", async () => {
+    await renderizarComRotas(<CartaoIndicador indicador={{ ...base, exemplo: true }} />);
+    expect(await screen.findByText("Dado de exemplo (fictício)")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /CNES/ })).not.toBeInTheDocument();
   });
 });

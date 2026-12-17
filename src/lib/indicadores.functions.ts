@@ -4,7 +4,16 @@ import { z } from "zod";
 
 import { lerEnvServidor } from "@/lib/env";
 import { CODIGO_IBGE_FLORIANO } from "@/lib/territorios";
-import { colunasIndicadorRecente, esquemaIndicadorRecente } from "@/types/banco";
+import {
+  colunasFonte,
+  colunasIndicadorRecente,
+  colunasValorSerie,
+  esquemaFonte,
+  esquemaIndicadorRecente,
+  esquemaStatusFonte,
+  esquemaValorSerie,
+  type FontePublica,
+} from "@/types/banco";
 
 // Cliente público, só leitura: sem sessão e sem credenciais privilegiadas.
 // As políticas RLS de SELECT controlam o acesso.
@@ -24,6 +33,21 @@ function criarClientePublico() {
       },
     },
   });
+}
+
+/** Valida linhas lidas do banco; em caso de erro, registra no servidor e mostra mensagem genérica. */
+function validar<T>(esquema: z.ZodType<T>, dados: unknown, oQue: string): T {
+  const resultado = esquema.safeParse(dados);
+  if (!resultado.success) {
+    console.error(`${oQue} fora do formato esperado:`, z.prettifyError(resultado.error));
+    throw new Error(`Não foi possível carregar ${oQue}.`);
+  }
+  return resultado.data;
+}
+
+function falhaDeConsulta(oQue: string, mensagem: string): never {
+  console.error(`Falha ao consultar ${oQue}:`, mensagem);
+  throw new Error(`Não foi possível carregar ${oQue}.`);
 }
 
 /** Valor mais recente de cada indicador para Floriano (view v_indicadores_recentes). */
@@ -47,3 +71,59 @@ export const listarIndicadores = createServerFn({ method: "GET" }).handler(async
   }
   return resultado.data;
 });
+
+export const esquemaCodigoIndicador = z.object({
+  codigo: z.string().regex(/^[a-z0-9_]{1,80}$/),
+});
+
+/**
+ * Um indicador de Floriano: dados do valor mais recente (com textos de leitura) e a série
+ * completa, em ordem de período. `indicador` é null quando o código não existe.
+ */
+export const obterIndicador = createServerFn({ method: "GET" })
+  .inputValidator(esquemaCodigoIndicador)
+  .handler(async ({ data: { codigo } }) => {
+    const cliente = criarClientePublico();
+    const [recente, serie] = await Promise.all([
+      cliente
+        .from("v_indicadores_recentes")
+        .select(colunasIndicadorRecente)
+        .eq("indicador_codigo", codigo)
+        .eq("territorio_codigo", CODIGO_IBGE_FLORIANO)
+        .maybeSingle(),
+      cliente
+        .from("v_valores")
+        .select(colunasValorSerie)
+        .eq("indicador_codigo", codigo)
+        .eq("territorio_codigo", CODIGO_IBGE_FLORIANO)
+        .order("periodo")
+        .limit(5000),
+    ]);
+    if (recente.error) falhaDeConsulta("o indicador", recente.error.message);
+    if (serie.error) falhaDeConsulta("o indicador", serie.error.message);
+    return {
+      indicador: validar(esquemaIndicadorRecente.nullable(), recente.data, "o indicador"),
+      serie: validar(z.array(esquemaValorSerie), serie.data, "o indicador"),
+    };
+  });
+
+/** Fontes de dados públicas (sem as de exemplo), com a data da última carga bem-sucedida. */
+export const listarFontes = createServerFn({ method: "GET" }).handler(
+  async (): Promise<FontePublica[]> => {
+    const cliente = criarClientePublico();
+    const [fontes, status] = await Promise.all([
+      cliente.from("fontes").select(colunasFonte).eq("exemplo", false).order("nome"),
+      cliente.from("v_status_fontes").select("codigo, ultima_carga_em"),
+    ]);
+    if (fontes.error) falhaDeConsulta("as fontes", fontes.error.message);
+    if (status.error) falhaDeConsulta("as fontes", status.error.message);
+    const lidas = validar(z.array(esquemaFonte), fontes.data, "as fontes");
+    const cargas = new Map(
+      validar(z.array(esquemaStatusFonte), status.data, "as fontes").map((s) => [
+        s.codigo,
+        s.ultima_carga_em,
+      ]),
+    );
+    return lidas.map((f) => ({ ...f, ultima_carga_em: cargas.get(f.codigo) ?? null }));
+  },
+);

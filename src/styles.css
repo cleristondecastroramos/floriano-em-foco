@@ -170,10 +170,17 @@ button {
   font: inherit;
   cursor: pointer;
 }
-.dashboard {
+.dashboard,
+.page {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 72px 40px 80px;
+  padding: 48px 40px 72px;
+}
+.page {
+  max-width: 880px;
+}
+main:focus {
+  outline: none;
 }
 .page-header {
   margin-bottom: 32px;
@@ -357,9 +364,336 @@ button {
   font-size: 13px;
   color: var(--muted-foreground);
 }
+/* Cabeçalho, navegação e rodapé do site. */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 10;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 14px;
+}
+.skip-link:focus {
+  top: 12px;
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+.site-header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 14px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.brand {
+  font-weight: 650;
+  font-size: 17px;
+  color: var(--foreground);
+  text-decoration: none;
+  letter-spacing: -0.3px;
+}
+.brand span {
+  color: var(--primary);
+}
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav a {
+  display: inline-block;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  text-decoration: none;
+}
+.site-nav a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.site-nav a[aria-current="page"] {
+  background: var(--tab-active);
+  color: var(--primary);
+  font-weight: 550;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.site-footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 40px 40px;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.site-footer p {
+  margin: 0 0 6px;
+}
+.site-footer a,
+.reading a,
+.page-footer-note a,
+.context-strip a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.context-strip {
+  margin: 20px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.context-strip strong {
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+.card-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+/* Páginas de indicador, glossário e fontes. */
+.page-title {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -1px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+  padding: 6px 0;
+  color: var(--primary);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.highlight {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 26px 18px;
+}
+.highlight-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.highlight .indicator-value {
+  margin: 14px 0 20px;
+}
+.section-title {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 36px 0 16px;
+}
+.chart {
+  width: 100%;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 8px 4px;
+  box-sizing: border-box;
+}
+.chart svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.chart-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.chart-label {
+  fill: var(--muted-foreground);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.chart-line {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart-point {
+  fill: var(--primary);
+}
+.chart-point-last {
+  stroke: var(--card);
+  stroke-width: 2;
+}
+.chart-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.table-details {
+  margin-top: 16px;
+}
+.table-details summary {
+  padding: 8px 0;
+  color: var(--primary);
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.table-wrapper {
+  max-height: 480px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 8px;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.data-table caption {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 550;
+}
+.data-table th,
+.data-table td {
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  font-weight: 400;
+}
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  font-weight: 600;
+}
+.data-table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.reading {
+  margin-top: 36px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.reading h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 28px 0 8px;
+}
+.reading ul {
+  padding-left: 22px;
+}
+.reading li {
+  margin-bottom: 6px;
+}
+.glossary {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+.glossary > div {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  scroll-margin-top: 16px;
+}
+.glossary > div:target {
+  border-color: var(--primary);
+}
+.glossary dt {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.glossary dd {
+  margin: 0;
+  line-height: 1.65;
+  font-size: 15px;
+}
+.page-footer-note {
+  margin-top: 24px;
+  font-size: 14px;
+}
+.source-list {
+  display: grid;
+  gap: 16px;
+}
+.source-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.source-card h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.source-org {
+  margin: 2px 0 8px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.source-card .indicator-source a {
+  overflow-wrap: anywhere;
+}
 @media (max-width: 640px) {
-  .dashboard {
-    padding: 38px 20px 48px;
+  .dashboard,
+  .page {
+    padding: 28px 20px 48px;
+  }
+  .site-header-inner,
+  .site-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .site-nav a {
+    padding: 10px 8px;
+  }
+  .highlight {
+    padding: 18px;
+  }
+  .section-heading {
+    flex-wrap: wrap;
   }
   .page-header {
     margin-bottom: 24px;
