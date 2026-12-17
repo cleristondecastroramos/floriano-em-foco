@@ -92,3 +92,31 @@ Notas do INEP: o mesmo aluno pode ter mais de uma matrícula; não inclui ativid
 nem AEE; só conta escolas em atividade e com ao menos uma matrícula. O cabeçalho das planilhas é
 conferido a cada carga: se o leiaute mudar, a carga falha em vez de gravar a coluna errada.
 Célula não numérica vira `indisponivel`.
+
+## MDS — MI Social (Cadastro Único, Bolsa Família e CadSUAS)
+
+| Campo         | Valor                                                                              |
+| ------------- | ---------------------------------------------------------------------------------- |
+| Código        | `mds_misocial`                                                                     |
+| Órgão         | Ministério do Desenvolvimento e Assistência Social (MDS), SAGICAD                  |
+| Endereço      | https://aplicacoes.mds.gov.br/sagi/servicos/misocial                               |
+| Acesso        | `?q=*:*&fq=codigo_ibge:220390&fl=<campos>&rows=1000&wt=json` (código de 6 dígitos) |
+| Periodicidade | mensal (`anomes_s` = AAAAMM)                                                       |
+| Licença       | portal do MDS sob CC BY-ND 3.0; números reproduzidos sem alteração, com citação    |
+
+**Atenção:** o MDS não publica documentação dos campos deste serviço. O uso foi aprovado pelo
+mantenedor em 16/12/2026, com estas salvaguardas: só campos de nome inequívoco; mês sem o campo
+não é criado; zero explícito vira `indisponivel`; resposta incompleta ou de outro município faz
+a carga falhar. O campo `pbf_vlr_repassado_d` tem defeito (repete o código do mês) e não é usado.
+
+| Código                       | Nome                       | Campo                                        | Desde   |
+| ---------------------------- | -------------------------- | -------------------------------------------- | ------- |
+| `mds_cadunico_familias`      | Famílias no Cadastro Único | `cadun_qtd_familias_cadastradas_i`           | 08/2012 |
+| `mds_cadunico_pessoas`       | Pessoas no Cadastro Único  | `cadun_qtd_pessoas_cadastradas_i`            | 08/2012 |
+| `mds_bolsa_familia_familias` | Famílias no Bolsa Família  | `qtd_familias_beneficiarias_bolsa_familia_i` | 01/2004 |
+| `mds_cras`                   | CRAS                       | `cadsuas_qtd_cras_i`                         | 07/2023 |
+| `mds_creas`                  | CREAS                      | `cadsuas_qtd_creas_i`                        | 07/2023 |
+
+Há meses sem dado no meio das séries (por exemplo, Bolsa Família entre novembro de 2021 e o
+início de 2023, e CRAS/CREAS em parte de 2023 e 2024). O mês corrente costuma vir incompleto e só
+entra quando o campo aparece.
