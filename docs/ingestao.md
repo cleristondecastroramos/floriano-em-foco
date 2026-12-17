@@ -63,9 +63,11 @@ no editor SQL.
 
 ## Situação das fontes
 
-| Fonte                                     | Situação                                                                        |
-| ----------------------------------------- | ------------------------------------------------------------------------------- |
-| IBGE — estimativas de população (6579)    | implementada; API e série de Floriano confirmadas em 16/12/2026                 |
-| CNES (estabelecimentos de saúde)          | API do Ministério da Saúde responde para Floriano; regras de contagem a definir |
-| INEP (Censo Escolar, Ideb, rendimento)    | páginas oficiais instáveis durante a pesquisa; arquivos não confirmados         |
-| MDS (CadÚnico, Bolsa Família, Censo SUAS) | VIS Data mudou para `visdata.mds.gov.br`; endpoints não confirmados             |
+| Fonte                                              | Situação                                                                                                 |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| IBGE — estimativas de população (6579)             | implementada                                                                                             |
+| CNES — estabelecimentos ativos                     | implementada (API do Ministério da Saúde; instável, por isso as buscas têm novas tentativas)             |
+| INEP — Sinopse do Censo Escolar                    | implementada para 2025; baixa ~232 MB a cada execução                                                    |
+| CNES — leitos (`/assistencia-a-saude/cnes-leitos`) | descartada: a série para Floriano termina em 2014 e traz um único estabelecimento                        |
+| INEP — Ideb e taxas de rendimento                  | arquivos não localizados nas páginas oficiais                                                            |
+| MDS — CadÚnico, Bolsa Família, CadSUAS             | serviço `aplicacoes.mds.gov.br/sagi/servicos/misocial` responde, mas sem documentação oficial dos campos |
