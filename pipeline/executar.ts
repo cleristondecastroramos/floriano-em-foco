@@ -13,7 +13,7 @@ import {
   type ConfigIngestao,
   type ResultadoCarga,
 } from "./cliente.ts";
-import type { Lote } from "./lote.ts";
+import type { Fonte, Lote } from "./lote.ts";
 import * as cnesEstabelecimentos from "./fontes/cnes-estabelecimentos.ts";
 import * as ibgePopulacao from "./fontes/ibge-populacao.ts";
 import * as inepSinopse from "./fontes/inep-sinopse.ts";
@@ -21,6 +21,7 @@ import * as mdsMisocial from "./fontes/mds-misocial.ts";
 
 export type ModuloFonte = {
   CODIGO_FONTE: string;
+  FONTE: Fonte;
   extrair: () => Promise<unknown>;
   transformar: (bruto: unknown) => Lote;
 };
@@ -58,7 +59,7 @@ export async function executar(
       resultados.push({ fonte: fonte.CODIGO_FONTE, ok: false, erro });
       if (!opcoes.seco && opcoes.config) {
         try {
-          await falhar(opcoes.config, fonte.CODIGO_FONTE, erro);
+          await falhar(opcoes.config, fonte.FONTE, erro);
         } catch (e2) {
           const msg = e2 instanceof Error ? e2.message : String(e2);
           console.error(`[${fonte.CODIGO_FONTE}] não foi possível registrar a falha: ${msg}`);

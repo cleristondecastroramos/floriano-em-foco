@@ -12,7 +12,7 @@
 import { z } from "zod";
 
 import { buscarJson } from "../http.ts";
-import { validarLote, type Indicador, type Lote, type Valor } from "../lote.ts";
+import { validarLote, type Indicador, type Lote, type Valor, type Fonte } from "../lote.ts";
 
 export const CODIGO_FONTE = "ms_cnes_estabelecimentos";
 const MUNICIPIO_DATASUS = 220390;
@@ -120,6 +120,18 @@ export function hojeEmBrasilia(agora = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(agora);
 }
 
+export const FONTE: Fonte = {
+  codigo: CODIGO_FONTE,
+  nome: "Cadastro Nacional de Estabelecimentos de Saúde (CNES)",
+  orgao: "Ministério da Saúde",
+  url: "https://apidadosabertos.saude.gov.br/v1/",
+  licenca:
+    "Dado aberto do Ministério da Saúde (API de Dados Abertos); a API não indica " +
+    "licença específica para os dados. Cite a fonte.",
+  periodicidade: "mensal (situação do cadastro no mês da coleta)",
+  descricao: "Contagens de estabelecimentos de saúde ativos em Floriano, por tipo.",
+};
+
 export function transformar(entrada: unknown): Lote {
   const bruto = esquemaBruto.parse(entrada);
   const outros = bruto.estabelecimentos.filter((e) => e.codigo_municipio !== MUNICIPIO_DATASUS);
@@ -146,17 +158,7 @@ export function transformar(entrada: unknown): Lote {
   }));
 
   return validarLote({
-    fonte: {
-      codigo: CODIGO_FONTE,
-      nome: "Cadastro Nacional de Estabelecimentos de Saúde (CNES)",
-      orgao: "Ministério da Saúde",
-      url: "https://apidadosabertos.saude.gov.br/v1/",
-      licenca:
-        "Dado aberto do Ministério da Saúde (API de Dados Abertos); a API não indica " +
-        "licença específica para os dados. Cite a fonte.",
-      periodicidade: "mensal (situação do cadastro no mês da coleta)",
-      descricao: "Contagens de estabelecimentos de saúde ativos em Floriano, por tipo.",
-    },
+    fonte: FONTE,
     territorios: [],
     indicadores,
     valores,

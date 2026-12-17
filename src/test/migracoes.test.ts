@@ -171,20 +171,59 @@ describe("ingestao_carregar", () => {
     expect(rows).toEqual([{ periodo: "2024-01-01", valor: "12" }]);
   });
 
-  it("registra falhas com a função própria", async () => {
-    const { rows } = await comoAnon(() =>
+  const falhar = (fonte: Record<string, unknown>) =>
+    comoAnon(() =>
       db.query<{ id: number }>(
-        "select public.ingestao_registrar_falha($1, 'fonte_teste', 'arquivo indisponível') as id",
-        [TOKEN],
+        "select public.ingestao_registrar_falha($1, $2::jsonb, 'arquivo indisponível') as id",
+        [TOKEN, JSON.stringify(fonte)],
       ),
     );
+  const statusDe = async (codigo: string) =>
+    (
+      await comoAnon(() =>
+        db.query<{ status_ultima_tentativa: string; nome: string }>(
+          "select status_ultima_tentativa, nome from public.v_status_fontes where codigo = $1",
+          [codigo],
+        ),
+      )
+    ).rows[0];
+
+  it("registra falhas com a função própria", async () => {
+    const { rows } = await falhar(lote([]).fonte);
     expect(rows[0]!.id).toBeGreaterThan(0);
-    const { rows: status } = await comoAnon(() =>
-      db.query<{ status_ultima_tentativa: string }>(
-        "select status_ultima_tentativa from public.v_status_fontes where codigo = 'fonte_teste'",
+    expect((await statusDe("fonte_teste"))!.status_ultima_tentativa).toBe("falha");
+  });
+
+  it("registra falha de fonte que ainda não foi carregada, sem alterar fonte existente", async () => {
+    const nova = { ...lote([]).fonte, codigo: "fonte_nova", nome: "Fonte nova" };
+    await falhar(nova);
+    expect(await statusDe("fonte_nova")).toEqual({
+      status_ultima_tentativa: "falha",
+      nome: "Fonte nova",
+    });
+
+    await falhar({ ...nova, nome: "Nome trocado numa falha" });
+    expect((await statusDe("fonte_nova"))!.nome).toBe("Fonte nova");
+  });
+
+  it("recusa falha sem código de fonte ou com token inválido", async () => {
+    await expect(falhar({ nome: "sem código" })).rejects.toThrow(/fonte sem codigo/);
+    await expect(
+      comoAnon(() =>
+        db.query("select public.ingestao_registrar_falha($1, '{}'::jsonb, 'x')", [
+          "token-errado-mas-longo-o-suficiente-0000000",
+        ]),
       ),
+    ).rejects.toThrow(/token de ingestão inválido/);
+  });
+
+  it("não deixa a versão antiga da função exposta", async () => {
+    const { rows } = await db.query<{ args: string }>(
+      `select pg_get_function_identity_arguments(p.oid) as args from pg_proc p
+       join pg_namespace n on n.oid = p.pronamespace
+       where n.nspname = 'public' and p.proname = 'ingestao_registrar_falha'`,
     );
-    expect(status[0]!.status_ultima_tentativa).toBe("falha");
+    expect(rows.map((r) => r.args)).toEqual(["p_token text, p_fonte jsonb, p_erro text"]);
   });
 });
 

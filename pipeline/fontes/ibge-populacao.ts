@@ -6,7 +6,14 @@
 import { z } from "zod";
 
 import { buscarJson } from "../http.ts";
-import { periodoAnual, validarLote, type Lote, type Situacao, type Valor } from "../lote.ts";
+import {
+  periodoAnual,
+  validarLote,
+  type Lote,
+  type Situacao,
+  type Valor,
+  type Fonte,
+} from "../lote.ts";
 
 export const CODIGO_FONTE = "ibge_estimativas_populacao";
 export const CODIGO_INDICADOR = "populacao_estimada";
@@ -52,6 +59,18 @@ export function lerCelula(texto: string): Pick<Valor, "valor" | "situacao" | "ob
 }
 
 /** Transforma a resposta da API em lote. Função pura, testada com resposta real gravada. */
+export const FONTE: Fonte = {
+  codigo: CODIGO_FONTE,
+  nome: "Estimativas da população residente",
+  orgao: "IBGE",
+  url: "https://sidra.ibge.gov.br/tabela/6579",
+  licenca: "Dado público do IBGE; a tabela não indica licença específica. Cite a fonte.",
+  periodicidade: "anual",
+  descricao:
+    "Estimativas anuais da população residente nos municípios, estados e no Brasil " +
+    "(SIDRA, tabela 6579).",
+};
+
 export function transformar(resposta: unknown): Lote {
   const [variavel] = esquemaResposta.parse(resposta);
   const codigos = new Set<string>(TERRITORIOS.map((t) => t.codigo));
@@ -74,17 +93,7 @@ export function transformar(resposta: unknown): Lote {
   }
 
   return validarLote({
-    fonte: {
-      codigo: CODIGO_FONTE,
-      nome: "Estimativas da população residente",
-      orgao: "IBGE",
-      url: "https://sidra.ibge.gov.br/tabela/6579",
-      licenca: "Dado público do IBGE; a tabela não indica licença específica. Cite a fonte.",
-      periodicidade: "anual",
-      descricao:
-        "Estimativas anuais da população residente nos municípios, estados e no Brasil " +
-        "(SIDRA, tabela 6579).",
-    },
+    fonte: FONTE,
     territorios: TERRITORIOS.map(({ codigo, nome, nivel, uf }) => ({ codigo, nome, nivel, uf })),
     indicadores: [
       {

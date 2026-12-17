@@ -1,7 +1,7 @@
 // Cliente das funções de ingestão (RPC via PostgREST). Usa só a chave pública
 // (publishable) e o token de ingestão; o banco valida o token pelo hash.
 // O token nunca aparece em mensagens de erro ou logs.
-import type { Lote } from "./lote.ts";
+import type { Fonte, Lote } from "./lote.ts";
 
 export type ConfigIngestao = {
   url: string;
@@ -88,7 +88,7 @@ export async function carregarLote(
 
 export async function registrarFalha(
   config: ConfigIngestao,
-  fonteCodigo: string,
+  fonte: Fonte,
   erro: string,
   fetchImpl: Fetch = fetch,
 ): Promise<void> {
@@ -97,7 +97,7 @@ export async function registrarFalha(
   await chamarRpc(
     config,
     "ingestao_registrar_falha",
-    { p_fonte_codigo: fonteCodigo, p_erro: seguro },
+    { p_fonte: fonte, p_erro: seguro },
     fetchImpl,
   );
 }
