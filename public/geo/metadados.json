@@ -1,0 +1,21 @@
+{
+  "fonte": "IBGE, Censo Demográfico 2022: malha de setores censitários",
+  "ano_malha": 2022,
+  "publicado_em": "2024-11-12",
+  "origens": {
+    "setores": "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_de_setores_censitarios__divisoes_intramunicipais/censo_2022/setores/gpkg/UF/PI/PI_setores_CD2022.gpkg",
+    "bairros": "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_de_setores_censitarios__divisoes_intramunicipais/censo_2022/bairros/gpkg/UF/PI/PI_bairros_CD2022.gpkg",
+    "municipio": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/2203909?formato=application/vnd.geo+json&qualidade=maxima&periodo=2022"
+  },
+  "crs": "WGS 84 (EPSG:4326), reprojetado de SIRGAS 2000 (EPSG:4674)",
+  "simplificacao": "15% dos vértices, mantendo a topologia (mapshaper)",
+  "precisao_graus": 0.00001,
+  "gerado_em": "2026-12-17",
+  "feicoes": {
+    "municipio": 1,
+    "situacao": 2,
+    "bairros": 40,
+    "setores": 123,
+    "aglomerados": 3
+  }
+}
