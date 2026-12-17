@@ -72,16 +72,24 @@ export const listarIndicadores = createServerFn({ method: "GET" }).handler(async
   return resultado.data;
 });
 
-export const esquemaCodigoIndicador = z.object({
-  codigo: z.string().regex(/^[a-z0-9_]{1,80}$/),
-});
+/** Aceita só códigos de indicador válidos (validação sem zod, que pesaria no navegador). */
+export function validarCodigoIndicador(entrada: unknown): { codigo: string } {
+  const codigo =
+    typeof entrada === "object" && entrada !== null && "codigo" in entrada
+      ? entrada.codigo
+      : undefined;
+  if (typeof codigo !== "string" || !/^[a-z0-9_]{1,80}$/.test(codigo)) {
+    throw new Error("Código de indicador inválido.");
+  }
+  return { codigo };
+}
 
 /**
  * Um indicador de Floriano: dados do valor mais recente (com textos de leitura) e a série
  * completa, em ordem de período. `indicador` é null quando o código não existe.
  */
 export const obterIndicador = createServerFn({ method: "GET" })
-  .inputValidator(esquemaCodigoIndicador)
+  .inputValidator(validarCodigoIndicador)
   .handler(async ({ data: { codigo } }) => {
     const cliente = criarClientePublico();
     const [recente, serie] = await Promise.all([
