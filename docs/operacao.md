@@ -52,6 +52,12 @@ workflow agendado falha.
   do merge, rode `npm run ingestao:local` com `INEP_ANOS=<ano>`: assim só o ano novo é baixado
   (120 a 310 MB), em vez de todos (~1,2 GB). Antes, confira se a planilha manteve o mesmo formato
   (o teste e o modo seco acusam mudanças; ver "Custo do INEP" em `docs/ingestao.md`).
+  Faça o mesmo com as **taxas de rendimento** (`pipeline/fontes/inep-rendimento.ts`, fonte
+  `inep_taxas_rendimento`), que o INEP publica por volta do meio do ano.
+- **Ideb (anos pares, quando sai a divulgação do ano ímpar anterior):** copie da página de
+  resultados os três endereços novos (anos iniciais, anos finais e ensino médio, por município)
+  para `ETAPAS` em `pipeline/fontes/inep-ideb.ts`, confira com
+  `npm run ingestao -- --seco inep_ideb` e siga o mesmo caminho do PR.
 - **Tokens:** troque os dois tokens de ingestão (ver [Tokens](#tokens-de-ingestao)).
 - **Dependências:** rode `npm audit` e `npm outdated`; atualize em um PR, com o CI verde.
 

@@ -28,7 +28,8 @@ No esquema `interno`, que não é exposto pela API, ficam `migracoes` (controle 
   Assim o upsert do pipeline é idempotente sem consulta prévia, e os códigos servem também
   no dicionário de dados e nos CSVs.
 - **O período é uma data** (primeiro dia do ano ou do mês) e o indicador informa a
-  granularidade. Isso ordena e filtra por período sem converter texto.
+  granularidade (`anual`, `bienal` ou `mensal`; a bienal, do Ideb, desde
+  `20261218120000_granularidade_bienal`). Isso ordena e filtra por período sem converter texto.
 - **Suprimido nunca vira zero.** Uma restrição no banco exige `valor` nulo sempre que a
   situação não é `ok`, e `valor` preenchido quando é `ok`. O front mostra "Suprimido" ou
   "Indisponível".

@@ -46,6 +46,12 @@ describe("séries", () => {
     expect(periodosSemDado(serie, "anual")).toBe(1);
   });
 
+  it("trata séries bienais (Ideb) sem contar os anos pares como falta", () => {
+    const serie = [v("2019-01-01", 1), v("2021-01-01", 2), v("2023-01-01", 3), v("2027-01-01", 4)];
+    expect(trechosContinuos(serie, "bienal").map((t) => t.length)).toEqual([3, 1]);
+    expect(periodosSemDado(serie, "bienal")).toBe(1);
+  });
+
   it("resume primeiro, último, menor e maior valor, ignorando o que não é número", () => {
     const resumo = resumirSerie([
       v("2020-01-01", 5),

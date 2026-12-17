@@ -18,8 +18,21 @@ test.describe("página do indicador", () => {
     await expect(page.getByRole("heading", { name: "Limitações" })).toBeVisible();
   });
 
-  test("série de um valor explica a ausência de gráfico", async ({ page }) => {
-    await page.goto("/indicadores/inep_escolas_educacao_basica");
+  test("série de um valor explica a ausência de gráfico", async ({ page, request }) => {
+    // Procura nos dados reais um indicador com um só valor (as séries crescem a cada carga).
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    const caminhos = [...sitemap.matchAll(/https?:\/\/[^/]+(\/indicadores\/[a-z0-9_]+)/g)].map(
+      (m) => m[1]!,
+    );
+    let caminho: string | undefined;
+    for (const c of caminhos) {
+      if ((await (await request.get(c)).text()).includes("Por enquanto há só um valor publicado")) {
+        caminho = c;
+        break;
+      }
+    }
+    test.skip(!caminho, "nenhum indicador com um só valor nos dados atuais");
+    await page.goto(caminho!);
     await expect(page.getByText(/Por enquanto há só um valor publicado/)).toBeVisible();
     await expect(page.getByRole("img")).toHaveCount(0);
   });

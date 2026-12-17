@@ -54,7 +54,7 @@ export function formatarValor(
 
 const meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
-/** Período de referência: "2025" (anual) ou "mar/2025" (mensal). */
+/** Período de referência: "2025" (anual ou bienal) ou "mar/2025" (mensal). */
 export function formatarPeriodo(periodo: string, granularidade: Granularidade) {
   const [ano, mes] = periodo.split("-");
   if (granularidade === "mensal" && mes) return `${meses[Number(mes) - 1] ?? mes}/${ano}`;

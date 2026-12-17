@@ -15,6 +15,7 @@ import {
   type Bruto,
 } from "../fontes/inep-sinopse.ts";
 import { abrirXlsx } from "../xlsx.ts";
+import { n, s, xlsx } from "./xlsx-de-teste.ts";
 
 // Cabeçalho e linha de Floriano lidos do arquivo real da Sinopse 2025 (16/12/2026).
 const bruto = JSON.parse(
@@ -25,35 +26,6 @@ const bruto = JSON.parse(
 const historico = JSON.parse(
   readFileSync(join(__dirname, "fixtures", "inep-sinopse-2019-2024.json"), "utf8"),
 ) as Bruto;
-
-/** Monta um .xlsx mínimo com uma planilha por nome. */
-function xlsx(planilhas: Record<string, string>, compartilhadas: string[]): Uint8Array {
-  const nomes = Object.keys(planilhas);
-  const arquivos: Record<string, Uint8Array> = {
-    "xl/workbook.xml": strToU8(
-      `<workbook xmlns:r="r"><sheets>${nomes
-        .map((n, i) => `<sheet name="${n}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`)
-        .join("")}</sheets></workbook>`,
-    ),
-    "xl/_rels/workbook.xml.rels": strToU8(
-      `<Relationships>${nomes
-        .map((_, i) => `<Relationship Id="rId${i + 1}" Target="worksheets/sheet${i + 1}.xml"/>`)
-        .join("")}</Relationships>`,
-    ),
-    "xl/sharedStrings.xml": strToU8(
-      `<sst>${compartilhadas.map((s) => `<si><t>${s}</t></si>`).join("")}</sst>`,
-    ),
-  };
-  nomes.forEach((n, i) => {
-    arquivos[`xl/worksheets/sheet${i + 1}.xml`] = strToU8(
-      `<worksheet><sheetData>${planilhas[n]}</sheetData></worksheet>`,
-    );
-  });
-  return zipSync(arquivos);
-}
-
-const s = (ref: string, i: number) => `<c r="${ref}" t="s"><v>${i}</v></c>`;
-const n = (ref: string, v: number) => `<c r="${ref}"><v>${v}</v></c>`;
 
 describe("leitor de xlsx", () => {
   it("lê textos compartilhados, inline, números e entidades", () => {

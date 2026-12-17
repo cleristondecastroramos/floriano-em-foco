@@ -16,6 +16,8 @@ import {
 import type { Fonte, Lote } from "./lote.ts";
 import * as cnesEstabelecimentos from "./fontes/cnes-estabelecimentos.ts";
 import * as ibgePopulacao from "./fontes/ibge-populacao.ts";
+import * as inepIdeb from "./fontes/inep-ideb.ts";
+import * as inepRendimento from "./fontes/inep-rendimento.ts";
 import * as inepSinopse from "./fontes/inep-sinopse.ts";
 import * as mdsMisocial from "./fontes/mds-misocial.ts";
 
@@ -30,6 +32,8 @@ export const fontes: readonly ModuloFonte[] = [
   ibgePopulacao,
   cnesEstabelecimentos,
   inepSinopse,
+  inepIdeb,
+  inepRendimento,
   mdsMisocial,
 ];
 

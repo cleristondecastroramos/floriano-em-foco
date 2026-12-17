@@ -45,10 +45,10 @@ equipe teve contato no período.
 _Resuma a partir de `docs/ingestao.md`, `docs/dicionario-de-dados.md` e `docs/qualidade.md`._
 
 - **Fontes oficiais:** IBGE (estimativas de população), Ministério da Saúde (CNES), INEP
-  (Sinopse do Censo Escolar) e MDS (MI Social). A lista atualizada, com licenças, está na
-  página "Sobre os dados" (`/fontes`).
-- **Coleta:** automática e semanal para IBGE e MDS; manual e mensal para o CNES; anual para o
-  INEP. Cada carga é registrada no banco.
+  (Sinopse do Censo Escolar, Ideb e taxas de rendimento) e MDS (MI Social). A lista
+  atualizada, com licenças, está na página "Sobre os dados" (`/fontes`).
+- **Coleta:** automática e semanal para IBGE e MDS; manual e mensal para o CNES; manual e anual
+  para o INEP (o Ideb, a cada dois anos). Cada carga é registrada no banco.
 - **Princípios:** só dados abertos e agregados; nenhum número inventado ou estimado pelo
   projeto; valores sob sigilo marcados como "suprimido", nunca como zero.
 - **Acessibilidade:** testes automáticos das regras WCAG 2.1 AA em todas as páginas, versão para
@@ -101,8 +101,6 @@ _Algumas registradas no desenvolvimento (ver `docs/ingestao.md`):_
   por isso essas fontes são atualizadas manualmente.
 - O serviço MI Social, do MDS, não publica documentação dos campos; só campos de nome
   inequívoco são usados, e isso consta nas limitações de cada indicador.
-- Ideb e taxas de rendimento escolar ainda não foram integrados (arquivos não localizados nas
-  páginas oficiais).
 - **[preencher com as dificuldades do período]**
 
 ## 9. Avaliação
@@ -111,8 +109,8 @@ _Algumas registradas no desenvolvimento (ver `docs/ingestao.md`):_
 
 ## 10. Próximos passos
 
-**[preencher]**. _Candidatos: anos anteriores do INEP (2019 a 2024), Ideb e taxas de rendimento,
-novos indicadores pedidos pelos conselhos, oficinas de leitura de dados._
+**[preencher]**. _Candidatos: novos indicadores pedidos pelos conselhos, oficinas de leitura de
+dados._
 
 ## 11. Referências
 
