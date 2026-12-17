@@ -26,16 +26,17 @@ O **Lovable Cloud** continua apenas como backend (banco Postgres/Supabase). Leia
 
 ## Comandos
 
-| Ação                 | Comando                                       |
-| -------------------- | --------------------------------------------- |
-| Instalar             | `npm install` (CI: `npm ci`)                  |
-| Desenvolvimento      | `npm run dev` (porta 3000 ou a próxima livre) |
-| Build                | `npm run build`                               |
-| Pré-visualizar build | `npm run preview`                             |
-| Lint                 | `npm run lint`                                |
-| Formatar / conferir  | `npm run format` / `npm run format:check`     |
-| Typecheck            | `npm run typecheck`                           |
-| Testes               | `npm test` (ou `npm run test:watch`)          |
+| Ação                  | Comando                                       |
+| --------------------- | --------------------------------------------- |
+| Instalar              | `npm install` (CI: `npm ci`)                  |
+| Desenvolvimento       | `npm run dev` (porta 3000 ou a próxima livre) |
+| Build                 | `npm run build`                               |
+| Pré-visualizar build  | `npm run preview`                             |
+| Lint                  | `npm run lint`                                |
+| Formatar / conferir   | `npm run format` / `npm run format:check`     |
+| Typecheck             | `npm run typecheck`                           |
+| Testes                | `npm test` (ou `npm run test:watch`)          |
+| Ingestão (sem gravar) | `npm run ingestao -- --seco`                  |
 
 O CI (`.github/workflows/ci.yml`) roda lint, formatação, typecheck, testes e build em cada PR.
 
@@ -57,9 +58,10 @@ src/
   types/banco.ts          tipos e esquemas zod das views do banco (mantidos à mão)
   test/                   setup e testes Vitest
   server.ts, start.ts, router.tsx   entrada do servidor, middlewares, criação do router
+pipeline/                 ingestão: lote.ts, cliente.ts, executar.ts, fontes/ (ver docs/ingestao.md)
 supabase/migrations/      migrações SQL (fonte da verdade do banco)
 supabase/seed/            dados de exemplo (fictícios) e script para removê-los
-docs/                     modelo de dados e guia de migrações
+docs/                     modelo de dados, dicionário de dados, migrações e ingestão
 drizzle/                  histórico do Lovable — congelada
 supabase/config.toml      id do projeto Lovable Cloud
 ```
@@ -70,6 +72,7 @@ supabase/config.toml      id do projeto Lovable Cloud
 | -------------------------- | -------- | --------------------------------------------------------- |
 | `SUPABASE_URL`             | servidor | URL do projeto                                            |
 | `SUPABASE_PUBLISHABLE_KEY` | servidor | chave pública; chaves secretas são recusadas por `env.ts` |
+| `INGESTAO_TOKEN`           | CI       | token de ingestão; só como segredo do GitHub Actions      |
 
 Valores nunca vão para o repositório nem para respostas. `.env` é ignorado pelo git;
 use `.env.example`. Variáveis `VITE_*` são expostas no navegador: nunca coloque segredos nelas.
@@ -101,7 +104,8 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
 4. Valores suprimidos por sigilo são marcados como **"suprimido"**, nunca como zero.
 5. Antes de implementar uma fonte, **confirmar na documentação oficial** endpoints, formatos e
    códigos. Sem confirmação, perguntar — não supor.
-6. Ingestão **idempotente e reexecutável** (upsert + registro de carga).
+6. Ingestão **idempotente e reexecutável** (upsert + registro de carga). Cada fonte em
+   `pipeline/fontes/`, com fixture real e teste contra a função de ingestão (`docs/ingestao.md`).
 7. **Banco:** migrações só em `supabase/migrations/` (SQL, uma por mudança, nunca editadas depois
    de aplicadas), testadas com `npm test` e aplicadas pelo mantenedor no editor SQL do Lovable
    Cloud (`docs/migracoes.md`). `drizzle/` está congelada. Tipos das views ficam em
