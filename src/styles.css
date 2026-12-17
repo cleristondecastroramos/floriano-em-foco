@@ -92,7 +92,8 @@
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.91 0.01 150);
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  /* Anel de foco com o mesmo tom do primário (contraste 7:1 com o fundo). */
+  --ring: oklch(0.43 0.065 165);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -160,50 +161,220 @@
   --notice: oklch(0.952 0.018 160);
   --tab-active: oklch(0.934 0.028 160);
 }
-body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-button { font: inherit; cursor: pointer; }
-.dashboard { max-width: 1080px; margin: 0 auto; padding: 72px 40px 80px; }
-.page-header { margin-bottom: 32px; }
-.eyebrow { margin: 0 0 19px; color: var(--primary); font-size: 11px; font-weight: 650; letter-spacing: 2px; }
-.page-header h1 { margin: 0; font-size: clamp(34px, 5vw, 48px); line-height: 1.15; font-weight: 650; letter-spacing: -1.8px; }
-.page-header h1 span { color: var(--primary); }
-.page-description { margin: 17px 0 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.7; }
-.example-notice { display: flex; align-items: center; gap: 11px; border: 1px solid var(--border); border-radius: 8px; padding: 15px 18px; background: var(--notice); color: var(--primary); margin-bottom: 36px; }
-.example-notice svg { flex-shrink: 0; }
-.example-notice p { margin: 0; font-size: 12px; line-height: 1.6; }
-.example-notice strong { font-weight: 600; }
-.axis-tabs { display: flex; gap: 7px; border-bottom: 1px solid var(--border); padding-bottom: 13px; }
-.axis-tab { display: flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 7px; padding: 12px 19px; background: transparent; color: var(--muted-foreground); font-size: 14px; font-weight: 500; }
-.axis-tab[data-state="active"] { background: var(--tab-active); color: var(--primary); }
-.axis-tab:hover { color: var(--primary); }
-.axis-tab:focus-visible, .status-page button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-.axis-content:focus-visible { outline: 2px solid var(--primary); outline-offset: 5px; }
-.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 31px 0 20px; }
-.section-heading h2 { font-size: 19px; font-weight: 600; margin: 0; letter-spacing: -0.4px; }
-.section-heading > span { font-size: 12px; color: var(--muted-foreground); }
-.indicator-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.indicator-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 25px 26px 19px; }
-.card-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 16px; }
-.card-heading h3 { font-size: 14px; font-weight: 500; line-height: 1.6; margin: 0; }
-.year { font-size: 11px; line-height: 1.6; color: var(--muted-foreground); background: var(--background); border: 1px solid var(--border); border-radius: 5px; padding: 2px 8px; }
-.indicator-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; color: var(--primary); font-size: 42px; font-weight: 600; letter-spacing: -1.6px; margin: 27px 0 26px; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.indicator-value span { font-size: 13px; font-weight: 400; color: var(--muted-foreground); letter-spacing: 0; }
-.indicator-source { border-top: 1px solid var(--border); padding-top: 16px; margin: 0; font-size: 11px; color: var(--muted-foreground); }
-.empty-state { color: var(--muted-foreground); font-size: 14px; }
-.status-page { max-width: 900px; margin: 80px auto; padding: 24px; }
-.status-page h1 { font-size: 20px; }
-.status-page button { border: 1px solid var(--border); border-radius: 6px; background: var(--card); padding: 10px 16px; margin-top: 16px; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+.dashboard {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 72px 40px 80px;
+}
+.page-header {
+  margin-bottom: 32px;
+}
+.eyebrow {
+  margin: 0 0 19px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 2px;
+}
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(34px, 5vw, 48px);
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -1.8px;
+}
+.page-header h1 span {
+  color: var(--primary);
+}
+.page-description {
+  margin: 17px 0 0;
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.example-notice {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 15px 18px;
+  background: var(--notice);
+  color: var(--primary);
+  margin-bottom: 36px;
+}
+.example-notice svg {
+  flex-shrink: 0;
+}
+.example-notice p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.example-notice strong {
+  font-weight: 600;
+}
+.axis-tabs {
+  display: flex;
+  gap: 7px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 13px;
+}
+.axis-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 19px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 500;
+}
+.axis-tab[data-state="active"] {
+  background: var(--tab-active);
+  color: var(--primary);
+}
+.axis-tab:hover {
+  color: var(--primary);
+}
+.axis-tab:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.axis-content:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
+}
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 31px 0 20px;
+}
+.section-heading h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.4px;
+}
+.section-heading > span {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.indicator-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.indicator-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 25px 26px 19px;
+}
+.card-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+}
+.card-heading h3 {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 0;
+}
+.year {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 8px;
+}
+.indicator-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 9px;
+  color: var(--primary);
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: -1.6px;
+  margin: 27px 0 26px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.indicator-value span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+  letter-spacing: 0;
+}
+.indicator-source {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
 @media (max-width: 640px) {
-  .dashboard { padding: 38px 20px 48px; }
-  .page-header { margin-bottom: 24px; }
-  .page-description { font-size: 14px; }
-  .example-notice { align-items: flex-start; padding: 13px; margin-bottom: 25px; }
-  .example-notice svg { margin-top: 2px; }
-  .axis-tabs { gap: 3px; }
-  .axis-tab { flex: 1; gap: 6px; padding: 11px 6px; font-size: 11px; }
-  .axis-tab svg { width: 15px; height: 15px; flex-shrink: 0; }
-  .section-heading { margin-top: 26px; }
-  .section-heading > span { display: none; }
-  .indicator-grid { grid-template-columns: 1fr; gap: 14px; }
-  .indicator-card { padding: 22px; }
+  .dashboard {
+    padding: 38px 20px 48px;
+  }
+  .page-header {
+    margin-bottom: 24px;
+  }
+  .page-description {
+    font-size: 14px;
+  }
+  .example-notice {
+    align-items: flex-start;
+    padding: 13px;
+    margin-bottom: 25px;
+  }
+  .example-notice svg {
+    margin-top: 2px;
+  }
+  .axis-tabs {
+    gap: 3px;
+  }
+  .axis-tab {
+    flex: 1;
+    gap: 6px;
+    padding: 11px 6px;
+    font-size: 11px;
+  }
+  .axis-tab svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+  .section-heading {
+    margin-top: 26px;
+  }
+  .section-heading > span {
+    display: none;
+  }
+  .indicator-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .indicator-card {
+    padding: 22px;
+  }
 }

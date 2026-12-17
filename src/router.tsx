@@ -3,14 +3,17 @@ import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 
 export const getRouter = () => {
-  // One client per request: a module-level QueryClient leaks cached data between SSR requests.
-  const queryClient = new QueryClient();
+  // Um QueryClient por requisição: um cliente global vazaria cache entre requisições SSR.
+  // Os dados mudam no máximo uma vez por dia, então 5 minutos de cache são seguros.
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { staleTime: 5 * 60_000, retry: 1 } },
+  });
 
   const router = createRouter({
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
-    // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
+    // O TanStack Query controla a validade do cache, não o router.
     defaultPreloadStaleTime: 0,
   });
 

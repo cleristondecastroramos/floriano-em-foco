@@ -20,8 +20,9 @@ export function filtrarIndicadores(indicadores: Indicador[], eixo: Eixo) {
   return indicadores.filter((indicador) => indicador.eixo === eixo);
 }
 
-export const indicadoresQueryOptions = () => queryOptions({
-  queryKey: ["indicadores"],
-  queryFn: () => listarIndicadores(),
-  staleTime: 60_000,
-});
+export const indicadoresQueryOptions = () =>
+  queryOptions({
+    queryKey: ["indicadores"],
+    queryFn: () => listarIndicadores(),
+    staleTime: 60_000,
+  });
