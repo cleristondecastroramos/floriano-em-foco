@@ -3,22 +3,14 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados";
 import { fontesQueryOptions, formatarData } from "@/lib/indicadores";
+import { metaDaPagina } from "@/lib/site";
 
 const descricao =
   "De onde vêm os números do Floriano em Foco, com que frequência são atualizados e sob qual licença.";
 
 export const Route = createFileRoute("/fontes")({
   loader: ({ context }) => context.queryClient.ensureQueryData(fontesQueryOptions()),
-  head: () => ({
-    meta: [
-      { title: "Sobre os dados · Floriano em Foco" },
-      { name: "description", content: descricao },
-      { property: "og:title", content: "Sobre os dados · Floriano em Foco" },
-      { property: "og:description", content: descricao },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => metaDaPagina({ titulo: "Sobre os dados", descricao, caminho: "/fontes" }),
   pendingComponent: () => (
     <main id="conteudo" tabIndex={-1}>
       <EstadoCarregando mensagem="Carregando fontes…" />

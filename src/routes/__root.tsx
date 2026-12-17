@@ -60,17 +60,14 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Cada rota define o próprio head(). Não coloque og:image aqui: toda página sem imagem
-    // própria herdaria a da raiz.
+    // Cada rota define o próprio head() com metaDaPagina() (src/lib/site.ts): título,
+    // descrição, canônico e Open Graph. A raiz só tem o mínimo para a página 404.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Floriano em Foco" },
       { name: "description", content: "Indicadores públicos de Floriano-PI." },
-      { property: "og:title", content: "Floriano em Foco" },
-      { property: "og:description", content: "Indicadores públicos de Floriano-PI." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#2f5d4f" },
     ],
     links: [
       {
@@ -102,7 +99,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 /** Ao trocar de página, leva o foco ao conteúdo, para leitores de tela anunciarem a mudança. */
 function useFocoAoNavegar() {
-  const caminho = useRouterState({ select: (s) => s.location.pathname });
+  // resolvedLocation só muda depois que a nova página termina de carregar e renderizar.
+  const caminho = useRouterState({ select: (s) => s.resolvedLocation?.pathname });
   const anterior = useRef(caminho);
   useEffect(() => {
     if (anterior.current === caminho) return;

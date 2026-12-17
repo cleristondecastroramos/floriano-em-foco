@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FontesRouteImport } from './routes/fontes'
 import { Route as GlossarioRouteImport } from './routes/glossario'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as IndicadoresCodigoRouteImport } from './routes/indicadores.$codigo'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const GlossarioRoute = GlossarioRouteImport.update({
   path: '/glossario',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndicadoresCodigoRoute = IndicadoresCodigoRouteImport.update({
   id: '/indicadores/$codigo',
   path: '/indicadores/$codigo',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/fontes': typeof FontesRoute
   '/glossario': typeof GlossarioRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/indicadores/$codigo': typeof IndicadoresCodigoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/fontes': typeof FontesRoute
   '/glossario': typeof GlossarioRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/indicadores/$codigo': typeof IndicadoresCodigoRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,29 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/fontes': typeof FontesRoute
   '/glossario': typeof GlossarioRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/indicadores/$codigo': typeof IndicadoresCodigoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/fontes' | '/glossario' | '/indicadores/$codigo'
+  fullPaths:
+    '/' | '/fontes' | '/glossario' | '/sitemap.xml' | '/indicadores/$codigo'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/fontes' | '/glossario' | '/indicadores/$codigo'
-  id: '__root__' | '/' | '/fontes' | '/glossario' | '/indicadores/$codigo'
+  to: '/' | '/fontes' | '/glossario' | '/sitemap.xml' | '/indicadores/$codigo'
+  id:
+    | '__root__'
+    | '/'
+    | '/fontes'
+    | '/glossario'
+    | '/sitemap.xml'
+    | '/indicadores/$codigo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FontesRoute: typeof FontesRoute
   GlossarioRoute: typeof GlossarioRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   IndicadoresCodigoRoute: typeof IndicadoresCodigoRoute
 }
 
@@ -92,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GlossarioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/indicadores/$codigo': {
       id: '/indicadores/$codigo'
       path: '/indicadores/$codigo'
@@ -106,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FontesRoute: FontesRoute,
   GlossarioRoute: GlossarioRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   IndicadoresCodigoRoute: IndicadoresCodigoRoute,
 }
 export const routeTree = rootRouteImport
