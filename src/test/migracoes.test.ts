@@ -261,6 +261,127 @@ describe("ingestao_carregar", () => {
   });
 });
 
+describe("territórios dentro do município (bairro e situação)", () => {
+  const fonte = {
+    codigo: "fonte_territorio",
+    nome: "Fonte por bairro",
+    orgao: "Órgão de teste",
+    url: "https://exemplo.gov.br",
+    licenca: "CC-BY 4.0",
+    periodicidade: "decenal",
+  };
+  const territorios = [
+    {
+      codigo: "2203909001",
+      nome: "Centro",
+      nivel: "bairro",
+      uf: "PI",
+      pai_codigo: "2203909",
+      ano_malha: 2022,
+    },
+    {
+      codigo: "2203909_urbana",
+      nome: "Floriano (área urbana)",
+      nivel: "situacao",
+      uf: "PI",
+      pai_codigo: "2203909",
+      ano_malha: 2022,
+    },
+  ];
+  const indicador = {
+    codigo: "teste_populacao_censo",
+    eixo: "contexto",
+    nome: "População no Censo",
+    descricao: "Teste",
+    unidade: "pessoas",
+    nivel_territorial: "bairro",
+  };
+  const v = (territorio_codigo: string, valor: number) => ({
+    indicador_codigo: "teste_populacao_censo",
+    territorio_codigo,
+    periodo: "2022-01-01",
+    valor,
+    situacao: "ok",
+  });
+
+  it("carrega bairro e área urbana ligados ao município, com o ano da malha", async () => {
+    await carregar({
+      fonte,
+      territorios,
+      indicadores: [indicador],
+      valores: [v("2203909", 100), v("2203909001", 10), v("2203909_urbana", 90)],
+    });
+    const { rows } = await comoAnon(() =>
+      db.query<{ codigo: string; nivel: string; pai_codigo: string; ano_malha: number }>(
+        "select codigo, nivel::text, pai_codigo, ano_malha from public.territorios where pai_codigo = '2203909' order by codigo",
+      ),
+    );
+    expect(rows).toEqual([
+      { codigo: "2203909001", nivel: "bairro", pai_codigo: "2203909", ano_malha: 2022 },
+      { codigo: "2203909_urbana", nivel: "situacao", pai_codigo: "2203909", ano_malha: 2022 },
+    ]);
+  });
+
+  it("não mistura valores por bairro nos cartões e na série do município", async () => {
+    // Mesmas consultas que o site faz: sempre filtradas pelo código de Floriano.
+    const { rows: cartoes } = await comoAnon(() =>
+      db.query<{ territorio_codigo: string; valor: string }>(
+        "select territorio_codigo, valor::text from public.v_indicadores_recentes where territorio_codigo = '2203909' and indicador_codigo = 'teste_populacao_censo'",
+      ),
+    );
+    expect(cartoes).toEqual([{ territorio_codigo: "2203909", valor: "100" }]);
+    const { rows: serie } = await comoAnon(() =>
+      db.query<{ valor: string }>(
+        "select valor::text from public.v_valores where territorio_codigo = '2203909' and indicador_codigo = 'teste_populacao_censo'",
+      ),
+    );
+    expect(serie).toEqual([{ valor: "100" }]);
+    // Sem o filtro, a view traz uma linha por território: é por isso que o filtro é obrigatório.
+    const { rows: todos } = await comoAnon(() =>
+      db.query<{ total: number }>(
+        "select count(*)::int as total from public.v_indicadores_recentes where indicador_codigo = 'teste_populacao_censo'",
+      ),
+    );
+    expect(todos[0]!.total).toBe(3);
+  });
+
+  it("recusa código de território fora do padrão", async () => {
+    for (const codigo of ["2203909_centro", "2203909-urbana", "abc"]) {
+      await expect(
+        carregar({
+          fonte,
+          territorios: [{ codigo, nome: "X", nivel: "situacao", uf: "PI", pai_codigo: "2203909" }],
+          indicadores: [],
+          valores: [],
+        }),
+      ).rejects.toThrow(/territorios_codigo_check/);
+    }
+  });
+
+  it("guarda a hierarquia de indicadores compostos", async () => {
+    await carregar({
+      fonte,
+      indicadores: [
+        { ...indicador, codigo: "teste_indice", nome: "Índice", nivel_territorial: "municipio" },
+        {
+          ...indicador,
+          codigo: "teste_dimensao",
+          nome: "Dimensão",
+          nivel_territorial: "municipio",
+          pai_codigo: "teste_indice",
+        },
+      ],
+      valores: [],
+    });
+    const { rows } = await comoAnon(() =>
+      db.query<{ pai_codigo: string }>(
+        "select pai_codigo from public.indicadores where codigo = 'teste_dimensao'",
+      ),
+    );
+    expect(rows).toEqual([{ pai_codigo: "teste_indice" }]);
+  });
+});
+
 describe("seed de exemplo", () => {
   it("é aplicado, recusa cargas reais e é removido por completo", async () => {
     await db.exec(lerSql(join(pastaSeed, "exemplo.sql")));
