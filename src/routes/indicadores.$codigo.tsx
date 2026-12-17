@@ -20,6 +20,7 @@ import {
   nomeDoEixo,
 } from "@/lib/indicadores";
 import { periodosSemDado, pontosComValor } from "@/lib/serie";
+import { metaDaPagina } from "@/lib/site";
 
 export const Route = createFileRoute("/indicadores/$codigo")({
   loader: async ({ context, params }) => {
@@ -27,20 +28,13 @@ export const Route = createFileRoute("/indicadores/$codigo")({
     if (!dados.indicador) throw notFound();
     return { nome: dados.indicador.indicador_nome, descricao: dados.indicador.descricao };
   },
-  head: ({ loaderData }) => {
-    const titulo = loaderData ? `${loaderData.nome} · Floriano em Foco` : "Floriano em Foco";
-    const descricao = loaderData?.descricao ?? "Indicador público de Floriano-PI.";
-    return {
-      meta: [
-        { title: titulo },
-        { name: "description", content: descricao },
-        { property: "og:title", content: titulo },
-        { property: "og:description", content: descricao },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary" },
-      ],
-    };
-  },
+  head: ({ loaderData, params }) =>
+    metaDaPagina({
+      titulo: loaderData?.nome ?? "Indicador",
+      descricao: loaderData?.descricao ?? "Indicador público de Floriano-PI.",
+      caminho: `/indicadores/${params.codigo}`,
+      tipo: "article",
+    }),
   pendingComponent: () => (
     <main id="conteudo" tabIndex={-1}>
       <EstadoCarregando mensagem="Carregando indicador…" />

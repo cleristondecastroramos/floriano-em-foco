@@ -2,23 +2,16 @@ import { Link, createFileRoute, useRouter, type ErrorComponentProps } from "@tan
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados";
+import { CODIGO_GOATCOUNTER } from "@/lib/acessos";
 import { fontesQueryOptions, formatarData } from "@/lib/indicadores";
+import { metaDaPagina } from "@/lib/site";
 
 const descricao =
   "De onde vêm os números do Floriano em Foco, com que frequência são atualizados e sob qual licença.";
 
 export const Route = createFileRoute("/fontes")({
   loader: ({ context }) => context.queryClient.ensureQueryData(fontesQueryOptions()),
-  head: () => ({
-    meta: [
-      { title: "Sobre os dados · Floriano em Foco" },
-      { name: "description", content: descricao },
-      { property: "og:title", content: "Sobre os dados · Floriano em Foco" },
-      { property: "og:description", content: descricao },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => metaDaPagina({ titulo: "Sobre os dados", descricao, caminho: "/fontes" }),
   pendingComponent: () => (
     <main id="conteudo" tabIndex={-1}>
       <EstadoCarregando mensagem="Carregando fontes…" />
@@ -73,6 +66,17 @@ function SobreOsDados() {
             . Nenhum dos dois é zero.
           </li>
           <li>Cada indicador tem uma página com a série histórica e um arquivo CSV para baixar.</li>
+          {CODIGO_GOATCOUNTER && (
+            <li>
+              Contamos as visitas com o{" "}
+              <a href="https://www.goatcounter.com" target="_blank" rel="noreferrer">
+                GoatCounter
+                <span className="sr-only"> (abre em nova aba)</span>
+              </a>
+              , ferramenta de código aberto que não usa cookies nem guarda dados pessoais. Só
+              sabemos quantas vezes cada página foi vista.
+            </li>
+          )}
         </ul>
       </section>
 

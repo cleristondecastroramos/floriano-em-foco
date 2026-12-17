@@ -1,20 +1,12 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { glossario } from "@/lib/glossario";
+import { metaDaPagina } from "@/lib/site";
 
 const descricao = "Significado, em linguagem simples, dos termos usados nos indicadores.";
 
 export const Route = createFileRoute("/glossario")({
-  head: () => ({
-    meta: [
-      { title: "Glossário · Floriano em Foco" },
-      { name: "description", content: descricao },
-      { property: "og:title", content: "Glossário · Floriano em Foco" },
-      { property: "og:description", content: descricao },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => metaDaPagina({ titulo: "Glossário", descricao, caminho: "/glossario" }),
   component: Glossario,
 });
 

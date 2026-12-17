@@ -8,7 +8,6 @@ import {
 import { useSuspenseQuery } from "@tanstack/react-query";
 import * as Tabs from "@radix-ui/react-tabs";
 import { BookOpen, HeartPulse, Info, Users } from "lucide-react";
-import { z } from "zod";
 import {
   eixos,
   filtrarIndicadores,
@@ -20,22 +19,16 @@ import {
 } from "@/lib/indicadores";
 import { CartaoIndicador } from "@/components/cartao-indicador";
 import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados";
+import { metaDaPagina } from "@/lib/site";
 
 const descricao = "Indicadores de saúde, educação e assistência social de Floriano-PI.";
 
 export const Route = createFileRoute("/")({
-  validateSearch: z.object({ eixo: z.string().optional() }),
+  // Validação sem zod: este arquivo vai para o navegador e o zod pesaria no pacote.
+  validateSearch: (search: Record<string, unknown>): { eixo?: string } =>
+    typeof search["eixo"] === "string" ? { eixo: search["eixo"] } : {},
   loader: ({ context }) => context.queryClient.ensureQueryData(indicadoresQueryOptions()),
-  head: () => ({
-    meta: [
-      { title: "Floriano em Foco" },
-      { name: "description", content: descricao },
-      { property: "og:title", content: "Floriano em Foco" },
-      { property: "og:description", content: descricao },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => metaDaPagina({ titulo: "Floriano em Foco", descricao, caminho: "/" }),
   pendingComponent: () => (
     <main id="conteudo" tabIndex={-1}>
       <EstadoCarregando mensagem="Carregando indicadores…" />
