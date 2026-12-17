@@ -46,10 +46,12 @@ workflow agendado falha.
 ### Todo ano
 
 - **INEP:** quando o INEP publicar a Sinopse Estatística da Educação Básica de um ano novo,
-  acrescente o ano em `ANOS`, no arquivo
-  `pipeline/fontes/inep-sinopse.ts`, confira com `npm run ingestao -- --seco inep_sinopse_educacao_basica`,
-  abra um PR e, depois do merge, rode `npm run ingestao:local`. Antes, confira se a planilha
-  manteve o mesmo formato (o teste e o modo seco acusam mudanças).
+  copie o endereço do arquivo da página oficial para `ARQUIVOS`, no arquivo
+  `pipeline/fontes/inep-sinopse.ts` (o nome do arquivo já mudou entre anos), confira com
+  `INEP_ANOS=<ano> npm run ingestao -- --seco inep_sinopse_educacao_basica`, abra um PR e, depois
+  do merge, rode `npm run ingestao:local` com `INEP_ANOS=<ano>`: assim só o ano novo é baixado
+  (120 a 310 MB), em vez de todos (~1,2 GB). Antes, confira se a planilha manteve o mesmo formato
+  (o teste e o modo seco acusam mudanças; ver "Custo do INEP" em `docs/ingestao.md`).
 - **Tokens:** troque os dois tokens de ingestão (ver [Tokens](#tokens-de-ingestao)).
 - **Dependências:** rode `npm audit` e `npm outdated`; atualize em um PR, com o CI verde.
 

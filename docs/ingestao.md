@@ -55,12 +55,30 @@ Cole esse `insert` no editor SQL do Lovable Cloud. O token local tem a descriç�
 ```bash
 npm run ingestao:local -- --seco   # confere sem gravar
 npm run ingestao:local             # grava CNES e INEP
-npm run ingestao:cnes              # rotina mensal: só o CNES (não baixa os ~232 MB do INEP)
+npm run ingestao:cnes              # rotina mensal: só o CNES (não baixa a Sinopse do INEP)
 ```
 
 Frequência: o CNES é um retrato do cadastro no mês da coleta, então rode **uma vez por mês**
 (sem rodar, o mês fica sem dado). O INEP é anual: rode quando sair uma nova Sinopse do Censo
-Escolar e o ano for acrescentado em `ANOS` de `pipeline/fontes/inep-sinopse.ts`.
+Escolar e o ano for acrescentado em `ARQUIVOS` de `pipeline/fontes/inep-sinopse.ts`.
+
+**Custo do INEP.** Cada ano é um arquivo de 120 a 310 MB (2019 a 2025 somam cerca de 1,2 GB).
+Sem configuração, o INEP baixa **todos** os anos conferidos: isso é o que se quer na carga
+inicial da série histórica, feita uma vez. Os números de anos passados não mudam, e a carga é
+idempotente (rodar de novo não duplica nem apaga nada), então nos anos seguintes basta baixar só
+o ano novo com a variável `INEP_ANOS` (lista separada por vírgulas; ano fora da lista conferida
+faz a carga falhar). Ela vale só para aquele comando; não a grave no `.env`.
+
+```bash
+INEP_ANOS=2026 npm run ingestao:local -- --seco   # bash
+```
+
+```powershell
+$env:INEP_ANOS = "2026"; npm run ingestao:local; Remove-Item Env:INEP_ANOS   # PowerShell
+```
+
+Não foi feita a consulta ao banco para baixar só os anos que faltam: exigiria uma leitura
+autenticada a mais no pipeline para economizar um download que acontece uma vez por ano.
 
 ## Agendamento (GitHub Actions)
 
@@ -96,7 +114,7 @@ no editor SQL.
 | -------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | IBGE — estimativas de população (6579)             | implementada                                                                            |
 | CNES — estabelecimentos ativos                     | implementada; roda no computador do mantenedor, uma vez por mês (API bloqueia o GitHub) |
-| INEP — Sinopse do Censo Escolar                    | implementada para 2025; roda no computador do mantenedor (~232 MB por execução)         |
+| INEP — Sinopse do Censo Escolar                    | implementada para 2019 a 2025; roda no computador do mantenedor (120 a 310 MB por ano)  |
 | CNES — leitos (`/assistencia-a-saude/cnes-leitos`) | descartada: a série para Floriano termina em 2014 e traz um único estabelecimento       |
 | INEP — Ideb e taxas de rendimento                  | arquivos não localizados nas páginas oficiais                                           |
 | MDS — CadÚnico, Bolsa Família, CRAS e CREAS        | implementada pelo serviço MI Social, sem documentação oficial dos campos (uso aprovado) |
