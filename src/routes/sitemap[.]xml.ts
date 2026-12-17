@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { listarIndicadores } from "@/lib/indicadores.functions";
 import { URL_DO_SITE } from "@/lib/site";
 
-const paginasFixas = ["/", "/fontes", "/glossario"];
+const paginasFixas = ["/", "/fontes", "/situacao", "/glossario"];
 
 /** Sitemap com as páginas fixas e uma página por indicador publicado. */
 export function gerarSitemap(codigos: string[]): string {

@@ -8,6 +8,7 @@ const paginas = [
   "/indicadores/cnes_hospitais",
   "/glossario",
   "/fontes",
+  "/situacao",
 ];
 
 test.describe("acessibilidade (WCAG 2.1 AA, axe-core)", () => {
