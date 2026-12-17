@@ -8,6 +8,7 @@ import {
   type ConfigIngestao,
 } from "../cliente.ts";
 import { executar, resumir, type ModuloFonte } from "../executar.ts";
+import { substituirVariavel } from "../gerar-token-local.ts";
 import { validarLote, type Lote } from "../lote.ts";
 
 const config: ConfigIngestao = {
@@ -114,20 +115,23 @@ describe("cliente", () => {
 
   it("não grava o token na mensagem de falha", async () => {
     const f = fetchFalso(200, null);
-    await registrarFalha(config, "fonte_teste", `erro com ${config.token}`, f as never);
+    await registrarFalha(config, lote.fonte, `erro com ${config.token}`, f as never);
     const corpo = JSON.parse(String(f.mock.calls[0]![1]?.body));
     expect(corpo.p_erro).toBe("erro com [token]");
+    expect(corpo.p_fonte).toEqual(lote.fonte);
   });
 });
 
 describe("execução", () => {
   const boa: ModuloFonte = {
     CODIGO_FONTE: "fonte_teste",
+    FONTE: lote.fonte,
     extrair: async () => ({}),
     transformar: () => lote,
   };
   const ruim: ModuloFonte = {
     CODIGO_FONTE: "fonte_ruim",
+    FONTE: { ...lote.fonte, codigo: "fonte_ruim" },
     extrair: async () => {
       throw new Error("servidor fora do ar");
     },
@@ -151,7 +155,17 @@ describe("execução", () => {
     const falhar = vi.fn(async () => undefined);
     const resultados = await executar([ruim, boa], { seco: false, config }, { carregar, falhar });
     expect(resultados.map((r) => r.ok)).toEqual([false, true]);
-    expect(falhar).toHaveBeenCalledWith(config, "fonte_ruim", "servidor fora do ar");
+    expect(falhar).toHaveBeenCalledWith(config, ruim.FONTE, "servidor fora do ar");
     expect(carregar).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("token local", () => {
+  it("substitui ou acrescenta INGESTAO_TOKEN sem mexer no resto do .env", () => {
+    expect(substituirVariavel("A=1\nINGESTAO_TOKEN=velho\nB=2\n", "INGESTAO_TOKEN", "novo")).toBe(
+      "A=1\nINGESTAO_TOKEN=novo\nB=2\n",
+    );
+    expect(substituirVariavel("A=1", "INGESTAO_TOKEN", "novo")).toBe("A=1\nINGESTAO_TOKEN=novo\n");
+    expect(substituirVariavel("", "INGESTAO_TOKEN", "novo")).toBe("INGESTAO_TOKEN=novo\n");
   });
 });
