@@ -83,6 +83,12 @@ describe("séries", () => {
     );
   });
 
+  it("junta o símbolo de porcentagem ao número, sem espaço", () => {
+    const texto = descreverSerie([v("2019-01-01", 6.4), v("2020-01-01", 12)], "anual", 1, "%");
+    expect(texto).toContain("Primeiro valor: 6,4%.");
+    expect(texto).toContain("Maior valor: 12,0%, em 2020.");
+  });
+
   it("gera um eixo vertical a partir de zero com marcas redondas", () => {
     expect(escalaVertical(8141)).toEqual([0, 2000, 4000, 6000, 8000, 10000]);
     expect(escalaVertical(4)).toEqual([0, 1, 2, 3, 4]);

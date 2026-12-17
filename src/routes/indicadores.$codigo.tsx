@@ -16,6 +16,8 @@ import {
   formatarData,
   formatarPeriodo,
   formatarValor,
+  comUnidade,
+  unidadeColada,
   indicadorQueryOptions,
   nomeDoEixo,
 } from "@/lib/indicadores";
@@ -98,8 +100,12 @@ function PaginaIndicador() {
           </span>
         </p>
         <p className="indicator-value">
-          {formatarValor(indicador)}
-          {indicador.situacao === "ok" && <span>{indicador.unidade}</span>}
+          {indicador.situacao === "ok" && unidadeColada(indicador.unidade)
+            ? comUnidade(formatarValor(indicador), indicador.unidade)
+            : formatarValor(indicador)}
+          {indicador.situacao === "ok" && !unidadeColada(indicador.unidade) && (
+            <span>{indicador.unidade}</span>
+          )}
         </p>
         <dl className="indicator-source">
           <div>

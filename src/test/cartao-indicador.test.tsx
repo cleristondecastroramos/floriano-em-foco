@@ -38,6 +38,13 @@ const base: IndicadorRecente = {
 };
 
 describe("CartaoIndicador", () => {
+  it("junta o % ao número e mantém as outras unidades separadas", async () => {
+    await renderizarComRotas(
+      <CartaoIndicador indicador={{ ...base, unidade: "%", valor: 97.9, casas_decimais: 1 }} />,
+    );
+    expect(await screen.findByText("97,9%")).toBeInTheDocument();
+  });
+
   it("mostra valor, período, fonte com link e data de atualização", async () => {
     await renderizarComRotas(<CartaoIndicador indicador={base} />);
     expect(

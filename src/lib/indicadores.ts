@@ -52,6 +52,13 @@ export function formatarValor(
   });
 }
 
+/** O símbolo de porcentagem vai junto do número, sem espaço ("97,9%"); as outras unidades, separadas. */
+export const unidadeColada = (unidade: string) => unidade === "%";
+
+/** Número já formatado com a sua unidade: "97,9%" ou "6,1 pontos (0 a 10)". */
+export const comUnidade = (numero: string, unidade: string) =>
+  unidadeColada(unidade) ? `${numero}${unidade}` : `${numero} ${unidade}`;
+
 const meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
 /** Período de referência: "2025" (anual ou bienal) ou "mar/2025" (mensal). */
