@@ -1,28 +1,28 @@
 # Floriano em Foco
 
-PainÃ©is abertos com dados pÃºblicos de **saÃºde**, **educaÃ§Ã£o** e **assistÃªncia social** do
-municÃ­pio de Floriano (PI).
+Painéis abertos com dados públicos de **saúde**, **educação** e **assistência social** do
+município de Floriano (PI).
 
-Projeto de extensÃ£o da **Universidade Federal do PiauÃ­ (UFPI)**, Curso Superior de Tecnologia
-em GestÃ£o de Dados, Polo de Floriano, com devolutiva Ã  comunidade. Ã‰ feito para conselhos
-municipais, gestores, escolas, associaÃ§Ãµes e moradores, em linguagem simples.
+Projeto de extensão da **Universidade Federal do Piauí (UFPI)**, Curso Superior de Tecnologia
+em Gestão de Dados, Polo de Floriano, com devolutiva à comunidade. É feito para conselhos
+municipais, gestores, escolas, associações e moradores, em linguagem simples.
 
-> **SituaÃ§Ã£o atual:** os indicadores exibidos ainda sÃ£o **dados fictÃ­cios de exemplo**,
-> marcados como tal na pÃ¡gina. Eles serÃ£o substituÃ­dos por dados oficiais (fases 2 e 3) e
-> removidos do ambiente pÃºblico. Veja o [roteiro](roadmap.md).
+> **Situação atual:** os indicadores exibidos ainda são **dados fictícios de exemplo**,
+> marcados como tal na página. Eles serão substituídos por dados oficiais (fases 2 e 3) e
+> removidos do ambiente público. Veja o [roteiro](roadmap.md).
 
-## PrincÃ­pios
+## Princípios
 
-- Todo nÃºmero exibido tem **fonte, perÃ­odo de referÃªncia e data de atualizaÃ§Ã£o**.
-- Somente dados **abertos e agregados**, sem informaÃ§Ã£o pessoal.
+- Todo número exibido tem **fonte, período de referência e data de atualização**.
+- Somente dados **abertos e agregados**, sem informação pessoal.
 - Valores suprimidos por sigilo aparecem como "suprimido", nunca como zero.
-- Apenas ferramentas gratuitas e de cÃ³digo aberto.
+- Apenas ferramentas gratuitas e de código aberto.
 
 ## Tecnologias
 
-- [TanStack Start](https://tanstack.com/start) (React 19, renderizaÃ§Ã£o no servidor) com Vite
+- [TanStack Start](https://tanstack.com/start) (React 19, renderização no servidor) com Vite
 - Tailwind CSS 4 e componentes [shadcn/ui](https://ui.shadcn.com)
-- TanStack Query para cache de dados e zod para validaÃ§Ã£o
+- TanStack Query para cache de dados e zod para validação
 - Banco de dados Postgres no **Lovable Cloud** (Supabase), usado apenas como backend
 - Vitest e Testing Library; ESLint e Prettier
 - Hospedagem no **Vercel**
@@ -30,7 +30,7 @@ municipais, gestores, escolas, associaÃ§Ãµes e moradores, em linguagem simpl
 ## Como rodar
 
 Requisitos: Node.js 22 ou superior e **npm** (o gerenciador de pacotes oficial do projeto;
-nÃ£o use bun, yarn ou pnpm, para manter um sÃ³ arquivo de lock, o `package-lock.json`).
+não use bun, yarn ou pnpm, para manter um só arquivo de lock, o `package-lock.json`).
 
 ```sh
 git clone https://github.com/cleristondecastroramos/floriano-em-foco.git
@@ -40,67 +40,69 @@ cp .env.example .env   # preencha os valores (veja abaixo)
 npm run dev            # http://localhost:3000 (ou a próxima porta livre)
 ```
 
-| Comando                                   | O que faz                                                                |
-| ----------------------------------------- | ------------------------------------------------------------------------ |
-| `npm run dev`                             | servidor de desenvolvimento                                              |
-| `npm run build`                           | build de produÃ§Ã£o (`.output/` localmente, `.vercel/output/` no Vercel) |
-| `npm run preview`                         | serve o build localmente                                                 |
-| `npm run lint`                            | ESLint                                                                   |
-| `npm run format` / `npm run format:check` | formata / confere a formataÃ§Ã£o (Prettier)                              |
-| `npm run typecheck`                       | checagem de tipos (TypeScript)                                           |
-| `npm test`                                | testes (Vitest)                                                          |
+| Comando                                   | O que faz                                                              |
+| ----------------------------------------- | ---------------------------------------------------------------------- |
+| `npm run dev`                             | servidor de desenvolvimento                                            |
+| `npm run build`                           | build de produção (`.output/` localmente, `.vercel/output/` no Vercel) |
+| `npm run preview`                         | serve o build localmente                                               |
+| `npm run lint`                            | ESLint                                                                 |
+| `npm run format` / `npm run format:check` | formata / confere a formatação (Prettier)                              |
+| `npm run typecheck`                       | checagem de tipos (TypeScript)                                         |
+| `npm test`                                | testes (Vitest)                                                        |
 
-## VariÃ¡veis de ambiente
+## Variáveis de ambiente
 
 Copie `.env.example` para `.env`. **Nunca commite o `.env`.**
 
-| Nome                       | DescriÃ§Ã£o                           |
-| -------------------------- | ------------------------------------- |
-| `SUPABASE_URL`             | URL do projeto no Lovable Cloud       |
-| `SUPABASE_PUBLISHABLE_KEY` | chave **pÃºblica** (publishable/anon) |
+| Nome                       | Descrição                            |
+| -------------------------- | ------------------------------------ |
+| `SUPABASE_URL`             | URL do projeto no Lovable Cloud      |
+| `SUPABASE_PUBLISHABLE_KEY` | chave **pública** (publishable/anon) |
 
-As variÃ¡veis sÃ£o validadas na inicializaÃ§Ã£o (`src/lib/env.ts`). A aplicaÃ§Ã£o recusa chaves
-secretas: o site sÃ³ lÃª dados pÃºblicos e nÃ£o precisa de permissÃ£o de escrita.
+As variáveis são validadas na inicialização (`src/lib/env.ts`). A aplicação recusa chaves
+secretas: o site só lê dados públicos e não precisa de permissão de escrita.
 
-> Nota: atÃ© a Fase 1 o `.env` era versionado no git. Ele continha apenas a URL e a chave
-> pÃºblica, que jÃ¡ sÃ£o pÃºblicas por natureza (vÃ£o para o navegador). O histÃ³rico nÃ£o foi
+> Nota: até a Fase 1 o `.env` era versionado no git. Ele continha apenas a URL e a chave
+> pública, que já são públicas por natureza (vão para o navegador). O histórico não foi
 > reescrito.
 
 ## Estrutura
 
 ```
 src/
-  routes/          pÃ¡ginas (cada arquivo Ã© uma rota); __root.tsx Ã© o layout geral
-  features/        cÃ³digo especÃ­fico de cada eixo: saude, educacao, assistencia
+  routes/          páginas (cada arquivo é uma rota); __root.tsx é o layout geral
+  features/        código específico de cada eixo: saude, educacao, assistencia
   components/      componentes compartilhados (estados de carregamento, vazio e erro)
   components/ui/   componentes base do shadcn/ui
-  lib/             dados, validaÃ§Ã£o de ambiente e utilitÃ¡rios
-  types/           tipos compartilhados
-  integrations/supabase/types.ts   tipos do banco (gerados, nÃ£o editar)
+  lib/             dados, validação de ambiente e utilitários
+  types/           tipos compartilhados (banco.ts: formato das views do banco)
   test/            testes
-drizzle/           migraÃ§Ãµes do banco criadas pelo Lovable (nÃ£o editar Ã  mÃ£o)
-.github/workflows/ CI: lint, formataÃ§Ã£o, typecheck, testes e build em cada PR
+supabase/migrations/  migrações SQL do banco (ver docs/migracoes.md)
+supabase/seed/       dados fictícios de exemplo e script para removê-los
+docs/              modelo de dados e guias
+drizzle/           histórico de migrações do Lovable (congelada)
+.github/workflows/ CI: lint, formatação, typecheck, testes e build em cada PR
 ```
 
 ## Deploy (Vercel)
 
-O site Ã© publicado no Vercel, no **plano Hobby (gratuito)**. Premissa: o Floriano em Foco Ã©
-um projeto de extensÃ£o universitÃ¡ria **sem fins comerciais**, condiÃ§Ã£o exigida pelo plano Hobby.
+O site é publicado no Vercel, no **plano Hobby (gratuito)**. Premissa: o Floriano em Foco é
+um projeto de extensão universitária **sem fins comerciais**, condição exigida pelo plano Hobby.
 Se o projeto passar a ter uso comercial, o plano precisa ser revisto.
 
-- O build detecta o Vercel automaticamente (preset `vercel` do Nitro); nÃ£o hÃ¡ configuraÃ§Ã£o extra.
-- Configure `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` em _Project Settings â†’ Environment
+- O build detecta o Vercel automaticamente (preset `vercel` do Nitro); não há configuração extra.
+- Configure `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` em _Project Settings → Environment
   Variables_ para os ambientes **Production** e **Preview**.
-- Cada PR ganha uma URL de prÃ©-visualizaÃ§Ã£o quando o repositÃ³rio estÃ¡ conectado ao Vercel.
+- Cada PR ganha uma URL de pré-visualização quando o repositório está conectado ao Vercel.
 
 ## Como contribuir
 
 1. Crie uma branch a partir da `main` (ex.: `fase-2-modelo-de-dados`).
-2. FaÃ§a mudanÃ§as pequenas, com commits em
-   [Conventional Commits](https://www.conventionalcommits.org/pt-br/) em portuguÃªs
-   (ex.: `feat: adiciona painel de educaÃ§Ã£o`).
+2. Faça mudanças pequenas, com commits em
+   [Conventional Commits](https://www.conventionalcommits.org/pt-br/) em português
+   (ex.: `feat: adiciona painel de educação`).
 3. Antes de abrir o PR, rode `npm run lint`, `npm run typecheck` e `npm test`.
-4. Abra um Pull Request com a descriÃ§Ã£o do que mudou e de como testar. O CI precisa passar.
+4. Abra um Pull Request com a descrição do que mudou e de como testar. O CI precisa passar.
 5. Nunca inclua segredos, dados pessoais ou dados inventados.
 
-OrientaÃ§Ãµes para assistentes de cÃ³digo estÃ£o em [CLAUDE.md](CLAUDE.md) e [AGENTS.md](AGENTS.md).
+Orientações para assistentes de código estão em [CLAUDE.md](CLAUDE.md) e [AGENTS.md](AGENTS.md).

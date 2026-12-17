@@ -326,10 +326,35 @@ button {
   letter-spacing: 0;
 }
 .indicator-source {
+  display: grid;
+  gap: 4px;
   border-top: 1px solid var(--border);
   padding-top: 16px;
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.indicator-source > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.indicator-source dd {
+  margin: 0;
+  color: var(--foreground);
+}
+.indicator-source a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.indicator-source a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.indicator-note {
+  margin: -14px 0 18px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 @media (max-width: 640px) {

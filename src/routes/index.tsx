@@ -13,7 +13,9 @@ import {
   filtrarIndicadores,
   indicadoresQueryOptions,
   normalizarEixo,
+  temDadosDeExemplo,
 } from "@/lib/indicadores";
+import { CartaoIndicador } from "@/components/cartao-indicador";
 import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados";
 
 const descricao = "Indicadores de saúde, educação e assistência social de Floriano-PI.";
@@ -74,12 +76,15 @@ function Index() {
         </p>
       </header>
 
-      <div className="example-notice" role="note">
-        <Info size={18} aria-hidden="true" />
-        <p>
-          Os indicadores abaixo são <strong>dados fictícios de exemplo</strong>, não dados oficiais.
-        </p>
-      </div>
+      {temDadosDeExemplo(indicadores) && (
+        <div className="example-notice" role="note">
+          <Info size={18} aria-hidden="true" />
+          <p>
+            Os indicadores marcados como exemplo são <strong>dados fictícios</strong>, não dados
+            oficiais.
+          </p>
+        </div>
+      )}
 
       <Tabs.Root
         value={eixoAtivo}
@@ -108,23 +113,13 @@ function Index() {
             </div>
             <div className="indicator-grid">
               {filtrarIndicadores(indicadores, item.id).map((indicador) => (
-                <article className="indicator-card" key={indicador.id}>
-                  <div className="card-heading">
-                    <h3>{indicador.nome}</h3>
-                    <span className="year">{indicador.ano}</span>
-                  </div>
-                  <p className="indicator-value">
-                    {indicador.valor.toLocaleString("pt-BR")}
-                    <span>{indicador.unidade}</span>
-                  </p>
-                  <p className="indicator-source">
-                    Fonte: <span>{indicador.fonte}</span>
-                  </p>
-                </article>
+                <CartaoIndicador key={indicador.indicador_codigo} indicador={indicador} />
               ))}
             </div>
             {filtrarIndicadores(indicadores, item.id).length === 0 && (
-              <EstadoVazio titulo="Nenhum indicador disponível neste eixo" />
+              <EstadoVazio titulo="Ainda não há dados publicados para este eixo">
+                Os dados oficiais estão sendo preparados.
+              </EstadoVazio>
             )}
           </Tabs.Content>
         ))}

@@ -1,38 +1,45 @@
-<!-- LOVABLE:BEGIN -->
+# AGENTS.md — Floriano em Foco
 
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
+Instruções para assistentes de código. Veja também `CLAUDE.md` (stack, comandos e regras).
 
-## What Lovable manages
+## Relação com o Lovable
 
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
+O projeto nasceu no Lovable, mas **o editor do Lovable não é mais usado**. O desenvolvimento
+acontece neste repositório, com branches e PRs. O **Lovable Cloud** continua apenas como
+backend (banco Postgres/Supabase), administrado pelo painel do Lovable (Cloud → Manage).
 
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
+- A `main` é protegida: exige PR com o CI aprovado e não aceita force push. Nunca reescreva
+  histórico já publicado.
+- Não há chave de serviço nem conexão direta com o banco (os segredos do Lovable Cloud não
+  podem ser lidos). Não tente obtê-las.
+- Não use `LOVABLE_API_KEY`, o gateway de IA nem os conectores do Lovable.
 
-<!-- LOVABLE:END -->
+## Banco de dados: fluxo de migrações
 
-## Project architecture
+- **Fonte da verdade:** arquivos SQL em `supabase/migrations/AAAAMMDDHHMMSS_descricao.sql`,
+  revisados no PR. Uma migração já aplicada nunca é editada: corrija com uma nova migração.
+- **Aplicação:** depois do merge, o mantenedor cola cada migração pendente, em ordem, no
+  editor SQL do Lovable Cloud (Cloud → Manage → SQL editor). Passo a passo em
+  `docs/migracoes.md`.
+- **Controle:** cada migração roda numa transação e registra o próprio nome em
+  `interno.migracoes`; reaplicar uma migração falha sem alterar nada.
+- **`drizzle/` está congelada:** é o histórico do Lovable. Não crie nem edite arquivos ali, e
+  não reative o `drizzle-kit`.
+- **Seeds** (`supabase/seed/`) contêm apenas dados de exemplo marcados como tal, nunca
+  aplicados por migração.
+- **Tipos do banco:** mantidos à mão em `src/types/banco.ts`, junto com cada migração (não há
+  acesso para gerá-los pela CLI do Supabase).
+- **Segurança:** toda tabela tem RLS. Leitura pública só nas tabelas e views de apresentação;
+  `anon` e `authenticated` não têm permissão de escrita. Dados internos ficam no esquema
+  `interno`, que não é exposto pela API.
+- **Escrita da ingestão:** só pelas funções `public.ingestao_*`, que exigem um token cujo hash
+  fica em `interno.tokens_ingestao`. O token em si só existe nos segredos do GitHub Actions.
 
-- Keep the public dashboard in `src/routes/index.tsx` and its axis selection in URL search state so links and reloads retain the selected tab.
-- Keep indicator reads in `src/lib/indicadores.functions.ts` using a sessionless publishable-key client so public SELECT policies enforce access without authentication.
-- Keep indicator types, axis definitions and filtering in `src/lib/indicadores.ts` so presentation and tests share one small data contract.
+## Arquitetura do front
+
+- O painel público fica em `src/routes/index.tsx`; o eixo selecionado fica no search param
+  da URL, para que links e recarregamentos mantenham a aba.
+- Leituras de dados ficam em `src/lib/indicadores.functions.ts`, com cliente sem sessão e
+  chave publishable: as políticas de SELECT controlam o acesso.
+- Tipos, eixos e filtros de indicadores ficam em `src/lib/indicadores.ts`, contrato
+  compartilhado entre a interface e os testes.

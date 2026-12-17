@@ -1,109 +1,113 @@
-# CLAUDE.md â€” Floriano em Foco
+# CLAUDE.md — Floriano em Foco
 
-PainÃ©is abertos com dados pÃºblicos de saÃºde, educaÃ§Ã£o e assistÃªncia social de Floriano (PI).
-Projeto de extensÃ£o da UFPI (CST em GestÃ£o de Dados, Polo de Floriano). O pÃºblico inclui
-conselhos municipais, gestores, escolas, associaÃ§Ãµes e moradores, muitos sem formaÃ§Ã£o tÃ©cnica.
-**Toda a interface Ã© em portuguÃªs do Brasil.**
+Painéis abertos com dados públicos de saúde, educação e assistência social de Floriano (PI).
+Projeto de extensão da UFPI (CST em Gestão de Dados, Polo de Floriano). O público inclui
+conselhos municipais, gestores, escolas, associações e moradores, muitos sem formação técnica.
+**Toda a interface é em português do Brasil.**
 
-O desenvolvimento Ã© feito **somente no Claude Code**: o editor do Lovable nÃ£o Ã© mais usado.
-O **Lovable Cloud** continua apenas como backend (banco Postgres/Supabase). Leia tambÃ©m
+O desenvolvimento é feito **somente no Claude Code**: o editor do Lovable não é mais usado.
+O **Lovable Cloud** continua apenas como backend (banco Postgres/Supabase). Leia também
 `AGENTS.md`.
 
 ## Stack
 
 - **TanStack Start** (React 19 + SSR + server functions) sobre **Vite 8**, com `vite.config.ts`
-  prÃ³prio (Tailwind, vite-tsconfig-paths, TanStack Start, Nitro e React). NÃ£o Ã© um SPA:
-  as rotas sÃ£o arquivos em `src/routes/` (TanStack Router, file-based).
-- **Nitro** gera o servidor e detecta o ambiente: preset `vercel` no Vercel (variÃ¡vel `VERCEL`),
-  `node-server` localmente. Para forÃ§ar: `NITRO_PRESET=<preset>`.
-- **Tailwind CSS 4** + **shadcn/ui** (sÃ³ `button` e `skeleton` instalados; adicione outros
+  próprio (Tailwind, vite-tsconfig-paths, TanStack Start, Nitro e React). Não é um SPA:
+  as rotas são arquivos em `src/routes/` (TanStack Router, file-based).
+- **Nitro** gera o servidor e detecta o ambiente: preset `vercel` no Vercel (variável `VERCEL`),
+  `node-server` localmente. Para forçar: `NITRO_PRESET=<preset>`.
+- **Tailwind CSS 4** + **shadcn/ui** (só `button` e `skeleton` instalados; adicione outros
   com `npx shadcn@latest add <componente>`) + `lucide-react`.
-- **TanStack Query** (cache), **zod 4** (validaÃ§Ã£o), **Supabase JS** (leitura pÃºblica).
-- **Testes:** Vitest 4 + Testing Library + jsdom. **Qualidade:** ESLint 9 + Prettier 3.
+- **TanStack Query** (cache), **zod 4** (validação), **Supabase JS** (leitura pública via PostgREST).
+- **Testes:** Vitest 4 + Testing Library + jsdom; migrações testadas em Postgres em memória (PGlite). **Qualidade:** ESLint 9 + Prettier 3.
 - **TypeScript estrito** (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`).
-- Gerenciador de pacotes: **npm** (`package-lock.json`). NÃ£o usar bun, yarn ou pnpm.
+- Gerenciador de pacotes: **npm** (`package-lock.json`). Não usar bun, yarn ou pnpm.
 - Deploy: **Vercel, plano Hobby** (projeto sem fins comerciais).
 
 ## Comandos
 
-| AÃ§Ã£o                | Comando                                       |
-| --------------------- | --------------------------------------------- |
-| Instalar              | `npm install` (CI: `npm ci`)                  |
-| Desenvolvimento       | `npm run dev` (porta 3000 ou a próxima livre) |
-| Build                 | `npm run build`                               |
-| PrÃ©-visualizar build | `npm run preview`                             |
-| Lint                  | `npm run lint`                                |
-| Formatar / conferir   | `npm run format` / `npm run format:check`     |
-| Typecheck             | `npm run typecheck`                           |
-| Testes                | `npm test` (ou `npm run test:watch`)          |
+| Ação                 | Comando                                       |
+| -------------------- | --------------------------------------------- |
+| Instalar             | `npm install` (CI: `npm ci`)                  |
+| Desenvolvimento      | `npm run dev` (porta 3000 ou a próxima livre) |
+| Build                | `npm run build`                               |
+| Pré-visualizar build | `npm run preview`                             |
+| Lint                 | `npm run lint`                                |
+| Formatar / conferir  | `npm run format` / `npm run format:check`     |
+| Typecheck            | `npm run typecheck`                           |
+| Testes               | `npm test` (ou `npm run test:watch`)          |
 
-O CI (`.github/workflows/ci.yml`) roda lint, formataÃ§Ã£o, typecheck, testes e build em cada PR.
+O CI (`.github/workflows/ci.yml`) roda lint, formatação, typecheck, testes e build em cada PR.
 
 ## Estrutura de pastas
 
 ```
 src/
-  routes/                 pÃ¡ginas (file-based). __root.tsx = shell, head, erro e 404
-  routeTree.gen.ts        GERADO pelo TanStack Router â€” nÃ£o editar
-  features/{saude,educacao,assistencia}/   cÃ³digo exclusivo de cada eixo
-  components/             componentes compartilhados (estados.tsx: carregando/vazio/erro)
+  routes/                 páginas (file-based). __root.tsx = shell, head, erro e 404
+  routeTree.gen.ts        GERADO pelo TanStack Router — não editar
+  features/{saude,educacao,assistencia}/   código exclusivo de cada eixo
+  components/             componentes compartilhados (estados.tsx, cartao-indicador.tsx)
   components/ui/          componentes base do shadcn/ui
   lib/
-    env.ts                    validaÃ§Ã£o das variÃ¡veis de ambiente (zod)
+    env.ts                    validação das variáveis de ambiente (zod)
     indicadores.ts            tipos, eixos, filtro e queryOptions (contrato de dados)
-    indicadores.functions.ts  server function de leitura pÃºblica (chave publishable, sem sessÃ£o)
-    error-capture.ts, error-page.ts  captura de erros do SSR e pÃ¡gina de erro de Ãºltimo recurso
-  types/                  tipos compartilhados
-  integrations/supabase/types.ts   tipos do banco â€” GERADOS, nÃ£o editar Ã  mÃ£o
+    indicadores.functions.ts  server function de leitura pública (chave publishable, sem sessão)
+    territorios.ts            código IBGE de Floriano
+    error-capture.ts, error-page.ts  captura de erros do SSR e página de erro de último recurso
+  types/banco.ts          tipos e esquemas zod das views do banco (mantidos à mão)
   test/                   setup e testes Vitest
-  server.ts, start.ts, router.tsx   entrada do servidor, middlewares, criaÃ§Ã£o do router
-drizzle/                  migraÃ§Ãµes aplicadas pelo Lovable (ver regra de banco abaixo)
+  server.ts, start.ts, router.tsx   entrada do servidor, middlewares, criação do router
+supabase/migrations/      migrações SQL (fonte da verdade do banco)
+supabase/seed/            dados de exemplo (fictícios) e script para removê-los
+docs/                     modelo de dados e guia de migrações
+drizzle/                  histórico do Lovable — congelada
 supabase/config.toml      id do projeto Lovable Cloud
 ```
 
-## VariÃ¡veis de ambiente (somente nomes)
+## Variáveis de ambiente (somente nomes)
 
-| Nome                       | Onde     | ObservaÃ§Ã£o                                                |
-| -------------------------- | -------- | ----------------------------------------------------------- |
-| `SUPABASE_URL`             | servidor | URL do projeto                                              |
-| `SUPABASE_PUBLISHABLE_KEY` | servidor | chave pÃºblica; chaves secretas sÃ£o recusadas por `env.ts` |
+| Nome                       | Onde     | Observação                                                |
+| -------------------------- | -------- | --------------------------------------------------------- |
+| `SUPABASE_URL`             | servidor | URL do projeto                                            |
+| `SUPABASE_PUBLISHABLE_KEY` | servidor | chave pública; chaves secretas são recusadas por `env.ts` |
 
-Valores nunca vÃ£o para o repositÃ³rio nem para respostas. `.env` Ã© ignorado pelo git;
-use `.env.example`. VariÃ¡veis `VITE_*` sÃ£o expostas no navegador: nunca coloque segredos nelas.
-O `.env` foi versionado atÃ© a Fase 1 (sÃ³ URL e chave pÃºblica); o histÃ³rico nÃ£o foi reescrito.
+Valores nunca vão para o repositório nem para respostas. `.env` é ignorado pelo git;
+use `.env.example`. Variáveis `VITE_*` são expostas no navegador: nunca coloque segredos nelas.
+O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico não foi reescrito.
 
-## ConvenÃ§Ãµes
+## Convenções
 
-- Commits em **Conventional Commits, em portuguÃªs** (`feat: adiciona painel de saÃºde`).
-  MudanÃ§as pequenas. **Uma branch por fase** e PR com descriÃ§Ã£o. Nunca force push nem
-  reescrita de histÃ³rico jÃ¡ publicado.
-- TypeScript estrito, sem `any` desnecessÃ¡rio. Rodar lint, typecheck e testes antes de commitar.
+- Commits em **Conventional Commits, em português** (`feat: adiciona painel de saúde`).
+  Mudanças pequenas. **Uma branch por fase** e PR com descrição. Nunca force push nem
+  reescrita de histórico já publicado.
+- TypeScript estrito, sem `any` desnecessário. Rodar lint, typecheck e testes antes de commitar.
 - Imports com alias `@/` (ex.: `@/lib/indicadores`).
-- Arquivos `*.server.ts` sÃ³ rodam no servidor; `*.functions.ts` e rotas vÃ£o para o bundle do
-  cliente â€” nÃ£o importar cÃ³digo com segredos no topo desses arquivos.
-- SeleÃ§Ã£o de eixo fica no search param da URL (`?eixo=`), para links e recarregamentos.
-- Leituras pÃºblicas via server function com chave publishable e sem sessÃ£o: as polÃ­ticas
+- Arquivos `*.server.ts` só rodam no servidor; `*.functions.ts` e rotas vão para o bundle do
+  cliente — não importar código com segredos no topo desses arquivos.
+- Seleção de eixo fica no search param da URL (`?eixo=`), para links e recarregamentos.
+- Leituras públicas via server function com chave publishable e sem sessão: as políticas
   RLS de SELECT controlam o acesso.
 - Estados de carregamento, vazio e erro usam `src/components/estados.tsx`.
-- Nomes de domÃ­nio em portuguÃªs (eixo, indicador, fonte, valor, carga).
+- Nomes de domínio em português (eixo, indicador, fonte, valor, carga).
 - Arquivos com fim de linha LF (`.gitattributes`).
 
 ## Regras do projeto
 
-1. **Segredos:** nunca mostrar nem commitar. Front sÃ³ usa a chave pÃºblica. Chave de serviÃ§o
+1. **Segredos:** nunca mostrar nem commitar. Front só usa a chave pública. Chave de serviço
    apenas em scripts locais ou segredos do CI.
-2. **Dados:** nunca inventar. Todo nÃºmero exibido tem fonte, perÃ­odo de referÃªncia e data de
-   atualizaÃ§Ã£o. Dados de exemplo sÃ£o marcados claramente e removidos do ambiente pÃºblico no fim.
-3. Apenas dados **abertos e agregados**, sem informaÃ§Ã£o pessoal.
-4. Valores suprimidos por sigilo sÃ£o marcados como **"suprimido"**, nunca como zero.
-5. Antes de implementar uma fonte, **confirmar na documentaÃ§Ã£o oficial** endpoints, formatos e
-   cÃ³digos. Sem confirmaÃ§Ã£o, perguntar â€” nÃ£o supor.
-6. IngestÃ£o **idempotente e reexecutÃ¡vel** (upsert + registro de carga).
-7. **Banco:** nÃ£o criar nem editar migraÃ§Ãµes em `drizzle/` enquanto o novo fluxo de migraÃ§Ãµes
-   nÃ£o for aprovado (proposta pendente no PR da Fase 1).
-8. NÃ£o editar arquivos com cabeÃ§alho "automatically generated" (`src/integrations/supabase/types.ts`,
-   `src/routeTree.gen.ts`, `drizzle/schema.ts`); regenerÃ¡-los pela ferramenta.
-9. Apenas ferramentas gratuitas e de cÃ³digo aberto.
+2. **Dados:** nunca inventar. Todo número exibido tem fonte, período de referência e data de
+   atualização. Dados de exemplo são marcados claramente e removidos do ambiente público no fim.
+3. Apenas dados **abertos e agregados**, sem informação pessoal.
+4. Valores suprimidos por sigilo são marcados como **"suprimido"**, nunca como zero.
+5. Antes de implementar uma fonte, **confirmar na documentação oficial** endpoints, formatos e
+   códigos. Sem confirmação, perguntar — não supor.
+6. Ingestão **idempotente e reexecutável** (upsert + registro de carga).
+7. **Banco:** migrações só em `supabase/migrations/` (SQL, uma por mudança, nunca editadas depois
+   de aplicadas), testadas com `npm test` e aplicadas pelo mantenedor no editor SQL do Lovable
+   Cloud (`docs/migracoes.md`). `drizzle/` está congelada. Tipos das views ficam em
+   `src/types/banco.ts`, mantidos à mão e validados com zod.
+8. Não editar arquivos gerados (`src/routeTree.gen.ts`, `drizzle/`); regenerá-los pela ferramenta.
+9. Apenas ferramentas gratuitas e de código aberto.
 10. Acessibilidade WCAG 2.1 AA, mobile-first, linguagem simples.
 11. Trabalhar **uma fase por vez**; ao fim de cada fase, resumir o que mudou, como testar e o
-    que falta, e pedir aprovaÃ§Ã£o. Perguntar sempre que houver impacto em custo, seguranÃ§a ou dados.
+    que falta, e pedir aprovação. Perguntar sempre que houver impacto em custo, segurança ou dados.
