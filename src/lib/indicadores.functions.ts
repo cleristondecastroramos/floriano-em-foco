@@ -10,6 +10,7 @@ import {
   colunasValorSerie,
   esquemaFonte,
   esquemaIndicadorRecente,
+  esquemaCarga,
   esquemaStatusFonte,
   esquemaValorSerie,
   type FontePublica,
@@ -119,12 +120,24 @@ export const obterIndicador = createServerFn({ method: "GET" })
 export const listarFontes = createServerFn({ method: "GET" }).handler(
   async (): Promise<FontePublica[]> => {
     const cliente = criarClientePublico();
-    const [fontes, status] = await Promise.all([
+    const [fontes, status, tentativas] = await Promise.all([
       cliente.from("fontes").select(colunasFonte).eq("exemplo", false).order("nome"),
       cliente.from("v_status_fontes").select("codigo, ultima_carga_em"),
+      cliente
+        .from("cargas")
+        .select("fonte_codigo, inicio, status")
+        .order("inicio", { ascending: false })
+        .limit(1000),
     ]);
     if (fontes.error) falhaDeConsulta("as fontes", fontes.error.message);
     if (status.error) falhaDeConsulta("as fontes", status.error.message);
+    if (tentativas.error) falhaDeConsulta("as fontes", tentativas.error.message);
+    const ultimaTentativa = new Map<string, FontePublica["ultima_tentativa"]>();
+    for (const c of validar(z.array(esquemaCarga), tentativas.data, "as fontes")) {
+      if (!ultimaTentativa.has(c.fonte_codigo)) {
+        ultimaTentativa.set(c.fonte_codigo, { em: c.inicio, status: c.status });
+      }
+    }
     const lidas = validar(z.array(esquemaFonte), fontes.data, "as fontes");
     const cargas = new Map(
       validar(z.array(esquemaStatusFonte), status.data, "as fontes").map((s) => [
@@ -132,6 +145,10 @@ export const listarFontes = createServerFn({ method: "GET" }).handler(
         s.ultima_carga_em,
       ]),
     );
-    return lidas.map((f) => ({ ...f, ultima_carga_em: cargas.get(f.codigo) ?? null }));
+    return lidas.map((f) => ({
+      ...f,
+      ultima_carga_em: cargas.get(f.codigo) ?? null,
+      ultima_tentativa: ultimaTentativa.get(f.codigo) ?? null,
+    }));
   },
 );
