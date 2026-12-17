@@ -5,6 +5,7 @@
 // (2007, 2010, 2022 e 2023) não têm estimativa nesta tabela e simplesmente não vêm.
 import { z } from "zod";
 
+import { buscarJson } from "../http.ts";
 import { periodoAnual, validarLote, type Lote, type Situacao, type Valor } from "../lote.ts";
 
 export const CODIGO_FONTE = "ibge_estimativas_populacao";
@@ -109,8 +110,6 @@ export function transformar(resposta: unknown): Lote {
   });
 }
 
-export async function extrair(fetchImpl: typeof fetch = fetch): Promise<unknown> {
-  const resposta = await fetchImpl(URL_API, { signal: AbortSignal.timeout(60_000) });
-  if (!resposta.ok) throw new Error(`API do IBGE respondeu ${resposta.status}`);
-  return resposta.json();
+export function extrair(fetchImpl: typeof fetch = fetch): Promise<unknown> {
+  return buscarJson(URL_API, { fetchImpl });
 }

@@ -1,0 +1,41 @@
+// Busca JSON com novas tentativas: as APIs públicas oscilam (tempo esgotado, conexão
+// recusada, 5xx). Erros 4xx não são repetidos, porque indicam pedido errado.
+
+export type OpcoesBusca = {
+  tentativas?: number;
+  timeoutMs?: number;
+  esperaBaseMs?: number;
+  fetchImpl?: typeof fetch;
+};
+
+export class ErroHttp extends Error {
+  override name = "ErroHttp";
+  readonly status: number | undefined;
+  constructor(message: string, status?: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
+const dormir = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export async function buscarJson(url: string, opcoes: OpcoesBusca = {}): Promise<unknown> {
+  const { tentativas = 4, timeoutMs = 60_000, esperaBaseMs = 3_000, fetchImpl = fetch } = opcoes;
+  let ultimo: unknown;
+  for (let i = 1; i <= tentativas; i++) {
+    try {
+      const resposta = await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs) });
+      if (resposta.status >= 400 && resposta.status < 500) {
+        throw new ErroHttp(`${new URL(url).host} respondeu ${resposta.status}`, resposta.status);
+      }
+      if (!resposta.ok) throw new Error(`${new URL(url).host} respondeu ${resposta.status}`);
+      return await resposta.json();
+    } catch (e) {
+      if (e instanceof ErroHttp) throw e;
+      ultimo = e;
+      if (i < tentativas) await dormir(esperaBaseMs * i);
+    }
+  }
+  const motivo = ultimo instanceof Error ? ultimo.message : String(ultimo);
+  throw new Error(`falha ao buscar ${new URL(url).host} após ${tentativas} tentativas: ${motivo}`);
+}

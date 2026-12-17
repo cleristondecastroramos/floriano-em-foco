@@ -14,6 +14,7 @@ import {
   type ResultadoCarga,
 } from "./cliente.ts";
 import type { Lote } from "./lote.ts";
+import * as cnesEstabelecimentos from "./fontes/cnes-estabelecimentos.ts";
 import * as ibgePopulacao from "./fontes/ibge-populacao.ts";
 
 export type ModuloFonte = {
@@ -22,7 +23,7 @@ export type ModuloFonte = {
   transformar: (bruto: unknown) => Lote;
 };
 
-export const fontes: readonly ModuloFonte[] = [ibgePopulacao];
+export const fontes: readonly ModuloFonte[] = [ibgePopulacao, cnesEstabelecimentos];
 
 export type Resultado =
   | { fonte: string; ok: true; lote: Lote; carga?: ResultadoCarga }
