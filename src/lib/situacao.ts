@@ -12,6 +12,14 @@ export const rotinas: Record<string, { como: string; prazoDias: number }> = {
     como: "manual, quando o INEP publica uma nova Sinopse (uma vez por ano)",
     prazoDias: 400,
   },
+  inep_taxas_rendimento: {
+    como: "manual, quando o INEP publica as taxas do ano (uma vez por ano)",
+    prazoDias: 400,
+  },
+  inep_ideb: {
+    como: "manual, quando o INEP divulga um novo Ideb (a cada dois anos)",
+    prazoDias: 800,
+  },
 };
 
 export type Situacao = "em_dia" | "atrasada" | "falhou" | "nunca_carregada";

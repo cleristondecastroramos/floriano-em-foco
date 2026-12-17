@@ -16,7 +16,7 @@
     "typecheck": "tsc --noEmit",
     "format:check": "prettier --check .",
     "ingestao": "node pipeline/executar.ts",
-    "ingestao:local": "node --env-file-if-exists=.env pipeline/executar.ts ms_cnes_estabelecimentos inep_sinopse_educacao_basica",
+    "ingestao:local": "node --env-file-if-exists=.env pipeline/executar.ts ms_cnes_estabelecimentos inep_sinopse_educacao_basica inep_ideb inep_taxas_rendimento",
     "ingestao:cnes": "node --env-file-if-exists=.env pipeline/executar.ts ms_cnes_estabelecimentos",
     "ingestao:token-local": "node pipeline/gerar-token-local.ts"
   },

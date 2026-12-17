@@ -50,7 +50,9 @@ test.describe("navegação", () => {
 
     await page.goto("/fontes");
     await expect(page.getByRole("heading", { level: 1, name: "Sobre os dados" })).toBeVisible();
-    await expect(page.locator(".source-card")).toHaveCount(4);
+    // Quatro fontes desde a Fase 3; outras entram quando são carregadas pela primeira vez.
+    await expect(page.locator(".source-card").first()).toBeVisible();
+    expect(await page.locator(".source-card").count()).toBeGreaterThanOrEqual(4);
 
     const resposta = await page.goto("/indicadores/nao_existe");
     expect(resposta?.status()).toBe(404);
@@ -92,7 +94,8 @@ test("situação dos dados mostra cada fonte com data e situação", async ({ pa
   await page.goto("/situacao");
   await expect(page.getByRole("heading", { level: 1, name: "Situação dos dados" })).toBeVisible();
   const fontes = page.getByRole("table").first().getByRole("row");
-  await expect(fontes).toHaveCount(5);
+  await expect(fontes.nth(4)).toBeVisible();
+  expect(await fontes.count()).toBeGreaterThanOrEqual(5);
   for (const linha of (await fontes.all()).slice(1)) {
     await expect(linha.getByRole("cell").nth(1)).toHaveText(/\d{2}\/\d{2}\/\d{4}/);
     await expect(linha.getByRole("cell").nth(2)).toHaveText(

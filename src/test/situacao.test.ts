@@ -30,7 +30,9 @@ describe("situação das fontes", () => {
   it("tem rotina para cada fonte implementada no pipeline", () => {
     expect(Object.keys(rotinas).sort()).toEqual([
       "ibge_estimativas_populacao",
+      "inep_ideb",
       "inep_sinopse_educacao_basica",
+      "inep_taxas_rendimento",
       "mds_misocial",
       "ms_cnes_estabelecimentos",
     ]);
