@@ -57,6 +57,7 @@ npm run ingestao:local -- --seco   # confere sem gravar
 npm run ingestao:local             # grava CNES e INEP
 npm run ingestao:cnes              # rotina mensal: só o CNES (não baixa a Sinopse do INEP)
 npm run ingestao:censo             # Censo 2022 por bairro e por área (só quando o IBGE revisar)
+npm run ingestao:sinisa            # SINISA: água, esgoto e resíduos (uma vez por ano)
 ```
 
 O **Censo 2022** (`ibge_censo_2022`) também roda só no computador, sob demanda: os arquivos
