@@ -31,7 +31,7 @@ npm run ingestao -- --seco ibge_estimativas_populacao
 ```
 
 O modo seco não precisa de variáveis de ambiente: ele baixa, transforma, valida e mostra um
-resumo. A gravação real de IBGE e MDS roda no GitHub Actions; CNES e INEP rodam no computador
+resumo. A gravação real de IBGE, MDS e Tesouro roda no GitHub Actions; CNES e INEP rodam no computador
 do mantenedor (ver "Execução local").
 
 ## Execução local (CNES e INEP)
@@ -97,7 +97,7 @@ autenticada a mais no pipeline para economizar um download que acontece uma vez 
 ## Agendamento (GitHub Actions)
 
 O workflow `.github/workflows/ingestao.yml` roda toda segunda-feira às 9h UTC (6h em Brasília),
-só com IBGE e MDS, e pode ser disparado à mão em _Actions → Ingestão de dados → Run workflow_,
+só com IBGE, MDS e Tesouro (Siconfi), e pode ser disparado à mão em _Actions → Ingestão de dados → Run workflow_,
 escolhendo fontes e o modo seco. Para ativá-lo:
 
 1. Crie o token de ingestão e registre o hash no banco (ver `docs/migracoes.md`).

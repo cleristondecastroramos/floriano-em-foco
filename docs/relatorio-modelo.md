@@ -47,7 +47,7 @@ _Resuma a partir de `docs/ingestao.md`, `docs/dicionario-de-dados.md` e `docs/qu
 - **Fontes oficiais:** IBGE (estimativas de população), Ministério da Saúde (CNES), INEP
   (Sinopse do Censo Escolar, Ideb e taxas de rendimento) e MDS (MI Social). A lista
   atualizada, com licenças, está na página "Sobre os dados" (`/fontes`).
-- **Coleta:** automática e semanal para IBGE e MDS; manual e mensal para o CNES; manual e anual
+- **Coleta:** automática e semanal para IBGE, MDS e Tesouro (Siconfi); manual e mensal para o CNES; manual e anual
   para o INEP (o Ideb, a cada dois anos). Cada carga é registrada no banco.
 - **Princípios:** só dados abertos e agregados; nenhum número inventado ou estimado pelo
   projeto; valores sob sigilo marcados como "suprimido", nunca como zero.

@@ -276,6 +276,54 @@ administrativa "Total"). Unidade: %, uma casa decimal.
 Aprovação, reprovação e abandono somam 100% em cada etapa; a reprovação não é publicada aqui.
 "--" (etapa sem matrícula) vira `indisponivel`; qualquer outra marca faz a carga falhar.
 
+## Tesouro Nacional — Siconfi (finanças públicas)
+
+| Campo         | Valor                                                                                                     |
+| ------------- | --------------------------------------------------------------------------------------------------------- |
+| Código        | `tesouro_siconfi` (`pipeline/fontes/tesouro-siconfi.ts`)                                                  |
+| Órgão         | Tesouro Nacional (dados informados pela prefeitura)                                                       |
+| Endereço      | API de dados abertos do Siconfi: `https://apidatalake.tesouro.gov.br/ords/siconfi/tt/` (`dca` e `rreo`)   |
+| Periodicidade | anual (contas do ano entregues até abril; RREO do 6º bimestre até janeiro); retificações possíveis        |
+| Território    | só Floriano (`id_ente=2203909`)                                                                           |
+| Período       | exercício (`2024-01-01` = ano de 2024)                                                                    |
+| Licença       | **ODbL** (conjuntos `api-dca-entes` e `api-rreo-entes` do Tesouro Transparente, conferidos em 17/12/2026) |
+| Execução      | automática, toda segunda-feira (GitHub Actions)                                                           |
+
+**Licença ODbL.** Exige atribuição e que bases derivadas sejam oferecidas sob a mesma licença. A
+licença fica em `fontes.licenca`, e cada valor traz na `observacao` (que vai para o CSV) a
+origem: "Siconfi/Tesouro Nacional, DCA 2024 (Anexo I-E, despesa liquidada), licença ODbL".
+
+**Despesa por função** — DCA (Declaração de Contas Anuais), Anexo I-E, coluna "Despesas
+Liquidadas", de 2015 em diante. O total é a linha "Despesas Exceto Intraorçamentárias" (até 2016
+o rótulo vinha entre parênteses). As funções aparecem uma vez, sem as intraorçamentárias.
+
+| Indicador                                  | Aba         | Unidade          | Fórmula                                    |
+| ------------------------------------------ | ----------- | ---------------- | ------------------------------------------ |
+| `tesouro_despesa_total`                    | Contexto    | milhões de reais | total ÷ 1.000.000                          |
+| `tesouro_despesa_saude`                    | Saúde       | milhões de reais | função 10 – Saúde ÷ 1.000.000              |
+| `tesouro_despesa_saude_participacao`       | Saúde       | %                | 100 × função 10 ÷ total                    |
+| `tesouro_despesa_educacao`                 | Educação    | milhões de reais | função 12 – Educação ÷ 1.000.000           |
+| `tesouro_despesa_educacao_participacao`    | Educação    | %                | 100 × função 12 ÷ total                    |
+| `tesouro_despesa_assistencia`              | Assistência | milhões de reais | função 08 – Assistência Social ÷ 1.000.000 |
+| `tesouro_despesa_assistencia_participacao` | Assistência | %                | 100 × função 08 ÷ total                    |
+
+Valores em reais correntes, sem correção pela inflação.
+
+**Mínimos legais** — RREO (Relatório Resumido da Execução Orçamentária) do 6º bimestre, Anexo 14
+(demonstrativo simplificado), coluna "% Aplicado Até o Bimestre"; o mínimo do ano ("% Mínimo a
+Aplicar no Exercício") vai na `observacao`. Para Floriano essas linhas só existem de **2023** em
+diante; os anexos completos de saúde (12) e educação (8) não estão no Siconfi para municípios
+(vêm do SIOPS e do SIOPE, a avaliar em outro PR).
+
+| Indicador                    | Aba      | Conta (`cod_conta`, início)                                            | Mínimo |
+| ---------------------------- | -------- | ---------------------------------------------------------------------- | ------ |
+| `tesouro_minimo_saude`       | Saúde    | `AplicacaoTotalDasDespesasComAcoesEServicosPublicosDeSaude`            | 15%    |
+| `tesouro_minimo_educacao`    | Educação | `MinimoAnualDasReceitasDeImpostosNaManutencaoEDesenvolvimentoDoEnsino` | 25%    |
+| `tesouro_fundeb_remuneracao` | Educação | `MinimoAnualDoFUNDEBNaRemuneracao`                                     | 70%    |
+
+Exercício ainda não entregue vem vazio da API e não gera valor. Conta ausente ou repetida num
+exercício entregue interrompe a carga.
+
 ## MDS — MI Social (Cadastro Único, Bolsa Família e CadSUAS)
 
 | Campo         | Valor                                                                              |
