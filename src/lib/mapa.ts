@@ -158,3 +158,38 @@ export function classeDoValor(valor: number | null, limites: number[]): number |
   const i = limites.findIndex((l) => valor < l);
   return i === -1 ? limites.length : i;
 }
+
+export type Faixa = { min: number; max: number };
+
+/**
+ * Divide os valores em até `quantidade` classes por quantis e descreve cada classe pelo menor e
+ * pelo maior valor que ela realmente contém (classes vazias são descartadas). Valores nulos
+ * ficam sem classe ("sem dado").
+ */
+export function classificar(
+  valores: { codigo: string; valor: number | null }[],
+  quantidade = 5,
+): { classes: Map<string, number>; faixas: Faixa[] } {
+  const limites = classesPorQuantis(
+    valores.map((v) => v.valor),
+    quantidade,
+  );
+  const brutas = new Map<string, number>();
+  const faixasBrutas = new Map<number, Faixa>();
+  for (const { codigo, valor } of valores) {
+    const classe = classeDoValor(valor, limites);
+    if (classe === null || valor === null) continue;
+    brutas.set(codigo, classe);
+    const f = faixasBrutas.get(classe);
+    faixasBrutas.set(
+      classe,
+      f ? { min: Math.min(f.min, valor), max: Math.max(f.max, valor) } : { min: valor, max: valor },
+    );
+  }
+  const ordem = [...faixasBrutas.keys()].sort((a, b) => a - b);
+  const novoIndice = new Map(ordem.map((c, i) => [c, i]));
+  return {
+    classes: new Map([...brutas].map(([codigo, c]) => [codigo, novoIndice.get(c)!])),
+    faixas: ordem.map((c) => faixasBrutas.get(c)!),
+  };
+}

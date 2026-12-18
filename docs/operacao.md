@@ -58,6 +58,10 @@ workflow agendado falha.
   resultados os três endereços novos (anos iniciais, anos finais e ensino médio, por município)
   para `ETAPAS` em `pipeline/fontes/inep-ideb.ts`, confira com
   `npm run ingestao -- --seco inep_ideb` e siga o mesmo caminho do PR.
+- **Censo 2022:** confira na pasta do IBGE
+  (`ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/`) se algum
+  dos arquivos por bairro usados foi revisado (a data está no nome). Se foi, siga o passo a passo
+  de "Execução local" em `docs/ingestao.md` e, depois do merge, rode `npm run ingestao:censo`.
 - **Tokens:** troque os dois tokens de ingestão (ver [Tokens](#tokens-de-ingestao)).
 - **Dependências:** rode `npm audit` e `npm outdated`; atualize em um PR, com o CI verde.
 

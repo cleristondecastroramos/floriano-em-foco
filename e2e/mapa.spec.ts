@@ -15,7 +15,9 @@ async function abrirMapa(page: Page, caminho = "/mapa") {
     return rota.fulfill({ status: 200, contentType: "image/png", body: pixel });
   });
   await page.goto(caminho);
-  await expect(page.locator(".leaflet-container path.leaflet-interactive").first()).toBeVisible();
+  await expect(
+    page.locator(".leaflet-container path.area-do-mapa").filter({ visible: true }).first(),
+  ).toBeVisible();
   return blocos;
 }
 
@@ -84,3 +86,29 @@ for (const divisao of ["bairros", "situacao", "setores"]) {
     expect(resumo).toEqual([]);
   });
 }
+
+test("com números do Censo carregados, colore o mapa e põe o valor na tabela", async ({ page }) => {
+  await abrirMapa(page);
+  const seletor = page.getByLabel("Colorir o mapa por");
+  test.skip((await seletor.count()) === 0, "o banco ainda não tem valores por bairro");
+
+  const opcao = await seletor.locator("option", { hasText: "Taxa de alfabetização" }).count();
+  test.skip(opcao === 0, "sem o indicador de alfabetização por bairro");
+  await seletor.selectOption({ label: "Taxa de alfabetização (15 anos ou mais)" });
+  await expect(page).toHaveURL(/indicador=censo_alfabetizacao_15_mais/);
+  await expect(page.getByRole("heading", { name: /Legenda: Taxa de alfabetização/ })).toBeVisible();
+
+  const tabela = page.getByRole("table", { name: /Taxa de alfabetização/ });
+  await expect(tabela.locator("tbody tr")).toHaveCount(40);
+  await expect(tabela.locator("tbody tr").first().locator("td").first()).toHaveText(/%$/);
+  const cores = await page
+    .locator("path.area-do-mapa")
+    .evaluateAll((ps) => new Set(ps.map((p) => p.getAttribute("fill"))).size);
+  expect(cores).toBeGreaterThan(1);
+  await expect(page.getByText(/Fonte: Censo Demográfico 2022/)).toBeVisible();
+
+  const resultado = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(resultado.violations).toEqual([]);
+});

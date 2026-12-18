@@ -1,7 +1,12 @@
 import { queryOptions } from "@tanstack/react-query";
 
 import type { EixoDoBanco, Granularidade, IndicadorRecente, ValorSerie } from "@/types/banco";
-import { listarFontes, listarIndicadores, obterIndicador } from "./indicadores.functions";
+import {
+  listarFontes,
+  listarIndicadores,
+  listarValoresNoMunicipio,
+  obterIndicador,
+} from "./indicadores.functions";
 import { CODIGO_IBGE_FLORIANO } from "./territorios";
 
 export type { IndicadorRecente, ValorSerie };
@@ -11,6 +16,7 @@ export const eixos = [
   { id: "saude", nome: "Saúde" },
   { id: "educacao", nome: "Educação" },
   { id: "assistencia_social", nome: "Assistência Social" },
+  { id: "contexto", nome: "Contexto" },
 ] as const;
 
 export type Eixo = (typeof eixos)[number]["id"];
@@ -52,12 +58,19 @@ export function formatarValor(
   });
 }
 
-/** O símbolo de porcentagem vai junto do número, sem espaço ("97,9%"); as outras unidades, separadas. */
-export const unidadeColada = (unidade: string) => unidade === "%";
+/**
+ * Unidades escritas junto do número, num texto só: "97,9%" e "R$ 2.108,95". As outras ficam
+ * separadas, depois do número ("6,1 pontos (0 a 10)").
+ */
+export const unidadeColada = (unidade: string) => unidade === "%" || unidade === "R$";
 
-/** Número já formatado com a sua unidade: "97,9%" ou "6,1 pontos (0 a 10)". */
-export const comUnidade = (numero: string, unidade: string) =>
-  unidadeColada(unidade) ? `${numero}${unidade}` : `${numero} ${unidade}`;
+/** Número já formatado com a sua unidade: "97,9%", "R$ 2.108,95" ou "6,1 pontos (0 a 10)". */
+export function comUnidade(numero: string, unidade: string) {
+  if (unidade === "%") return `${numero}%`;
+  // Espaço que não quebra a linha entre o símbolo e o número.
+  if (unidade === "R$") return `R$\u00a0${numero}`;
+  return `${numero} ${unidade}`;
+}
 
 const meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
@@ -83,6 +96,13 @@ export const indicadorQueryOptions = (codigo: string) =>
   queryOptions({
     queryKey: ["indicador", CODIGO_IBGE_FLORIANO, codigo],
     queryFn: () => obterIndicador({ data: { codigo } }),
+  });
+
+/** Valores mais recentes dos territórios dentro de Floriano (bairros e áreas urbana e rural). */
+export const valoresNoMunicipioQueryOptions = () =>
+  queryOptions({
+    queryKey: ["valores-no-municipio", CODIGO_IBGE_FLORIANO],
+    queryFn: () => listarValoresNoMunicipio(),
   });
 
 export const fontesQueryOptions = () =>

@@ -7,11 +7,13 @@ import { CODIGO_IBGE_FLORIANO } from "@/lib/territorios";
 import {
   colunasFonte,
   colunasIndicadorRecente,
+  colunasValorNoMunicipio,
   colunasValorSerie,
   esquemaFonte,
   esquemaIndicadorRecente,
   esquemaCarga,
   esquemaStatusFonte,
+  esquemaValorNoMunicipio,
   esquemaValorSerie,
   type FontePublica,
 } from "@/types/banco";
@@ -71,6 +73,23 @@ export const listarIndicadores = createServerFn({ method: "GET" }).handler(async
     throw new Error("Não foi possível carregar os indicadores.");
   }
   return resultado.data;
+});
+
+/**
+ * Valores mais recentes nos territórios dentro de Floriano: bairros (2203909001…) e áreas
+ * urbana e rural (2203909_urbana, 2203909_rural). No LIKE, "_" vale um caractere qualquer, então
+ * o padrão exclui o próprio município. Usado no mapa e na página de cada indicador.
+ */
+export const listarValoresNoMunicipio = createServerFn({ method: "GET" }).handler(async () => {
+  const { data, error } = await criarClientePublico()
+    .from("v_indicadores_recentes")
+    .select(colunasValorNoMunicipio)
+    .like("territorio_codigo", `${CODIGO_IBGE_FLORIANO}_%`)
+    .order("indicador_codigo")
+    .order("territorio_codigo")
+    .limit(5000);
+  if (error) falhaDeConsulta("os valores por bairro", error.message);
+  return validar(z.array(esquemaValorNoMunicipio), data, "os valores por bairro");
 });
 
 /** Aceita só códigos de indicador válidos (validação sem zod, que pesaria no navegador). */

@@ -5,12 +5,13 @@ import {
   useRouter,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 
 import { BotaoCsv } from "@/components/botao-csv";
 import { EstadoCarregando, EstadoErro } from "@/components/estados";
 import { GraficoSerie } from "@/components/grafico-serie";
+import { TabelaNoMunicipio } from "@/components/tabela-no-municipio";
 import { TabelaSerie } from "@/components/tabela-serie";
 import {
   formatarData,
@@ -20,13 +21,18 @@ import {
   unidadeColada,
   indicadorQueryOptions,
   nomeDoEixo,
+  valoresNoMunicipioQueryOptions,
 } from "@/lib/indicadores";
 import { periodosSemDado, pontosComValor } from "@/lib/serie";
 import { metaDaPagina } from "@/lib/site";
 
 export const Route = createFileRoute("/indicadores/$codigo")({
   loader: async ({ context, params }) => {
-    const dados = await context.queryClient.ensureQueryData(indicadorQueryOptions(params.codigo));
+    // Valores por bairro e por área: carregados junto, mas sem bloquear a página se falharem.
+    const [dados] = await Promise.all([
+      context.queryClient.ensureQueryData(indicadorQueryOptions(params.codigo)),
+      context.queryClient.prefetchQuery(valoresNoMunicipioQueryOptions()),
+    ]);
     if (!dados.indicador) throw notFound();
     return { nome: dados.indicador.indicador_nome, descricao: dados.indicador.descricao };
   },
@@ -64,6 +70,10 @@ function ErroIndicador({ reset }: ErrorComponentProps) {
 function PaginaIndicador() {
   const { codigo } = Route.useParams();
   const { data } = useSuspenseQuery(indicadorQueryOptions(codigo));
+  const valoresNoMunicipio = useQuery(valoresNoMunicipioQueryOptions());
+  const noMunicipio = (valoresNoMunicipio.data ?? []).filter(
+    (v) => v.indicador_codigo === codigo && !v.exemplo,
+  );
   const indicador = data.indicador;
   if (!indicador) return null;
 
@@ -169,6 +179,14 @@ function PaginaIndicador() {
           />
         </details>
       </section>
+
+      {noMunicipio.length > 0 && (
+        <TabelaNoMunicipio
+          codigo={indicador.indicador_codigo}
+          nome={indicador.indicador_nome}
+          valores={noMunicipio}
+        />
+      )}
 
       <section aria-labelledby="como-ler" className="reading">
         <h2 id="como-ler">Como ler</h2>

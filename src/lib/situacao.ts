@@ -6,6 +6,10 @@ import type { FontePublica } from "@/types/banco";
  */
 export const rotinas: Record<string, { como: string; prazoDias: number }> = {
   ibge_estimativas_populacao: { como: "automática, toda segunda-feira", prazoDias: 10 },
+  ibge_censo_2022: {
+    como: "manual, quando o IBGE revisa os arquivos do Censo 2022 (conferência uma vez por ano)",
+    prazoDias: 400,
+  },
   mds_misocial: { como: "automática, toda segunda-feira", prazoDias: 10 },
   ms_cnes_estabelecimentos: { como: "manual, uma vez por mês", prazoDias: 40 },
   inep_sinopse_educacao_basica: {

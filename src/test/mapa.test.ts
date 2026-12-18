@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
   classeDoValor,
   classesPorQuantis,
+  classificar,
   divisoes,
   ehDivisao,
   linhasDaTabela,
@@ -77,5 +78,38 @@ describe("configuração do mapa", () => {
     expect(divisoes.map((d) => d.id)).toEqual(["bairros", "situacao", "setores"]);
     expect(ehDivisao("bairros")).toBe(true);
     expect(ehDivisao("municipio")).toBe(false);
+  });
+});
+
+describe("faixas do mapa colorido", () => {
+  it("descreve cada faixa pelos valores que ela contém e deixa nulos sem classe", () => {
+    const valores = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((valor, i) => ({
+      codigo: String(i),
+      valor,
+    }));
+    const { classes, faixas } = classificar([...valores, { codigo: "x", valor: null }], 5);
+    expect(faixas).toEqual([
+      { min: 10, max: 20 },
+      { min: 30, max: 40 },
+      { min: 50, max: 60 },
+      { min: 70, max: 80 },
+      { min: 90, max: 100 },
+    ]);
+    expect(classes.get("0")).toBe(0);
+    expect(classes.get("9")).toBe(4);
+    expect(classes.has("x")).toBe(false);
+  });
+
+  it("não cria faixas vazias quando há poucos valores distintos", () => {
+    const { faixas, classes } = classificar(
+      [
+        { codigo: "a", valor: 5 },
+        { codigo: "b", valor: 5 },
+        { codigo: "c", valor: 9 },
+      ],
+      5,
+    );
+    expect(faixas.length).toBeLessThanOrEqual(2);
+    expect(Math.max(...classes.values())).toBe(faixas.length - 1);
   });
 });

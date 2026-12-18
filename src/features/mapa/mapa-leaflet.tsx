@@ -34,8 +34,19 @@ function nomeDaFeicao(divisao: Divisao, p: Record<string, unknown>): string {
   return `Setor ${situacao} ${String(p["codigo"])}`;
 }
 
-function estilo(divisao: Divisao, p: Record<string, unknown>): L.PathOptions {
+/** Cor e texto do valor de cada território, quando o mapa está colorido por um indicador. */
+export type Coropletico = Record<string, { cor: string | null; texto: string }>;
+
+function estilo(
+  divisao: Divisao,
+  p: Record<string, unknown>,
+  coropletico: Coropletico | null,
+): L.PathOptions {
   const base = { weight: 1.5, color: CORES.borda, fillOpacity: 0.35, className: "area-do-mapa" };
+  if (coropletico) {
+    const item = coropletico[String(p["codigo"])];
+    return { ...base, fillOpacity: 0.8, fillColor: item?.cor ?? CORES.semDado };
+  }
   if (divisao === "bairros") return { ...base, fillColor: CORES.bairro };
   const urbana = p["situacao"] === "urbana" || String(p["codigo"]).endsWith("_urbana");
   return {
@@ -48,13 +59,16 @@ function estilo(divisao: Divisao, p: Record<string, unknown>): L.PathOptions {
 export default function MapaLeaflet({
   camadas,
   divisao,
+  coropletico,
 }: {
   camadas: CamadasDoMapa;
   divisao: Divisao;
+  coropletico: Coropletico | null;
 }) {
   const elemento = useRef<HTMLDivElement>(null);
   const mapa = useRef<L.Map | null>(null);
   const grupo = useRef<L.LayerGroup | null>(null);
+  const divisaoEnquadrada = useRef<Divisao | null>(null);
 
   useEffect(() => {
     if (!elemento.current) return;
@@ -88,6 +102,7 @@ export default function MapaLeaflet({
     return () => {
       m.remove();
       mapa.current = null;
+      divisaoEnquadrada.current = null;
     };
   }, [camadas]);
 
@@ -97,15 +112,22 @@ export default function MapaLeaflet({
     if (!m || !g) return;
     g.clearLayers();
     const camada = L.geoJSON(camadas[divisao], {
-      style: (f) => estilo(divisao, f?.properties ?? {}),
+      style: (f) => estilo(divisao, f?.properties ?? {}, coropletico),
       onEachFeature: (f, l) => {
-        l.bindTooltip(escapar(nomeDaFeicao(divisao, f.properties ?? {})), { sticky: true });
+        const p = f.properties ?? {};
+        const valor =
+          coropletico?.[String(p["codigo"])]?.texto ?? (coropletico ? "sem dado" : null);
+        const texto = nomeDaFeicao(divisao, p) + (valor ? `: ${valor}` : "");
+        l.bindTooltip(escapar(texto), { sticky: true });
       },
     });
     g.addLayer(camada);
+    // Reenquadra só quando a divisão muda: trocar de indicador mantém o zoom de quem lê.
+    if (divisaoEnquadrada.current === divisao) return;
+    divisaoEnquadrada.current = divisao;
     if (divisao === "bairros") m.fitBounds(camada.getBounds(), { padding: [16, 16] });
     else m.fitBounds(L.geoJSON(camadas.municipio).getBounds());
-  }, [camadas, divisao]);
+  }, [camadas, divisao, coropletico]);
 
   return (
     <div
