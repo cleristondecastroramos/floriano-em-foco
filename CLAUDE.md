@@ -42,6 +42,7 @@ O **Lovable Cloud** continua apenas como backend (banco Postgres/Supabase). Leia
 | Ingestão CNES e INEP  | `npm run ingestao:local` (no computador)      |
 | Rotina mensal do CNES | `npm run ingestao:cnes` (no computador)       |
 | Censo 2022 (bairros)  | `npm run ingestao:censo` (no computador)      |
+| SINISA (saneamento)   | `npm run ingestao:sinisa` (no computador)     |
 | Malha do mapa (IBGE)  | `npm run geo:malha` (grava em `public/geo/`)  |
 
 O CI (`.github/workflows/ci.yml`) roda lint, formatação, typecheck, testes e build em cada PR,
@@ -110,7 +111,7 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
 - Arquivos `*.server.ts` só rodam no servidor; `*.functions.ts` e rotas vão para o bundle do
   cliente — não importar código com segredos no topo desses arquivos.
 - Seleção de eixo fica no search param da URL (`?eixo=`), para links e recarregamentos.
-- Eixos (tipo `public.eixo`): `saude`, `educacao`, `assistencia_social`, `economia` e `contexto`.
+- Eixos (tipo `public.eixo`): `saude`, `educacao`, `assistencia_social`, `economia`, `saneamento` e `contexto`.
   Eixo novo exige migração (`alter type ... add value`), `pipeline/lote.ts`, `src/types/banco.ts`
   e `src/lib/indicadores.ts` (nome e ordem da aba) e o ícone em `src/routes/index.tsx`.
 - Leituras públicas via server function com chave publishable e sem sessão: as políticas

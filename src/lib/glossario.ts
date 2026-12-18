@@ -9,6 +9,12 @@ export const glossario: Termo[] = [
       "Consultas, exames e procedimentos feitos sem internação e pagos pelo Sistema Único de Saúde (SUS).",
   },
   {
+    id: "aterro-sanitario",
+    termo: "Aterro sanitário",
+    definicao:
+      "Local preparado para receber o lixo sem contaminar o solo e a água, com impermeabilização, drenagem e tratamento do chorume. Lixões e aterros controlados não têm essas proteções e são considerados destino inadequado.",
+  },
+  {
     id: "bolsa-familia",
     termo: "Bolsa Família",
     definicao:
@@ -43,6 +49,12 @@ export const glossario: Termo[] = [
     termo: "CNES (Cadastro Nacional de Estabelecimentos de Saúde)",
     definicao:
       "Cadastro oficial do Ministério da Saúde com todos os estabelecimentos de saúde do país, públicos e privados: hospitais, postos, clínicas, consultórios e outros.",
+  },
+  {
+    id: "coleta-seletiva",
+    termo: "Coleta seletiva",
+    definicao:
+      "Coleta separada dos materiais recicláveis (papel, plástico, metal, vidro) e, às vezes, dos restos orgânicos, para que sejam reaproveitados.",
   },
   {
     id: "cras",
@@ -123,6 +135,12 @@ export const glossario: Termo[] = [
       "Registro de um estudante em uma turma no Censo Escolar. O total de matrículas não é exatamente o número de pessoas estudando.",
   },
   {
+    id: "perdas-de-agua",
+    termo: "Perdas de água",
+    definicao:
+      "Água tratada que entra na rede e não chega ao consumidor, por vazamentos, ligações clandestinas ou falhas de medição.",
+  },
+  {
     id: "periodo-de-referencia",
     termo: "Período de referência",
     definicao:
@@ -151,6 +169,12 @@ export const glossario: Termo[] = [
     termo: "Série histórica",
     definicao:
       "Os valores de um mesmo indicador ao longo do tempo: por mês, por ano ou, no Ideb, a cada dois anos. Serve para ver se o número aumentou ou diminuiu.",
+  },
+  {
+    id: "sinisa",
+    termo: "SINISA",
+    definicao:
+      "Sistema Nacional de Informações em Saneamento Básico, do Ministério das Cidades. Reúne dados de água, esgoto, lixo e drenagem informados pelas empresas de saneamento e pelas prefeituras. Substituiu o SNIS a partir dos dados de 2023.",
   },
   {
     id: "situacao-do-domicilio",

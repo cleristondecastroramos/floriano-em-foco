@@ -365,6 +365,49 @@ diante; os anexos completos de saúde (12) e educação (8) não estão no Sicon
 Exercício ainda não entregue vem vazio da API e não gera valor. Conta ausente ou repetida num
 exercício entregue interrompe a carga.
 
+## Ministério das Cidades — SINISA (saneamento)
+
+| Campo         | Valor                                                                                        |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| Código        | `sinisa` (`pipeline/fontes/sinisa.ts`)                                                       |
+| Órgão         | Ministério das Cidades (dados informados pela prestadora de água e esgoto e pela prefeitura) |
+| Endereço      | página "Resultados SINISA" do Ministério das Cidades (planilhas `.xlsx` dentro de `.zip`)    |
+| Periodicidade | anual (divulgação em dezembro do ano seguinte ao de referência)                              |
+| Território    | só Floriano (linha com código `2203909` em cada aba)                                         |
+| Licença       | **CC BY-ND 3.0** (licença do portal gov.br; as planilhas não indicam licença própria)        |
+| Execução      | manual, no computador, uma vez por ano: `npm run ingestao:sinisa` (baixa cerca de 50 MB)     |
+
+**Sem transformação.** Pela licença sem derivações, os valores são copiados como publicados,
+sem recalcular nem somar; só a representação binária do `.xlsx` é arredondada a 2 casas (ex.:
+`159.55000000000001` → `159.55`). Cada valor traz na `observacao` a sigla, o ano e a licença.
+Células "Não Calc." ou em branco → `indisponivel`, com o texto original na `observacao`.
+
+**Anos.** Floriano está nas planilhas de água e de esgoto de referência **2023** (prestadora
+AGESPISA), mas não nas de referência 2024. Resíduos sólidos: referência **2024** (a de 2023 só
+existe em `.rar`). Cada indicador é achado pela sigla na linha de códigos da aba, não pela
+posição da coluna.
+
+| Indicador                               | Sigla   | Planilha (aba)                       | Unidade                   | Ano  |
+| --------------------------------------- | ------- | ------------------------------------ | ------------------------- | ---- |
+| `sinisa_agua_populacao_atendida`        | IAG0001 | Água, Base Municipal (Atendimento)   | %                         | 2023 |
+| `sinisa_agua_populacao_urbana_atendida` | IAG0002 | Água, Base Municipal (Atendimento)   | %                         | 2023 |
+| `sinisa_agua_perdas`                    | IAG2013 | Água (Estruturais e Operacionais)    | %                         | 2023 |
+| `sinisa_agua_consumo_per_capita`        | IAG2006 | Água (Estruturais e Operacionais)    | litros por pessoa por dia | 2023 |
+| `sinisa_esgoto_populacao_atendida`      | IES0001 | Esgoto, Base Municipal (Atendimento) | %                         | 2023 |
+| `sinisa_esgoto_domicilios_rede`         | IES0004 | Esgoto (Atendimento)                 | %                         | 2023 |
+| `sinisa_esgoto_domicilios_tratamento`   | IES0007 | Esgoto (Atendimento)                 | %                         | 2023 |
+| `sinisa_esgoto_tratado_coletado`        | IES2004 | Esgoto (Estruturais e Operacionais)  | %                         | 2023 |
+| `sinisa_residuos_coleta_populacao`      | IRS0001 | Resíduos, indicadores municipais     | %                         | 2024 |
+| `sinisa_residuos_coleta_rural`          | IRS0003 | Resíduos, indicadores municipais     | %                         | 2024 |
+| `sinisa_residuos_coleta_seletiva`       | IRS0005 | Resíduos, indicadores municipais     | %                         | 2024 |
+| `sinisa_residuos_massa_per_capita`      | IRS1004 | Resíduos, indicadores municipais     | kg por pessoa por dia     | 2024 |
+| `sinisa_residuos_disposicao_inadequada` | IRS3002 | Resíduos, indicadores municipais     | %                         | 2024 |
+
+Todos no eixo **`saneamento`** (aba "Saneamento", migração `20261222120000_eixo_saneamento.sql`).
+As fórmulas oficiais de água e esgoto ficam no campo `formula` (da aba "Nota metodológica").
+Os números do Censo 2022 sobre água, esgoto e lixo por domicílio continuam na aba Contexto: são
+outra fonte, com outro método (declaração dos moradores).
+
 ## MDS — MI Social (Cadastro Único, Bolsa Família e CadSUAS)
 
 | Campo         | Valor                                                                              |
