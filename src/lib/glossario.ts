@@ -177,6 +177,12 @@ export const glossario: Termo[] = [
       "Registro de um estudante em uma turma no Censo Escolar. O total de matrículas não é exatamente o número de pessoas estudando.",
   },
   {
+    id: "mde",
+    termo: "MDE (Manutenção e Desenvolvimento do Ensino)",
+    definicao:
+      "Gastos que contam para o mínimo constitucional da educação: salários de professores, construção e reforma de escolas, material e transporte escolar, entre outros. O município tem de aplicar nisso pelo menos 25% das receitas de impostos.",
+  },
+  {
     id: "perdas-de-agua",
     termo: "Perdas de água",
     definicao:
@@ -223,6 +229,12 @@ export const glossario: Termo[] = [
     termo: "SINISA",
     definicao:
       "Sistema Nacional de Informações em Saneamento Básico, do Ministério das Cidades. Reúne dados de água, esgoto, lixo e drenagem informados pelas empresas de saneamento e pelas prefeituras. Substituiu o SNIS a partir dos dados de 2023.",
+  },
+  {
+    id: "siope",
+    termo: "SIOPE",
+    definicao:
+      "Sistema do FNDE em que estados e municípios declaram quanto arrecadam e gastam com educação. O FNDE calcula a partir disso se os mínimos legais foram cumpridos.",
   },
   {
     id: "situacao-do-domicilio",

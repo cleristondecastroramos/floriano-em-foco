@@ -31,6 +31,10 @@ export const rotinas: Record<string, { como: string; prazoDias: number }> = {
     como: "automática, toda segunda-feira (a prefeitura entrega as contas do ano até abril e o relatório do 6º bimestre até janeiro)",
     prazoDias: 10,
   },
+  fnde_siope: {
+    como: "automática, toda segunda-feira (o município declara ao FNDE; usamos o ano fechado)",
+    prazoDias: 10,
+  },
   tse_eleicoes: {
     como: "automática, toda segunda-feira (o TSE publica os números de cada eleição e as correções)",
     prazoDias: 10,
