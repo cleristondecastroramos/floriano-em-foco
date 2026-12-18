@@ -15,6 +15,12 @@ export const glossario: Termo[] = [
       "Programa do governo federal que transfere renda todo mês para famílias em situação de pobreza. Para receber, a família precisa estar no Cadastro Único.",
   },
   {
+    id: "cadastro-central-de-empresas",
+    termo: "Cadastro Central de Empresas (CEMPRE)",
+    definicao:
+      "Cadastro do IBGE com as empresas e outras organizações formais (com CNPJ), inclusive órgãos públicos e entidades sem fins lucrativos. Informa quantas existem em cada município, quantas pessoas trabalham nelas e quanto ganham. Mudou de método em 2022.",
+  },
+  {
     id: "cadastro-unico",
     termo: "Cadastro Único (CadÚnico)",
     definicao:
@@ -123,6 +129,12 @@ export const glossario: Termo[] = [
       "Ano ou mês a que o número se refere. Por exemplo, matrículas de 2025 contam a situação do Censo Escolar de 2025.",
   },
   {
+    id: "pib",
+    termo: "PIB (Produto Interno Bruto)",
+    definicao:
+      "Soma do valor de tudo o que foi produzido num lugar durante o ano, descontado o que foi gasto para produzir. O IBGE calcula o PIB de cada município com cerca de dois anos de atraso.",
+  },
+  {
     id: "razao-de-sexo",
     termo: "Razão de sexo",
     definicao:
@@ -163,5 +175,17 @@ export const glossario: Termo[] = [
     termo: "Unidade básica de saúde (UBS)",
     definicao:
       "Posto ou centro de saúde do bairro, onde ficam as equipes de saúde da família. É o primeiro lugar de atendimento no SUS.",
+  },
+  {
+    id: "unidade-local",
+    termo: "Unidade local",
+    definicao:
+      "Endereço onde uma empresa ou organização funciona. Uma empresa com duas lojas na mesma cidade tem duas unidades locais.",
+  },
+  {
+    id: "valor-adicionado-bruto",
+    termo: "Valor adicionado bruto",
+    definicao:
+      "Valor que cada atividade (agropecuária, indústria, serviços, administração pública) acrescenta à economia: o que produziu menos o que consumiu para produzir. É a base do PIB.",
   },
 ];

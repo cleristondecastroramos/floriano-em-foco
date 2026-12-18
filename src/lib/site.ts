@@ -34,7 +34,8 @@ export function metaDaPagina({ titulo, descricao, caminho, tipo = "website" }: P
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "Floriano em Foco: dados públicos de saúde, educação e assistência social",
+        content:
+          "Floriano em Foco: dados públicos de saúde, educação, assistência social e economia",
       },
       { name: "twitter:card", content: "summary_large_image" },
     ],

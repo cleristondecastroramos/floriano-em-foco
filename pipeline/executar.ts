@@ -20,6 +20,10 @@ import * as ibgePopulacao from "./fontes/ibge-populacao.ts";
 import * as inepIdeb from "./fontes/inep-ideb.ts";
 import * as inepRendimento from "./fontes/inep-rendimento.ts";
 import * as inepSinopse from "./fontes/inep-sinopse.ts";
+import * as ibgeCempre from "./fontes/ibge-cempre.ts";
+import * as ibgePam from "./fontes/ibge-pam.ts";
+import * as ibgePibMunicipios from "./fontes/ibge-pib-municipios.ts";
+import * as ibgePpm from "./fontes/ibge-ppm.ts";
 import * as mdsMisocial from "./fontes/mds-misocial.ts";
 import * as tesouroSiconfi from "./fontes/tesouro-siconfi.ts";
 
@@ -39,6 +43,10 @@ export const fontes: readonly ModuloFonte[] = [
   inepRendimento,
   mdsMisocial,
   tesouroSiconfi,
+  ibgePibMunicipios,
+  ibgeCempre,
+  ibgePam,
+  ibgePpm,
 ];
 
 export type Resultado =

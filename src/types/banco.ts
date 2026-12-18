@@ -5,7 +5,13 @@ import { z } from "zod";
 // tempo de execução com estes esquemas: se uma migração mudar a view, o erro aparece
 // na leitura, não na tela.
 
-export const eixosDoBanco = ["saude", "educacao", "assistencia_social", "contexto"] as const;
+export const eixosDoBanco = [
+  "saude",
+  "educacao",
+  "assistencia_social",
+  "economia",
+  "contexto",
+] as const;
 export const situacoesValor = ["ok", "suprimido", "indisponivel"] as const;
 export const granularidades = ["anual", "bienal", "mensal"] as const;
 export const niveisTerritoriais = [

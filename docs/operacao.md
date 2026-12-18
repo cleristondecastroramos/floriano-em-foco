@@ -6,14 +6,14 @@ vez em que aparecem.
 
 ## Peças do sistema
 
-| Peça                | Para que serve                                                      | Onde fica                                           |
-| ------------------- | ------------------------------------------------------------------- | --------------------------------------------------- |
-| Site                | páginas públicas                                                    | Vercel (plano Hobby), `floriano-em-foco.vercel.app` |
-| Banco de dados      | números, fontes e registro das cargas                               | Lovable Cloud (Postgres/Supabase)                   |
-| Código              | site, ingestão, testes e documentação                               | GitHub, `cleristondecastroramos/floriano-em-foco`   |
-| Ingestão automática | IBGE, MDS e Tesouro (Siconfi), toda segunda-feira às 6h de Brasília | GitHub Actions, workflow "Ingestão de dados"        |
-| Ingestão manual     | CNES (mensal) e INEP (anual)                                        | computador do mantenedor (`npm run ingestao:cnes`)  |
-| Medição de acessos  | quantas vezes cada página foi vista, sem cookies                    | GoatCounter, `cleriston.goatcounter.com`            |
+| Peça                | Para que serve                                                                             | Onde fica                                           |
+| ------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| Site                | páginas públicas                                                                           | Vercel (plano Hobby), `floriano-em-foco.vercel.app` |
+| Banco de dados      | números, fontes e registro das cargas                                                      | Lovable Cloud (Postgres/Supabase)                   |
+| Código              | site, ingestão, testes e documentação                                                      | GitHub, `cleristondecastroramos/floriano-em-foco`   |
+| Ingestão automática | IBGE (população e economia), MDS e Tesouro (Siconfi), toda segunda-feira às 6h de Brasília | GitHub Actions, workflow "Ingestão de dados"        |
+| Ingestão manual     | CNES (mensal) e INEP (anual)                                                               | computador do mantenedor (`npm run ingestao:cnes`)  |
+| Medição de acessos  | quantas vezes cada página foi vista, sem cookies                                           | GoatCounter, `cleriston.goatcounter.com`            |
 
 "Carga" é uma execução da ingestão para uma fonte: baixa os números oficiais, confere e grava.
 Cada carga fica registrada no banco, com data e resultado.
