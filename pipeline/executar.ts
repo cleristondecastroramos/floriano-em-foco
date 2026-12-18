@@ -15,6 +15,7 @@ import {
 } from "./cliente.ts";
 import type { Fonte, Lote } from "./lote.ts";
 import * as cnesEstabelecimentos from "./fontes/cnes-estabelecimentos.ts";
+import * as ibgeCenso2022 from "./fontes/ibge-censo-2022.ts";
 import * as ibgePopulacao from "./fontes/ibge-populacao.ts";
 import * as inepIdeb from "./fontes/inep-ideb.ts";
 import * as inepRendimento from "./fontes/inep-rendimento.ts";
@@ -30,6 +31,7 @@ export type ModuloFonte = {
 
 export const fontes: readonly ModuloFonte[] = [
   ibgePopulacao,
+  ibgeCenso2022,
   cnesEstabelecimentos,
   inepSinopse,
   inepIdeb,
