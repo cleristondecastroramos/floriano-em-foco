@@ -12,6 +12,10 @@ export const COR_DO_TEMA_DO_NAVEGADOR = "#fbf9f4";
  */
 export const CONTATO = "[PREENCHER]";
 
+/** Dicionário de dados (definição, fórmula e origem de cada indicador), no repositório público. */
+export const URL_DICIONARIO =
+  "https://github.com/cleristondecastroramos/floriano-em-foco/blob/main/docs/dicionario-de-dados.md";
+
 /** Imagem de compartilhamento (1200 × 630), em public/. */
 export const IMAGEM_DE_COMPARTILHAMENTO = "/compartilhar.png";
 

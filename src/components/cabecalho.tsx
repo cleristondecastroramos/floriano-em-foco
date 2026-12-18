@@ -17,8 +17,8 @@ export function Cabecalho() {
   const idMenu = useId();
   const botao = useRef<HTMLButtonElement>(null);
   const local = useRouterState({ select: (s) => s.location });
-  const eixoAtual =
-    local.pathname === "/" ? ((local.search as { eixo?: string }).eixo ?? "saude") : undefined;
+  // Tema marcado como atual só na página do tema (/?eixo=); a página inicial não marca nenhum.
+  const eixoAtual = local.pathname === "/" ? (local.search as { eixo?: string }).eixo : undefined;
 
   // Ao trocar de página, o menu fecha.
   useEffect(() => setAberto(false), [local.href]);
@@ -36,7 +36,7 @@ export function Cabecalho() {
   }, [aberto]);
 
   return (
-    <header className="cabecalho">
+    <header className="cabecalho" id="topo" tabIndex={-1}>
       <div className="cabecalho-topo">
         <Marca />
         <button

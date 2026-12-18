@@ -7,7 +7,6 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowLeft } from "lucide-react";
 
 import { BotaoCsv } from "@/components/botao-csv";
 import { EstadoCarregando, EstadoErro } from "@/components/estados";
@@ -24,6 +23,7 @@ import {
   unidadeColada,
   indicadorQueryOptions,
   ipsQueryOptions,
+  nomeDoEixo,
   valoresNoMunicipioQueryOptions,
 } from "@/lib/indicadores";
 import { substitutoDe } from "@/lib/caminhos-antigos";
@@ -31,6 +31,7 @@ import { CODIGO_FONTE_IPS } from "@/lib/ips";
 import { periodosSemDado, pontosComValor } from "@/lib/serie";
 import { metaDaPagina } from "@/lib/site";
 import { MINIMOS_LEGAIS, subtituloDoGrafico, tituloCalculado } from "@/lib/titulos";
+import { Trilha } from "@/components/trilha";
 
 export const Route = createFileRoute("/indicadores/$codigo")({
   // Indicador substituído por outro equivalente: redirecionamento permanente para o novo endereço.
@@ -97,7 +98,6 @@ function PaginaIndicador() {
   const periodo = formatarPeriodo(indicador.periodo, indicador.granularidade);
   const quantidade = pontosComValor(serie).length;
   const lacunas = periodosSemDado(serie, indicador.granularidade);
-  const voltarPara = indicador.eixo === "contexto" ? undefined : indicador.eixo;
   const doIps = indicador.fonte_codigo === CODIGO_FONTE_IPS;
   const tituloSerie = `${indicador.indicador_nome} em Floriano, ${
     { mensal: "por mês", anual: "por ano", bienal: "a cada dois anos" }[indicador.granularidade]
@@ -114,17 +114,15 @@ function PaginaIndicador() {
 
   return (
     <main id="conteudo" tabIndex={-1} className="page">
-      {doIps ? (
-        <Link to="/ips" className="back-link">
-          <ArrowLeft size={16} aria-hidden="true" />
-          Voltar ao Índice de Progresso Social
-        </Link>
-      ) : (
-        <Link to="/" search={voltarPara ? { eixo: voltarPara } : {}} className="back-link">
-          <ArrowLeft size={16} aria-hidden="true" />
-          Voltar aos indicadores
-        </Link>
-      )}
+      <Trilha
+        passos={[
+          { rotulo: "Início", to: "/" },
+          doIps
+            ? { rotulo: "Índice de Progresso Social", to: "/ips" }
+            : { rotulo: nomeDoEixo(indicador.eixo), to: "/", eixo: indicador.eixo },
+          { rotulo: indicador.indicador_nome },
+        ]}
+      />
 
       <header className="page-header">
         <p className="eyebrow">

@@ -6,7 +6,6 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowLeft } from "lucide-react";
 
 import { EstadoCarregando, EstadoErro } from "@/components/estados";
 import { CitacaoIps } from "@/features/ips/citacao";
@@ -23,6 +22,7 @@ import {
   type NoIps,
 } from "@/lib/ips";
 import { metaDaPagina } from "@/lib/site";
+import { Trilha } from "@/components/trilha";
 
 const descricao =
   "Índice de Progresso Social (IPS Brasil) de Floriano-PI: nota geral, dimensões, componentes e indicadores de cada edição, com o farol de desempenho.";
@@ -87,10 +87,7 @@ function PaginaIps() {
 
   return (
     <main id="conteudo" tabIndex={-1} className="page">
-      <Link to="/" search={{ eixo: "contexto" }} className="back-link">
-        <ArrowLeft size={16} aria-hidden="true" />
-        Voltar aos indicadores
-      </Link>
+      <Trilha passos={[{ rotulo: "Início", to: "/" }, { rotulo: "Índice de Progresso Social" }]} />
 
       <header className="page-header">
         <p className="eyebrow">CONTEXTO DO MUNICÍPIO · FLORIANO, PI</p>

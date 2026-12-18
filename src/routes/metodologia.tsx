@@ -3,6 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { AVISO_COMPARABILIDADE, EXPLICACAO_FAROL, IPS_PUBLICADO } from "@/lib/ips";
 import { malha, mapaDeFundo } from "@/lib/mapa";
 import { metaDaPagina } from "@/lib/site";
+import { Trilha } from "@/components/trilha";
 
 const descricao =
   "Como o mapa foi feito, de onde vêm os limites de bairros, áreas urbana e rural e setores, e os cuidados na leitura.";
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/metodologia")({
 function Metodologia() {
   return (
     <main id="conteudo" tabIndex={-1} className="page">
+      <Trilha passos={[{ rotulo: "Início", to: "/" }, { rotulo: "Metodologia" }]} />
       <header className="page-header">
         <p className="eyebrow">FLORIANO EM FOCO</p>
         <h1 className="page-title">Metodologia</h1>

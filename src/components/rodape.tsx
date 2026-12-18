@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { Marca } from "@/components/marca";
-import { CONTATO } from "@/lib/site";
+import { CONTATO, URL_DICIONARIO } from "@/lib/site";
 
 /** Rodapé: crédito da UFPI, links dos dados e do projeto, e contato (mesma posição em toda página). */
 export function Rodape() {
@@ -21,6 +21,17 @@ export function Rodape() {
           <ul>
             <li>
               <Link to="/fontes">Sobre os dados</Link>
+            </li>
+            <li>
+              <Link to="/fontes" hash="lista-fontes">
+                Fontes e licenças
+              </Link>
+            </li>
+            <li>
+              <a href={URL_DICIONARIO} target="_blank" rel="noreferrer">
+                Dicionário de dados
+                <span className="sr-only"> (abre em nova aba)</span>
+              </a>
             </li>
             <li>
               <Link to="/situacao">Situação dos dados</Link>

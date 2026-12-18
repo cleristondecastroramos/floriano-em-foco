@@ -2,6 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { glossario } from "@/lib/glossario";
 import { metaDaPagina } from "@/lib/site";
+import { Trilha } from "@/components/trilha";
 
 const descricao = "Significado, em linguagem simples, dos termos usados nos indicadores.";
 
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/glossario")({
 function Glossario() {
   return (
     <main id="conteudo" tabIndex={-1} className="page">
+      <Trilha passos={[{ rotulo: "Início", to: "/" }, { rotulo: "Glossário" }]} />
       <header className="page-header">
         <p className="eyebrow">FLORIANO EM FOCO</p>
         <h1 className="page-title">Glossário</h1>
