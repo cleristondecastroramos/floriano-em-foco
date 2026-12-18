@@ -152,6 +152,16 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
 
 ## Critérios de design e de painel (redesenho, Fase 0)
 
+**Direção escolhida: proposta A, "Caderno de dados"** (`docs/design/direcao-visual.md`).
+
+- Nome público "Dados Públicos Floriano/PI", com "Dados" de maior peso. "Floriano em Foco" só aparece na nota histórica da página Sobre.
+- Paleta papel, azul-petróleo e terracota.
+- Fontes Source Serif 4 e Public Sans, auto-hospedadas.
+- As nove cores de tema validadas, sempre com nome e ícone.
+- Navegação por eixo no cabeçalho (menu recolhível no celular), temas em lista, sem menu lateral.
+- Contato: `[PREENCHER]` até decisão do mantenedor.
+- Título de gráfico só afirma o que os dados sustentam, com teste para cada regra de texto.
+
 Fontes e detalhes em `docs/design/pesquisa.md`; direção visual em `docs/design/direcao-visual.md`.
 
 - **Painel (regulador britânico, OSR):**

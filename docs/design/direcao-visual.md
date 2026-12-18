@@ -131,9 +131,14 @@ Da proposta B, vale aproveitar duas coisas:
 - a **lateral de eixos** no computador, nas páginas de eixo;
 - os **números monoespaçados** só nas tabelas, se você preferir.
 
-## Decisões pendentes (suas)
+## Decisões do mantenedor (18/12/2026)
 
-1. **Direção:** A, B ou A com elementos de B.
-2. **Nome antigo:** "Floriano em Foco" fica só numa nota histórica, na página Sobre ("o projeto de extensão começou com o nome Floriano em Foco")? Ou sai de todo o site?
-3. **Endereço:** o domínio continua `floriano-em-foco.vercel.app`, já que mudar o endereço quebraria links já divulgados. Um endereço novo no Vercel (gratuito) pode ser criado depois, com redirecionamento. Confirma?
-4. **Contato do rodapé:** e-mail ou página do curso (não há contato público hoje).
+1. **Direção: proposta A, "Caderno de dados",** como está na maquete, **sem** o menu lateral da B.
+   - Temas em lista, com a navegação por eixo no cabeçalho; no celular, em menu recolhível.
+   - Paleta: papel `#FBF9F4`, azul-petróleo `#0B4F6C` e terracota `#A4471A`, com a tinta e os neutros da proposta A.
+   - Fontes: Source Serif 4 (títulos e números grandes) e Public Sans (texto, tabelas e controles).
+   - Cores dos nove temas: as da tabela acima, já validadas.
+2. **Nome:** "Dados Públicos Floriano/PI" em todo o site. "Floriano em Foco" sai do site e fica só numa nota histórica na página Sobre ("o projeto de extensão começou com o nome Floriano em Foco"). O repositório mantém o nome atual por enquanto.
+3. **Endereço:** continua `floriano-em-foco.vercel.app`. Se o domínio mudar um dia, o endereço antigo redireciona com 301.
+4. **Contato:** o rodapé e a página Sobre usam o marcador `[PREENCHER]` até o mantenedor decidir.
+5. **Títulos calculados:** um título de gráfico só afirma o que os dados sustentam, e cada regra de texto tem teste automatizado.
