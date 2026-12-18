@@ -27,6 +27,7 @@ import {
 } from "@/lib/mapa";
 import { metaDaPagina } from "@/lib/site";
 import type { ValorNoMunicipio } from "@/types/banco";
+import { Trilha } from "@/components/trilha";
 
 const MapaLeaflet = lazy(() => import("@/features/mapa/mapa-leaflet"));
 
@@ -104,6 +105,7 @@ function PaginaDoMapa() {
 
   return (
     <main id="conteudo" tabIndex={-1} className="page">
+      <Trilha passos={[{ rotulo: "Início", to: "/" }, { rotulo: "Mapa" }]} />
       <header className="page-header">
         <p className="eyebrow">FLORIANO EM FOCO</p>
         <h1 className="page-title">Mapa</h1>

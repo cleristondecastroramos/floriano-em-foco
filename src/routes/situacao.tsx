@@ -12,6 +12,7 @@ import {
 } from "@/lib/indicadores";
 import { metaDaPagina } from "@/lib/site";
 import { avaliarSituacao, rotinas, textoDaSituacao, type Situacao } from "@/lib/situacao";
+import { Trilha } from "@/components/trilha";
 
 const descricao =
   "Quando cada fonte foi atualizada neste site, se a atualização está em dia e qual é o período mais recente de cada indicador.";
@@ -80,6 +81,7 @@ function SituacaoDosDados() {
 
   return (
     <main id="conteudo" tabIndex={-1} className="page">
+      <Trilha passos={[{ rotulo: "Início", to: "/" }, { rotulo: "Situação dos dados" }]} />
       <header className="page-header">
         <p className="eyebrow">FLORIANO EM FOCO</p>
         <h1 className="page-title">Situação dos dados</h1>

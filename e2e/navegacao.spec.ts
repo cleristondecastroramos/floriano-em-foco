@@ -1,30 +1,76 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("navegação", () => {
-  test("início mostra os eixos, guarda o eixo na URL e leva ao indicador", async ({ page }) => {
+  test("início mostra destaques, temas e perguntas, e leva ao tema e ao indicador", async ({
+    page,
+  }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1, name: /Floriano/ })).toBeVisible();
-    await expect(page.getByText(/População estimada:/)).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: /Dados Públicos/ })).toBeVisible();
 
-    await page.getByRole("tab", { name: "Educação" }).click();
+    // Destaques: no máximo seis, um por tema, cada um com período e fonte.
+    const destaques = page.locator(".destaque");
+    expect(await destaques.count()).toBeGreaterThanOrEqual(4);
+    expect(await destaques.count()).toBeLessThanOrEqual(6);
+    for (const d of await destaques.all()) {
+      await expect(d.getByText("Período:")).toBeVisible();
+      await expect(d.getByText("Fonte:")).toBeVisible();
+      await expect(d.locator(".destaque-variacao")).not.toBeEmpty();
+    }
+    const temasDosDestaques = await page.locator(".destaque .tema-selo").allTextContents();
+    expect(new Set(temasDosDestaques).size).toBe(temasDosDestaques.length);
+
+    const perguntas = page.getByRole("region", { name: "Perguntas que este painel responde" });
+    await perguntas.getByRole("link", { name: "Escolas de educação básica" }).click();
+    await expect(page).toHaveURL(/\/indicadores\/inep_escolas_educacao_basica$/);
+    await page.goBack();
+
+    const temas = page.getByRole("region", { name: "Temas" });
+    await temas.getByRole("link", { name: /^Educação/ }).click();
     await expect(page).toHaveURL(/eixo=educacao/);
-    const painel = page.getByRole("tabpanel");
-    await expect(painel.getByRole("heading", { level: 2, name: "Educação" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Educação" })).toBeVisible();
+    const trilha = page.getByRole("navigation", { name: "Trilha de navegação" });
+    await expect(trilha.getByRole("link", { name: "Início" })).toBeVisible();
 
-    const primeiro = painel.getByRole("heading", { level: 3 }).first().getByRole("link");
+    const primeiro = page.locator("main article h3 a").first();
     const nome = (await primeiro.textContent()) ?? "";
     await primeiro.click();
     await expect(page).toHaveURL(/\/indicadores\//);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(nome);
     await expect(page.locator("main")).toBeFocused();
 
-    await page.getByRole("link", { name: "Voltar aos indicadores" }).click();
+    await page
+      .getByRole("navigation", { name: "Trilha de navegação" })
+      .getByRole("link", { name: "Educação" })
+      .click();
     await expect(page).toHaveURL(/eixo=educacao/);
+  });
+
+  test("a busca encontra indicadores sem diferença de acentos, também sem JavaScript", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByLabel("Buscar indicador").fill("matriculas");
+    await expect(page.getByRole("status").filter({ hasText: /encontrado/ })).toBeVisible();
+    await expect(page.locator(".busca-resultados a").first()).toContainText(/Matrículas/);
+
+    const semJs = await page.context().browser()!.newContext({ javaScriptEnabled: false });
+    const pagina = await semJs.newPage();
+    await pagina.goto(new URL("/?busca=bolsa+familia", page.url()).href);
+    await expect(pagina.locator(".busca-resultados a").first()).toContainText(/Bolsa Família/);
+    await semJs.close();
+  });
+
+  test("voltar ao topo leva ao início da página", async ({ page }) => {
+    await page.goto("/glossario");
+    await page.getByRole("link", { name: "Voltar ao topo" }).click();
+    await expect(page).toHaveURL(/#topo$/);
+    // A rolagem pode ser suave (sem preferência por movimento reduzido): espera terminar.
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
   });
 
   test("todo cartão mostra fonte e data de atualização", async ({ page }) => {
     await page.goto("/?eixo=assistencia_social");
-    const cartoes = page.getByRole("tabpanel").locator("article");
+    const cartoes = page.getByRole("main").locator("article");
     await expect(cartoes.first()).toBeVisible();
     for (const cartao of await cartoes.all()) {
       await expect(cartao.getByText("Fonte:")).toBeVisible();

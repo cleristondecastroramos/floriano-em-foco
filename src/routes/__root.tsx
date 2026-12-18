@@ -9,6 +9,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
+import { ArrowUp } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -131,6 +132,12 @@ function RootComponent() {
       </a>
       <Cabecalho />
       <Outlet />
+      <p className="voltar-ao-topo">
+        <a href="#topo">
+          <ArrowUp size={16} aria-hidden="true" />
+          Voltar ao topo
+        </a>
+      </p>
       <Rodape />
     </>
   );

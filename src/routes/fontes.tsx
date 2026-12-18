@@ -6,6 +6,7 @@ import { CODIGO_GOATCOUNTER } from "@/lib/acessos";
 import { fontesQueryOptions, formatarData } from "@/lib/indicadores";
 import { malha } from "@/lib/mapa";
 import { CONTATO, metaDaPagina } from "@/lib/site";
+import { Trilha } from "@/components/trilha";
 
 const descricao =
   "De onde vêm os números do Dados Públicos Floriano/PI, com que frequência são atualizados e sob qual licença.";
@@ -41,6 +42,7 @@ function SobreOsDados() {
   const { data: fontes } = useSuspenseQuery(fontesQueryOptions());
   return (
     <main id="conteudo" tabIndex={-1} className="page">
+      <Trilha passos={[{ rotulo: "Início", to: "/" }, { rotulo: "Sobre os dados" }]} />
       <header className="page-header">
         <p className="eyebrow">Dados Públicos Floriano/PI</p>
         <h1 className="page-title">Sobre os dados</h1>

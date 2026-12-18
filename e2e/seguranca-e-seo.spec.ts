@@ -51,7 +51,11 @@ test("o CSP não bloqueia nada nas páginas (console sem erros)", async ({ page 
     .getByRole("link", { name: /^Dados Públicos Floriano\/PI/ })
     .first()
     .click();
-  await page.getByRole("tab", { name: "Saúde" }).click();
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: /^Saúde/ })
+    .click();
+  await expect(page.getByRole("heading", { level: 1, name: "Saúde" })).toBeVisible();
   expect(erros).toEqual([]);
 });
 

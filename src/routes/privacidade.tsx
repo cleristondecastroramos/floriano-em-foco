@@ -2,6 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { mapaDeFundo } from "@/lib/mapa";
 import { metaDaPagina } from "@/lib/site";
+import { Trilha } from "@/components/trilha";
 
 const descricao =
   "O que o site guarda sobre quem o visita (nada pessoal) e quais serviços externos recebem dados do seu acesso.";
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/privacidade")({
 function Privacidade() {
   return (
     <main id="conteudo" tabIndex={-1} className="page">
+      <Trilha passos={[{ rotulo: "Início", to: "/" }, { rotulo: "Privacidade" }]} />
       <header className="page-header">
         <p className="eyebrow">FLORIANO EM FOCO</p>
         <h1 className="page-title">Privacidade</h1>
