@@ -1,7 +1,8 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { formatarData, formatarValor, ipsQueryOptions } from "@/lib/indicadores";
-import { EDICOES_IPS, citacaoIps, valoresPorEdicao } from "@/lib/ips";
+import { CitacaoIps } from "@/features/ips/citacao";
+import { EDICOES_IPS, valoresPorEdicao } from "@/lib/ips";
 
 import { AvisoComparabilidade } from "./aviso";
 import { LegendaFarol, SeloFarol } from "./farol";
@@ -76,8 +77,8 @@ export function TabelaEdicoesIps({ codigo, nome, unidade, casasDecimais }: Props
       </div>
       {valores[0] && (
         <p className="chart-note">
-          {citacaoIps(valores.map((v) => v.periodo.slice(0, 4)).join(", "))} Atualizado em{" "}
-          {formatarData(valores[0].atualizado_em)}.
+          <CitacaoIps edicoes={valores.map((v) => v.periodo.slice(0, 4)).join(", ")} /> Atualizado
+          em {formatarData(valores[0].atualizado_em)}.
         </p>
       )}
       <LegendaFarol />

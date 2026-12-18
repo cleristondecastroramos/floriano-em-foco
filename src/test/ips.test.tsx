@@ -122,6 +122,11 @@ describe("IPS Brasil no site", () => {
     expect(linhas[1]).toHaveTextContent("1,03");
     expect(linhas[1]).toHaveTextContent("Relativamente fraco");
     expect(screen.getByText(/Fonte: IPS Brasil 2026, 2024/)).toBeInTheDocument();
+    // A licença exige fonte, edição e link para o IPS Brasil.
+    expect(screen.getByRole("link", { name: /ipsbrasil\.org\.br/ })).toHaveAttribute(
+      "href",
+      "https://ipsbrasil.org.br/",
+    );
     expect(screen.getByText(EXPLICACAO_FAROL)).toBeInTheDocument();
     expect(EXPLICACAO_FAROL).toMatch(/50 municípios.*mesma faixa de PIB per capita/);
     expect(screen.queryByRole("img")).toBeNull();

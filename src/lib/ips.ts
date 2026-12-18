@@ -60,7 +60,10 @@ export function normalizarEdicao(ano?: string): AnoIps {
 export const urlDoScorecard = (ano: string) =>
   `https://ipsbrasil.org.br/explore/scorecard/2203909?year=${ano}`;
 
-/** Citação exigida em toda tela com dados do IPS. */
+/** Página inicial do IPS Brasil: o link é exigido pela licença dos dados. */
+export const URL_IPS_BRASIL = "https://ipsbrasil.org.br/";
+
+/** Citação exigida em toda tela com dados do IPS (com o link, ver features/ips/citacao.tsx). */
 export const citacaoIps = (ano: string) =>
   `Fonte: IPS Brasil ${ano} (Índice de Progresso Social), Imazon e parceiros. Dados de Floriano (PI).`;
 

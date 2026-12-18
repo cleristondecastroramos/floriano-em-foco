@@ -9,13 +9,13 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 
 import { EstadoCarregando, EstadoErro } from "@/components/estados";
+import { CitacaoIps } from "@/features/ips/citacao";
 import { AvisoComparabilidade } from "@/features/ips/aviso";
 import { LegendaFarol, SeloFarol } from "@/features/ips/farol";
 import { comUnidade, formatarData, formatarValor, ipsQueryOptions } from "@/lib/indicadores";
 import {
   EDICOES_IPS,
   IPS_PUBLICADO,
-  citacaoIps,
   grupoDeComparacao,
   montarArvoreIps,
   normalizarEdicao,
@@ -231,10 +231,10 @@ function PaginaIps() {
       <section aria-labelledby="sobre-ips" className="reading">
         <h2 id="sobre-ips">Sobre estes dados</h2>
         <p>
-          {citacaoIps(ano)} Os valores vêm da exportação em CSV do portal do IPS Brasil; o farol foi
-          lido na página de Floriano no portal, que não o publica em arquivo. Cada edição usa dados
-          de anos anteriores, informados no relatório metodológico. Alguns valores aparecem como
-          indisponíveis porque a unidade publicada não confere com a do relatório.
+          <CitacaoIps edicoes={ano} /> Os valores vêm da exportação em CSV do portal do IPS Brasil;
+          o farol foi lido na página de Floriano no portal, que não o publica em arquivo. Cada
+          edição usa dados de anos anteriores, informados no relatório metodológico. Alguns valores
+          aparecem como indisponíveis porque a unidade publicada não confere com a do relatório.
         </p>
         <p>
           Veja também a <Link to="/metodologia">metodologia</Link>, o{" "}
