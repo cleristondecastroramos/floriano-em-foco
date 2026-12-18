@@ -55,6 +55,30 @@ export type IndicadorRecente = z.infer<typeof esquemaIndicadorRecente>;
 /** Colunas de v_indicadores_recentes, na ordem do esquema acima. */
 export const colunasIndicadorRecente = Object.keys(esquemaIndicadorRecente.shape).join(", ");
 
+/** Valor mais recente num território dentro de Floriano (bairro ou área urbana/rural). */
+export const esquemaValorNoMunicipio = esquemaIndicadorRecente.pick({
+  indicador_codigo: true,
+  indicador_nome: true,
+  eixo: true,
+  unidade: true,
+  casas_decimais: true,
+  granularidade: true,
+  ordem: true,
+  territorio_codigo: true,
+  territorio_nome: true,
+  territorio_nivel: true,
+  periodo: true,
+  valor: true,
+  situacao: true,
+  atualizado_em: true,
+  fonte_nome: true,
+  exemplo: true,
+});
+
+export type ValorNoMunicipio = z.infer<typeof esquemaValorNoMunicipio>;
+
+export const colunasValorNoMunicipio = Object.keys(esquemaValorNoMunicipio.shape).join(", ");
+
 /** Linha de public.v_valores usada nas séries históricas (só as colunas necessárias). */
 export const esquemaValorSerie = z.object({
   periodo: z.iso.date(),

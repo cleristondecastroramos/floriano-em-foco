@@ -853,3 +853,23 @@ summary:focus-visible {
   border-width: 2px;
   border-radius: 50%;
 }
+.map-indicator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0 4px;
+}
+.map-indicator label {
+  font-weight: 600;
+  font-size: 15px;
+}
+.map-indicator select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  font-size: 15px;
+}
