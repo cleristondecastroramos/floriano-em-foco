@@ -141,12 +141,12 @@ Regras e limitações:
   SIDRA). O site sempre usa o SIDRA para o município e as áreas.
 - Rendimento em reais de 2022, sem correção pela inflação, só de quem tem rendimento.
 
-## IPS Brasil — Índice de Progresso Social (não publicado)
+## IPS Brasil — Índice de Progresso Social
 
-> **Fora do ar até a confirmação da licença dos dados.** Os relatórios metodológicos são
-> CC BY 4.0, mas o portal de dados não indica licença; a confirmação foi pedida por escrito ao
-> IPS Brasil. Enquanto `IPS_PUBLICADO` (`src/lib/ips.ts`) for `false`, a ingestão recusa gravar
-> esta fonte e o site não mostra nada dela. Ver "Publicar o IPS" em `docs/ingestao.md`.
+> **Licença.** Dados republicados com autorização do IPS Brasil, com a condição de **citar a fonte
+> e a edição e trazer link para o IPS Brasil** (`ipsbrasil.org.br`) em toda tela com valores do
+> IPS (`citacaoIps` em `src/lib/ips.ts` e `src/features/ips/citacao.tsx`). Os relatórios
+> metodológicos são CC BY 4.0.
 
 | Campo         | Valor                                                                                              |
 | ------------- | -------------------------------------------------------------------------------------------------- |
@@ -157,8 +157,8 @@ Regras e limitações:
 | Territórios   | só Floriano (`2203909`)                                                                            |
 | Período       | ano da edição (`2026-01-01` = IPS Brasil 2026); cada edição usa dados de anos anteriores           |
 | Eixo          | `contexto`, com página própria (`/ips`); fica fora dos cartões da home                             |
-| Licença       | em confirmação; cite a fonte e a edição                                                            |
-| Execução      | manual, no computador: `npm run ingestao:ips` (bloqueado enquanto `IPS_PUBLICADO` for `false`)     |
+| Licença       | autorização do IPS Brasil: citar a fonte e a edição, com link para o IPS Brasil                    |
+| Execução      | manual, no computador: `npm run ingestao:ips` (a cada edição nova)                                 |
 
 **Arquivos.** O CSV de cada edição sai de
 `https://ipsbrasil.org.br/explore/data/export?edition_id=<id>` (ids em `ARQUIVOS`): separado por

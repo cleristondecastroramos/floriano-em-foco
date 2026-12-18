@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 import { IPS_PUBLICADO } from "../src/lib/ips";
 
-// O IPS Brasil fica fora do ar até a confirmação da licença dos dados (src/lib/ips.ts).
+// O IPS Brasil só aparece com IPS_PUBLICADO (src/lib/ips.ts); os testes seguem a chave.
 
 test.describe("IPS Brasil", () => {
   test("fica fora do ar enquanto não for publicado", async ({ page, request }) => {

@@ -36,7 +36,7 @@ export const Route = createFileRoute("/ips")({
     return Number.isInteger(edicao) ? { edicao } : {};
   },
   loader: async ({ context }) => {
-    // Enquanto a licença dos dados não for confirmada, a página não existe.
+    // Com a publicação desligada, a página não existe.
     if (!IPS_PUBLICADO) throw notFound();
     const dados = await context.queryClient.ensureQueryData(ipsQueryOptions());
     if (!dados || dados.valores.length === 0) throw notFound();

@@ -11,6 +11,7 @@ import { ITENS } from "../fontes/ips-brasil-itens.ts";
 import {
   BLOQUEIO,
   CODIGO_FONTE,
+  FONTE,
   lerCsv,
   linhaDeFloriano,
   transformar,
@@ -33,10 +34,11 @@ const valor = (lote: ReturnType<typeof transformar>, indicador: string, ano: str
 describe("IPS Brasil", () => {
   const lote = transformar(entrada());
 
-  it("fica bloqueado enquanto a licença dos dados não for confirmada", () => {
-    expect(IPS_PUBLICADO).toBe(false);
-    expect(BLOQUEIO).toMatch(/licença/);
-    expect(fontes.find((f) => f.CODIGO_FONTE === CODIGO_FONTE)?.BLOQUEIO).toBe(BLOQUEIO);
+  it("está liberado, com a licença e a condição de citação registradas na fonte", () => {
+    expect(IPS_PUBLICADO).toBe(true);
+    expect(BLOQUEIO).toBeNull();
+    expect(fontes.find((f) => f.CODIGO_FONTE === CODIGO_FONTE)?.BLOQUEIO).toBeNull();
+    expect(FONTE.licenca).toMatch(/citação da fonte e da edição e link para ipsbrasil\.org\.br/);
   });
 
   it("traz o índice, as 3 dimensões e os 12 componentes de cada edição, com a nota da página", () => {
