@@ -28,6 +28,7 @@ import * as ibgePibMunicipios from "./fontes/ibge-pib-municipios.ts";
 import * as ibgePpm from "./fontes/ibge-ppm.ts";
 import * as mdsMisocial from "./fontes/mds-misocial.ts";
 import * as sinisa from "./fontes/sinisa.ts";
+import * as fndeSiope from "./fontes/fnde-siope.ts";
 import * as tesouroSiconfi from "./fontes/tesouro-siconfi.ts";
 import * as tseEleicoes from "./fontes/tse-eleicoes.ts";
 
@@ -55,6 +56,7 @@ export const fontes: readonly ModuloFonte[] = [
   inpeQueimadas,
   anatelAcessos,
   tseEleicoes,
+  fndeSiope,
 ];
 
 export type Resultado =

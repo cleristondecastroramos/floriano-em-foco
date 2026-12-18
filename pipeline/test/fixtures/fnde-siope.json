@@ -1,0 +1,236 @@
+{
+  "2008": {
+    "periodo": 1,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "27.73"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEF ou FUNDEB na remuneração dos profissionais do magistério (mínimo de 60%)",
+        "valor": "69.76"
+      }
+    }
+  },
+  "2009": {
+    "periodo": 1,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "29.34"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEF ou FUNDEB na remuneração dos profissionais do magistério (mínimo de 60%)",
+        "valor": "66.28"
+      }
+    }
+  },
+  "2010": {
+    "periodo": 1,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "30.43"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEF ou FUNDEB na remuneração dos profissionais do magistério (mínimo de 60%)",
+        "valor": "67.13"
+      }
+    }
+  },
+  "2011": {
+    "periodo": 1,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "29.24"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEF ou FUNDEB na remuneração dos profissionais do magistério (mínimo de 60%)",
+        "valor": "67.34"
+      }
+    }
+  },
+  "2012": {
+    "periodo": 1,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "28.24"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEF ou FUNDEB na remuneração dos profissionais do magistério (mínimo de 60%)",
+        "valor": "76.91"
+      }
+    }
+  },
+  "2013": {
+    "periodo": 1,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "34.44"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEF ou FUNDEB na remuneração dos profissionais do magistério (mínimo de 60%)",
+        "valor": "76.34"
+      }
+    }
+  },
+  "2014": {
+    "periodo": 1,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "29.19"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEF ou FUNDEB na remuneração dos profissionais do magistério (mínimo de 60%)",
+        "valor": "65.86"
+      }
+    }
+  },
+  "2015": {
+    "periodo": 1,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "25.01"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEF ou FUNDEB na remuneração dos profissionais do magistério (mínimo de 60%)",
+        "valor": "64.3"
+      }
+    }
+  },
+  "2016": {
+    "periodo": 1,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "29.91"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEF ou FUNDEB na remuneração dos profissionais do magistério (mínimo de 60%)",
+        "valor": "63.68"
+      }
+    }
+  },
+  "2017": {
+    "periodo": 6,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "34.99"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEF ou FUNDEB na remuneração dos profissionais do magistério (mínimo de 60%)",
+        "valor": "83.82"
+      }
+    }
+  },
+  "2018": {
+    "periodo": 6,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "35"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEF ou FUNDEB na remuneração dos profissionais do magistério (mínimo de 60%)",
+        "valor": "86.45"
+      }
+    }
+  },
+  "2019": {
+    "periodo": 6,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "31.48"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEF ou FUNDEB na remuneração dos profissionais do magistério (mínimo de 60%)",
+        "valor": "82.07"
+      }
+    }
+  },
+  "2020": {
+    "periodo": 6,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "34.64"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEF ou FUNDEB na remuneração dos profissionais do magistério (mínimo de 60%)",
+        "valor": "94.2"
+      }
+    }
+  },
+  "2021": {
+    "periodo": 6,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "25.89"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEB na remuneração dos profissionais da educação (mínimo de 70%)",
+        "valor": "72.46"
+      }
+    }
+  },
+  "2022": {
+    "periodo": 6,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo 25% para estados, DF e municípios) - inciso XXI, art. 29, Porta Conj MGI/MF/CGU Nº 33 de 30-08-23",
+        "valor": "28.8"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação de recursos do FUNDEB na remuneração dos profissionais da educação (mínimo 70% - inciso XI, art. 212-A, da CF/88) - Inciso XXII, art.29, Port Conj MGI/MF/CGU Nº  33 de 30.08.23",
+        "valor": "95.44"
+      }
+    }
+  },
+  "2023": {
+    "periodo": 6,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "30.25"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEB na remuneração dos profissionais da educação (mínimo de 70%) - Inciso XXII, Portaria Conjunta MGI/MF/CGU Nº 33 de30-08-2023",
+        "valor": "96.18"
+      }
+    }
+  },
+  "2024": {
+    "periodo": 6,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "26.53"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEB na remuneração dos profissionais da educação (mínimo de 70%) - Inciso XXII, Portaria Conjunta MGI/MF/CGU Nº 33 de30-08-2023",
+        "valor": "93.53"
+      }
+    }
+  },
+  "2025": {
+    "periodo": 6,
+    "indicadores": {
+      "1.1": {
+        "nome": "Percentual de aplicação das receitas de impostos e transferências vinculadas à educação em MDE (mínimo de 25% para estados, DF e municípios)",
+        "valor": "26.17"
+      },
+      "1.2": {
+        "nome": "Percentual de aplicação do FUNDEB na remuneração dos profissionais da educação (mínimo de 70%) - Inciso XXII, Portaria Conjunta MGI/MF/CGU Nº 33 de30-08-2023",
+        "valor": "86.38"
+      }
+    }
+  }
+}
