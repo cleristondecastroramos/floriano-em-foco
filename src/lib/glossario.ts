@@ -105,6 +105,12 @@ export const glossario: Termo[] = [
       "Cálculo anual do IBGE do número de moradores de cada município nos anos em que não há censo. Por ser estimativa, pode diferir do número contado no censo seguinte.",
   },
   {
+    id: "foco-de-queimada",
+    termo: "Foco de queimada",
+    definicao:
+      "Ponto de fogo na vegetação visto por um satélite, porque está bem mais quente que o terreno em volta. Um incêndio grande pode aparecer como vários focos, e uma queimada pequena ou sob nuvens pode não aparecer.",
+  },
+  {
     id: "fundeb",
     termo: "FUNDEB",
     definicao:
@@ -163,6 +169,12 @@ export const glossario: Termo[] = [
     termo: "Saeb (Sistema de Avaliação da Educação Básica)",
     definicao:
       "Provas de português e matemática aplicadas pelo INEP a cada dois anos nas escolas. As notas entram no cálculo do Ideb.",
+  },
+  {
+    id: "satelite-de-referencia",
+    termo: "Satélite de referência",
+    definicao:
+      "Satélite que o INPE usa para contar os focos de queimada sempre do mesmo jeito, ano após ano. Desde 2002 é o AQUA, da NASA. Por isso os números servem para comparar anos, mas mostram só uma parte das queimadas.",
   },
   {
     id: "serie-historica",
