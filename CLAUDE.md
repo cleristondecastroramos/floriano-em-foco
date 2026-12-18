@@ -150,6 +150,49 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
   as views têm uma linha por território, inclusive bairros e área urbana/rural.
 - Arquivos com fim de linha LF (`.gitattributes`).
 
+## Critérios de design e de painel (redesenho, Fase 0)
+
+**Direção escolhida: proposta A, "Caderno de dados"** (`docs/design/direcao-visual.md`).
+
+- Nome público "Dados Públicos Floriano/PI", com "Dados" de maior peso. "Floriano em Foco" só aparece na nota histórica da página Sobre.
+- Paleta papel, azul-petróleo e terracota.
+- Fontes Source Serif 4 e Public Sans, auto-hospedadas.
+- As nove cores de tema validadas, sempre com nome e ícone.
+- Navegação por eixo no cabeçalho (menu recolhível no celular), temas em lista, sem menu lateral.
+- Contato: `[PREENCHER]` até decisão do mantenedor.
+- Título de gráfico só afirma o que os dados sustentam, com teste para cada regra de texto.
+
+Fontes e detalhes em `docs/design/pesquisa.md`; direção visual em `docs/design/direcao-visual.md`.
+
+- **Painel (regulador britânico, OSR):**
+  - link visível para a fonte e o produtor de cada número;
+  - data da última atualização e calendário de atualização;
+  - limitações claras e em destaque, sem avisos vagos como "use com cautela";
+  - revisões e correções informadas;
+  - dados para download;
+  - contato da equipe;
+  - declaração de acessibilidade.
+- **WCAG 2.2 AA**, além das regras da 2.1:
+  - foco nunca encoberto, nem por cabeçalho fixo;
+  - alvos de toque de pelo menos 24 × 24 px (o projeto usa 44 px);
+  - alternativa de um clique para toda ação de arrastar, como no mapa;
+  - ajuda e contato na mesma posição em todas as páginas;
+  - contraste de 4,5:1 para texto e 3:1 para elementos gráficos;
+  - nada só por cor.
+- **Gráficos (guias de governo):**
+  - título que enuncia a conclusão, só quando calculado a partir dos dados ou revisado pelo mantenedor;
+  - subtítulo com medida, geografia e período;
+  - rótulos diretos em vez de legenda e no máximo quatro séries;
+  - anotação curta (cerca de 50 caracteres) perto do ponto;
+  - linhas de grade claras;
+  - texto alternativo e tabela logo abaixo;
+  - fonte com link para o conjunto de dados.
+- **Tabelas:**
+  - em HTML, sem células mescladas;
+  - números alinhados à direita;
+  - destaque nunca só por cor;
+  - "suprimido" e "sem dado" escritos por extenso.
+
 ## Regras do projeto
 
 1. **Segredos:** nunca mostrar nem commitar. Front só usa a chave pública. Chave de serviço

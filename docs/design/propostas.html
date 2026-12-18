@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maquete — Dados Públicos Floriano/PI (Fase 0)</title>
+    <!-- Só na maquete: fontes pelo jsDelivr. No site, as mesmas fontes ficam hospedadas no próprio domínio (@fontsource). -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4/index.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/public-sans/index.css"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans/400.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans/600.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans/700.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/500.css" />
+    <style>
+      /* ---------- comum ---------- */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      .seletor {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 16px;
+        background: #222;
+        color: #eee;
+        font:
+          14px system-ui,
+          sans-serif;
+      }
+      .seletor a {
+        color: #fff;
+        padding: 6px 10px;
+        border: 1px solid #666;
+        text-decoration: none;
+      }
+      .seletor a[aria-current] {
+        background: #fff;
+        color: #111;
+      }
+      .proposta[hidden] {
+        display: none;
+      }
+      .num {
+        font-variant-numeric: tabular-nums lining-nums;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      :root {
+        --eixo-saude: #b03124;
+        --eixo-educacao: #336bc9;
+        --eixo-assistencia: #ba4671;
+        --eixo-economia: #a87828;
+        --eixo-saneamento: #358ead;
+        --eixo-meio-ambiente: #26803d;
+        --eixo-conectividade: #4f26a7;
+        --eixo-participacao: #8b3691;
+        --eixo-contexto: #45433d;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+
+      /* ---------- Proposta A: Caderno de dados ---------- */
+      .pa {
+        --papel: #fbf9f4;
+        --papel-2: #f3f0e8;
+        --tinta: #1d1f1e;
+        --tinta-2: #5c5a54;
+        --principal: #0b4f6c;
+        --destaque: #a4471a;
+        --regua: #cfc9bc;
+        --serif: "Source Serif 4 Variable", Georgia, serif;
+        --sans: "Public Sans Variable", system-ui, sans-serif;
+        background: var(--papel);
+        color: var(--tinta);
+        font: 16px/1.55 var(--sans);
+      }
+      .pa a {
+        color: var(--principal);
+        text-underline-offset: 3px;
+      }
+      .pa :focus-visible {
+        outline: 3px solid var(--principal);
+        outline-offset: 2px;
+      }
+      .pa .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .pa header.topo {
+        border-bottom: 1px solid var(--tinta);
+      }
+      .pa .topo .wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        min-height: 72px;
+      }
+      .pa .marca {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--tinta);
+      }
+      .pa .marca b {
+        font: 800 34px/1 var(--serif);
+        color: var(--principal);
+        letter-spacing: -0.02em;
+      }
+      .pa .marca span {
+        display: flex;
+        flex-direction: column;
+        font: 600 12px/1.15 var(--sans);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .pa .marca span i {
+        font-style: normal;
+        color: var(--tinta-2);
+        font-weight: 500;
+      }
+      .pa nav.principal {
+        margin-left: auto;
+        display: flex;
+        gap: 20px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .pa nav.principal a {
+        color: var(--tinta);
+        text-decoration: none;
+        padding: 12px 0;
+        border-bottom: 2px solid transparent;
+      }
+      .pa nav.principal a:hover {
+        border-color: var(--destaque);
+      }
+      .pa .busca-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 12px;
+        border: 1px solid var(--tinta);
+        background: transparent;
+        font: 500 14px var(--sans);
+        color: var(--tinta);
+      }
+      .pa kbd {
+        font: 12px var(--sans);
+        border: 1px solid var(--regua);
+        padding: 0 5px;
+      }
+      .pa .menu-btn {
+        display: none;
+      }
+      .pa .abertura {
+        padding: 48px 0 32px;
+        border-bottom: 1px solid var(--regua);
+      }
+      .pa .sobretitulo {
+        font: 700 12px/1.4 var(--sans);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--destaque);
+        margin: 0 0 12px;
+      }
+      .pa h1 {
+        font: 600 49px/1.08 var(--serif);
+        letter-spacing: -0.015em;
+        margin: 0 0 16px;
+        max-width: 20ch;
+      }
+      .pa .abertura {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        gap: 48px;
+        align-items: end;
+      }
+      .pa .agora {
+        border-top: 3px solid var(--tinta);
+        padding-top: 12px;
+        font-size: 14px;
+      }
+      .pa .agora h2 {
+        font: 700 12px var(--sans);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin: 0 0 8px;
+      }
+      .pa .agora ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .pa .agora li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--regua);
+      }
+      .pa .agora time {
+        color: var(--tinta-2);
+        white-space: nowrap;
+      }
+      .pa .agora p {
+        margin: 10px 0 0;
+      }
+      .pa .lede {
+        font-size: 20px;
+        line-height: 1.5;
+        color: var(--tinta-2);
+        max-width: 60ch;
+        margin: 0 0 24px;
+      }
+      .pa .campo {
+        display: flex;
+        max-width: 620px;
+        border: 1px solid var(--tinta);
+        background: #fff;
+      }
+      .pa .campo input {
+        flex: 1;
+        border: 0;
+        padding: 14px 14px;
+        font: 16px var(--sans);
+        background: transparent;
+        min-width: 0;
+      }
+      .pa .campo button {
+        border: 0;
+        background: var(--principal);
+        color: #fff;
+        padding: 0 20px;
+        font: 600 15px var(--sans);
+        min-height: 48px;
+      }
+      .pa .destaques {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-bottom: 1px solid var(--regua);
+      }
+      .pa .destaque {
+        padding: 24px 20px 24px 0;
+      }
+      .pa .destaque + .destaque {
+        padding-left: 20px;
+        border-left: 1px solid var(--regua);
+      }
+      .pa .destaque .rotulo {
+        font: 700 12px/1.3 var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--tinta-2);
+        margin: 0 0 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .pa .destaque .rotulo::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        background: var(--cor);
+      }
+      .pa .destaque .valor {
+        font: 600 44px/1 var(--serif);
+        margin: 0;
+      }
+      .pa .destaque .valor small {
+        font: 500 15px var(--sans);
+        color: var(--tinta-2);
+        margin-left: 4px;
+      }
+      .pa .destaque .var {
+        margin: 10px 0 4px;
+        font-size: 14px;
+      }
+      .pa .destaque .var b {
+        font-weight: 700;
+      }
+      .pa .destaque .meta {
+        font-size: 13px;
+        color: var(--tinta-2);
+        margin: 0;
+      }
+      .pa section.bloco {
+        padding: 40px 0;
+        border-bottom: 1px solid var(--regua);
+      }
+      .pa h2 {
+        font: 600 31px/1.15 var(--serif);
+        margin: 0 0 6px;
+        letter-spacing: -0.01em;
+      }
+      .pa .sub {
+        color: var(--tinta-2);
+        margin: 0 0 20px;
+      }
+      .pa .eixos {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0 32px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .pa .eixos li a {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        padding: 14px 0;
+        border-top: 1px solid var(--regua);
+        text-decoration: none;
+        color: var(--tinta);
+        min-height: 44px;
+      }
+      .pa .eixos li a::before {
+        content: "";
+        flex: none;
+        width: 4px;
+        align-self: stretch;
+        background: var(--cor);
+      }
+      .pa .eixos .nome {
+        font: 600 19px var(--serif);
+      }
+      .pa .eixos .qtd {
+        margin-left: auto;
+        font-size: 14px;
+        color: var(--tinta-2);
+      }
+      .pa .eixos li a:hover .nome {
+        text-decoration: underline;
+        text-decoration-color: var(--cor);
+        text-decoration-thickness: 2px;
+      }
+      .pa .perguntas {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        columns: 2;
+        column-gap: 32px;
+      }
+      .pa .perguntas li {
+        break-inside: avoid;
+        padding: 14px 0;
+        border-top: 1px solid var(--regua);
+      }
+      .pa .perguntas a {
+        font: 600 19px/1.3 var(--serif);
+        text-decoration: none;
+      }
+      .pa .perguntas p {
+        margin: 4px 0 0;
+        font-size: 15px;
+        color: var(--tinta-2);
+      }
+      .pa .indicador {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 40px;
+      }
+      .pa .migalha {
+        font-size: 14px;
+        color: var(--tinta-2);
+        margin: 0 0 12px;
+      }
+      .pa .titulo-graf {
+        font: 600 28px/1.2 var(--serif);
+        margin: 0 0 6px;
+        max-width: 30ch;
+      }
+      .pa .selos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 16px 0;
+      }
+      .pa .selo {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        padding: 4px 10px;
+        border: 1px solid var(--regua);
+        background: #fff;
+      }
+      .pa .selo.lim {
+        border-color: var(--destaque);
+        color: var(--destaque);
+      }
+      .pa .saber {
+        border-top: 3px solid var(--tinta);
+        padding-top: 12px;
+      }
+      .pa .saber h3 {
+        font: 700 13px var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin: 0 0 8px;
+      }
+      .pa .saber ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 15px;
+      }
+      .pa .saber li {
+        margin-bottom: 8px;
+      }
+      .pa .ficha {
+        margin: 20px 0 0;
+        font-size: 14px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 12px;
+      }
+      .pa .ficha dt {
+        color: var(--tinta-2);
+      }
+      .pa .ficha dd {
+        margin: 0;
+      }
+      .pa table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      .pa th,
+      .pa td {
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--regua);
+        text-align: left;
+      }
+      .pa td.n,
+      .pa th.n {
+        text-align: right;
+      }
+      .pa tr.ativo td {
+        background: #f2e3d9;
+      }
+      .pa details summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--principal);
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+      .pa footer {
+        background: var(--tinta);
+        color: #e9e6df;
+        padding: 40px 0;
+        font-size: 14px;
+      }
+      .pa footer a {
+        color: #fff;
+      }
+      .pa footer .cols {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 32px;
+      }
+      .pa footer h4 {
+        font: 700 12px var(--sans);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin: 0 0 10px;
+        color: #bdb8ad;
+      }
+      .pa footer ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        line-height: 2;
+      }
+      .pa footer .marca b {
+        color: #fff;
+      }
+      .pa footer .marca span,
+      .pa footer .marca span i {
+        color: #e9e6df;
+      }
+
+      /* ---------- Proposta B: Instrumento público ---------- */
+      .pb {
+        --fundo: #fff;
+        --fundo-2: #f4f5f6;
+        --tinta: #16181b;
+        --tinta-2: #55595f;
+        --principal: #0d5c3f;
+        --sinal: #f5c242;
+        --linha: #d5d8dc;
+        --sans: "IBM Plex Sans", system-ui, sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+        background: var(--fundo);
+        color: var(--tinta);
+        font: 16px/1.5 var(--sans);
+      }
+      .pb a {
+        color: var(--principal);
+      }
+      .pb :focus-visible {
+        outline: 3px solid var(--tinta);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 6px var(--sinal);
+      }
+      .pb .barra {
+        background: var(--tinta);
+        color: #fff;
+      }
+      .pb .barra .wrap,
+      .pb .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .pb .barra .wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        min-height: 64px;
+      }
+      .pb .marca {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        color: #fff;
+        text-decoration: none;
+      }
+      .pb .marca b {
+        font: 700 28px/1 var(--sans);
+        letter-spacing: 0.04em;
+        box-shadow: inset 0 -8px 0 var(--sinal);
+        color: #fff;
+      }
+      .pb .marca span {
+        font: 500 15px var(--sans);
+        color: #d9dce0;
+      }
+      .pb .barra nav {
+        margin-left: auto;
+        display: flex;
+        gap: 4px;
+      }
+      .pb .barra nav a {
+        color: #fff;
+        text-decoration: none;
+        padding: 10px 12px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .pb .barra nav a:hover {
+        background: #2a2d31;
+      }
+      .pb .barra .busca {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #fff;
+        color: var(--tinta);
+        padding: 0 12px;
+        min-height: 40px;
+        min-width: 240px;
+        font-size: 14px;
+      }
+      .pb .menu-btn {
+        display: none;
+      }
+      .pb .corpo {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 0;
+      }
+      .pb aside {
+        border-right: 1px solid var(--linha);
+        padding: 24px 0;
+        background: var(--fundo-2);
+        min-height: 100%;
+      }
+      .pb aside h2 {
+        font: 600 12px var(--sans);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--tinta-2);
+        margin: 0 20px 8px;
+      }
+      .pb aside ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .pb aside a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px 10px 16px;
+        border-left: 4px solid var(--cor);
+        color: var(--tinta);
+        text-decoration: none;
+        font-size: 15px;
+        min-height: 44px;
+      }
+      .pb aside a:hover,
+      .pb aside a[aria-current] {
+        background: #fff;
+        font-weight: 600;
+      }
+      .pb aside .qtd {
+        font: 500 13px var(--mono);
+        color: var(--tinta-2);
+      }
+      .pb main {
+        padding: 28px 32px 40px;
+      }
+      .pb .cabeca {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        border-bottom: 2px solid var(--tinta);
+        padding-bottom: 16px;
+      }
+      .pb h1 {
+        font: 700 33px/1.15 var(--sans);
+        margin: 4px 0 6px;
+        max-width: 26ch;
+      }
+      .pb .apoio {
+        color: var(--tinta-2);
+        margin: 0;
+        max-width: 62ch;
+      }
+      .pb .local {
+        font: 600 13px var(--mono);
+        color: var(--tinta-2);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .pb .campo {
+        display: flex;
+        border: 2px solid var(--tinta);
+        min-width: 300px;
+      }
+      .pb .campo input {
+        flex: 1;
+        border: 0;
+        padding: 10px 12px;
+        font: 15px var(--sans);
+        min-width: 0;
+      }
+      .pb .campo button {
+        border: 0;
+        background: var(--tinta);
+        color: #fff;
+        padding: 0 16px;
+        font: 600 14px var(--sans);
+        min-height: 44px;
+      }
+      .pb .painel {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--linha);
+        margin: 24px 0;
+      }
+      .pb .celula {
+        padding: 16px;
+        border-right: 1px solid var(--linha);
+        position: relative;
+      }
+      .pb .celula:last-child {
+        border-right: 0;
+      }
+      .pb .celula::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        right: 0;
+        height: 4px;
+        background: var(--cor);
+      }
+      .pb .celula .rotulo {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 4px 0 8px;
+      }
+      .pb .celula .valor {
+        font: 500 34px/1 var(--mono);
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+      .pb .celula .valor small {
+        font: 500 14px var(--sans);
+        color: var(--tinta-2);
+      }
+      .pb .celula .var {
+        display: inline-block;
+        margin: 10px 0 6px;
+        font: 500 13px var(--mono);
+        background: var(--fundo-2);
+        padding: 2px 6px;
+      }
+      .pb .celula .meta {
+        font-size: 12px;
+        color: var(--tinta-2);
+        margin: 0;
+      }
+      .pb h2.sec {
+        font: 700 21px var(--sans);
+        margin: 32px 0 4px;
+      }
+      .pb .sub {
+        color: var(--tinta-2);
+        margin: 0 0 12px;
+        font-size: 15px;
+      }
+      .pb .grade-ind {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: 24px;
+        border-top: 1px solid var(--linha);
+        padding-top: 16px;
+      }
+      .pb .titulo-graf {
+        font: 700 21px/1.25 var(--sans);
+        margin: 0 0 4px;
+      }
+      .pb .selos {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      .pb .selo {
+        font: 500 12px var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        padding: 4px 8px;
+        border: 1px solid var(--tinta);
+      }
+      .pb .selo.lim {
+        background: var(--sinal);
+        border-color: var(--sinal);
+      }
+      .pb .saber {
+        background: var(--fundo-2);
+        padding: 16px;
+        border-left: 4px solid var(--tinta);
+      }
+      .pb .saber h3 {
+        font: 700 15px var(--sans);
+        margin: 0 0 8px;
+      }
+      .pb .saber ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 14px;
+      }
+      .pb table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+      }
+      .pb th {
+        background: var(--fundo-2);
+        font-weight: 600;
+      }
+      .pb th,
+      .pb td {
+        padding: 6px 10px;
+        border: 1px solid var(--linha);
+        text-align: left;
+      }
+      .pb td.n,
+      .pb th.n {
+        text-align: right;
+        font-family: var(--mono);
+      }
+      .pb tr.ativo td {
+        background: #fdf0c8;
+      }
+      .pb .perguntas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        border: 1px solid var(--linha);
+      }
+      .pb .perguntas a {
+        display: block;
+        padding: 14px 16px;
+        border-right: 1px solid var(--linha);
+        text-decoration: none;
+        color: var(--tinta);
+        font-weight: 600;
+        min-height: 44px;
+      }
+      .pb .perguntas a:last-child {
+        border-right: 0;
+      }
+      .pb .perguntas a span {
+        display: block;
+        font: 500 13px var(--mono);
+        color: var(--principal);
+        margin-top: 6px;
+      }
+      .pb footer {
+        border-top: 4px solid var(--sinal);
+        background: var(--tinta);
+        color: #d9dce0;
+        padding: 32px 0;
+        font-size: 14px;
+      }
+      .pb footer a {
+        color: #fff;
+      }
+      .pb footer .cols {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 32px;
+      }
+      .pb footer h4 {
+        font: 600 12px var(--mono);
+        text-transform: uppercase;
+        margin: 0 0 8px;
+        color: #9ea3a9;
+      }
+      .pb footer ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        line-height: 2;
+      }
+
+      /* gráfico */
+      .graf svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .graf .ponto {
+        cursor: pointer;
+        transition: r 0.15s;
+      }
+      .graf .ponto:focus {
+        outline: none;
+      }
+      .graf .ponto.ativo {
+        r: 7;
+      }
+
+      /* ---------- celular ---------- */
+      @media (max-width: 760px) {
+        .pa nav.principal,
+        .pa .busca-btn {
+          display: none;
+        }
+        .pa .menu-btn {
+          display: flex;
+          margin-left: auto;
+          align-items: center;
+          min-height: 44px;
+          padding: 0 14px;
+          border: 1px solid var(--tinta);
+          background: none;
+          font: 600 14px var(--sans);
+        }
+        .pa h1 {
+          font-size: 34px;
+        }
+        .pa .abertura {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .pa .agora {
+          display: none;
+        }
+        .seletor {
+          font-size: 12px;
+        }
+        .seletor span {
+          display: none;
+        }
+        .pa .lede {
+          font-size: 17px;
+        }
+        .pa .destaques {
+          grid-template-columns: 1fr 1fr;
+        }
+        .pa .destaque {
+          padding: 18px 12px 18px 0;
+        }
+        .pa .destaque + .destaque {
+          padding-left: 12px;
+        }
+        .pa .destaque:nth-child(3) {
+          padding-left: 0;
+          border-left: 0;
+        }
+        .pa .destaque:nth-child(n + 3) {
+          border-top: 1px solid var(--regua);
+        }
+        .pa .destaque .valor {
+          font-size: 32px;
+        }
+        .pa .eixos {
+          grid-template-columns: 1fr;
+        }
+        .pa .perguntas {
+          columns: 1;
+        }
+        .pa .indicador {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .pa .titulo-graf {
+          font-size: 23px;
+        }
+        .pa footer .cols {
+          grid-template-columns: 1fr;
+        }
+        .pb .barra nav,
+        .pb .barra .busca {
+          display: none;
+        }
+        .pb .menu-btn {
+          display: block;
+          margin-left: auto;
+          background: var(--sinal);
+          border: 0;
+          font: 700 14px var(--sans);
+          min-height: 44px;
+          padding: 0 14px;
+        }
+        .pb .marca b {
+          font-size: 22px;
+        }
+        .pb .marca span {
+          font-size: 13px;
+        }
+        .pb .corpo {
+          grid-template-columns: 1fr;
+        }
+        .pb aside {
+          display: none;
+        }
+        .pb main {
+          padding: 20px 16px;
+        }
+        .pb h1 {
+          font-size: 26px;
+        }
+        .pb .campo {
+          min-width: 0;
+          width: 100%;
+        }
+        .pb .painel {
+          grid-template-columns: 1fr 1fr;
+        }
+        .pb .celula:nth-child(2) {
+          border-right: 0;
+        }
+        .pb .celula:nth-child(n + 3) {
+          border-top: 1px solid var(--linha);
+        }
+        .pb .celula .valor {
+          font-size: 26px;
+        }
+        .pb .grade-ind {
+          grid-template-columns: 1fr;
+        }
+        .pb .perguntas {
+          grid-template-columns: 1fr;
+        }
+        .pb .perguntas a {
+          border-right: 0;
+          border-bottom: 1px solid var(--linha);
+        }
+        .pb footer .cols {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="seletor" role="navigation" aria-label="Escolher proposta">
+      <span>Maquete — Fase 0:</span>
+      <a href="?p=a" id="link-a">Proposta A · Caderno de dados (recomendada)</a>
+      <a href="?p=b" id="link-b">Proposta B · Instrumento público</a>
+    </div>
+
+    <!-- ================= PROPOSTA A ================= -->
+    <div class="proposta pa" id="proposta-a">
+      <header class="topo">
+        <div class="wrap">
+          <a class="marca" href="#" aria-label="Dados Públicos Floriano/PI, início">
+            <b>Dados</b><span>Públicos<i>Floriano/PI</i></span>
+          </a>
+          <nav class="principal" aria-label="Principal">
+            <a href="#">Eixos</a><a href="#">Mapa</a><a href="#">IPS</a
+            ><a href="#">Sobre os dados</a>
+          </nav>
+          <button class="busca-btn" type="button">Buscar <kbd>/</kbd></button>
+          <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+        </div>
+      </header>
+
+      <main>
+        <div class="wrap">
+          <section class="abertura">
+            <div>
+              <p class="sobretitulo">Floriano, Piauí · 64.614 habitantes (IBGE, estimativa 2026)</p>
+              <h1>Os números públicos de Floriano, com fonte e data.</h1>
+              <p class="lede">
+                Saúde, escolas, assistência social, saneamento, economia e eleições: 84 indicadores
+                de 17 fontes oficiais, conferidos toda semana e explicados em linguagem simples.
+              </p>
+              <form class="campo" role="search" onsubmit="return false;">
+                <label class="sr" for="busca-a">Buscar indicador</label>
+                <input
+                  id="busca-a"
+                  placeholder="Busque: escolas, Bolsa Família, água, eleitores…"
+                />
+                <button>Buscar</button>
+              </form>
+            </div>
+            <aside class="agora" aria-labelledby="agora-a">
+              <h2 id="agora-a">Últimas atualizações</h2>
+              <ol>
+                <li>
+                  <span>Mínimos da educação (SIOPE), 2025</span
+                  ><time datetime="2026-12-18">18/12</time>
+                </li>
+                <li>
+                  <span>Eleitores e abstenção (TSE), 2026</span
+                  ><time datetime="2026-12-18">18/12</time>
+                </li>
+                <li>
+                  <span>Internet e celular (Anatel), 2025</span
+                  ><time datetime="2026-12-18">18/12</time>
+                </li>
+                <li>
+                  <span>Estabelecimentos de saúde (CNES), dez/2026</span
+                  ><time datetime="2026-12-17">17/12</time>
+                </li>
+              </ol>
+              <p><a href="#">Situação de todas as 17 fontes</a></p>
+            </aside>
+          </section>
+
+          <section class="destaques" aria-label="Números de destaque">
+            <div class="destaque" style="--cor: var(--eixo-contexto)">
+              <p class="rotulo">População estimada</p>
+              <p class="valor num">64.614<small>pessoas</small></p>
+              <p class="var num"><b>221 a mais</b> que em 2025</p>
+              <p class="meta">2026 · IBGE, Estimativas da população</p>
+            </div>
+            <div class="destaque" style="--cor: var(--eixo-educacao)">
+              <p class="rotulo">Matrículas na educação básica</p>
+              <p class="valor num">15.635</p>
+              <p class="var num"><b>199 a menos</b> que em 2024</p>
+              <p class="meta">2025 · INEP, Censo Escolar</p>
+            </div>
+            <div class="destaque" style="--cor: var(--eixo-assistencia)">
+              <p class="rotulo">Famílias no Cadastro Único</p>
+              <p class="valor num">16.761</p>
+              <p class="var num"><b>41 a mais</b> que em out/2026</p>
+              <p class="meta">nov/2026 · MDS, MI Social</p>
+            </div>
+            <div class="destaque" style="--cor: var(--eixo-participacao)">
+              <p class="rotulo">Abstenção nas eleições</p>
+              <p class="valor num">18,33<small>%</small></p>
+              <p class="var num"><b>0,11 ponto a menos</b> que em 2024</p>
+              <p class="meta">2026 · TSE, apuração por zona</p>
+            </div>
+          </section>
+
+          <section class="bloco" aria-labelledby="eixos-a">
+            <h2 id="eixos-a">Escolha um tema</h2>
+            <p class="sub">Cada tema abre com um resumo e os indicadores principais.</p>
+            <ul class="eixos">
+              <li>
+                <a href="#" style="--cor: var(--eixo-saude)"
+                  ><span class="nome">Saúde</span><span class="qtd num">8 indicadores</span></a
+                >
+              </li>
+              <li>
+                <a href="#" style="--cor: var(--eixo-educacao)"
+                  ><span class="nome">Educação</span><span class="qtd num">19 indicadores</span></a
+                >
+              </li>
+              <li>
+                <a href="#" style="--cor: var(--eixo-assistencia)"
+                  ><span class="nome">Assistência social</span
+                  ><span class="qtd num">7 indicadores</span></a
+                >
+              </li>
+              <li>
+                <a href="#" style="--cor: var(--eixo-economia)"
+                  ><span class="nome">Economia e trabalho</span
+                  ><span class="qtd num">16 indicadores</span></a
+                >
+              </li>
+              <li>
+                <a href="#" style="--cor: var(--eixo-saneamento)"
+                  ><span class="nome">Saneamento</span
+                  ><span class="qtd num">13 indicadores</span></a
+                >
+              </li>
+              <li>
+                <a href="#" style="--cor: var(--eixo-meio-ambiente)"
+                  ><span class="nome">Meio ambiente</span
+                  ><span class="qtd num">1 indicador</span></a
+                >
+              </li>
+              <li>
+                <a href="#" style="--cor: var(--eixo-conectividade)"
+                  ><span class="nome">Conectividade</span
+                  ><span class="qtd num">5 indicadores</span></a
+                >
+              </li>
+              <li>
+                <a href="#" style="--cor: var(--eixo-participacao)"
+                  ><span class="nome">Participação</span
+                  ><span class="qtd num">2 indicadores</span></a
+                >
+              </li>
+              <li>
+                <a href="#" style="--cor: var(--eixo-contexto)"
+                  ><span class="nome">Contexto do município</span
+                  ><span class="qtd num">13 indicadores</span></a
+                >
+              </li>
+            </ul>
+          </section>
+
+          <section class="bloco" aria-labelledby="perg-a">
+            <h2 id="perg-a">Perguntas que este painel responde</h2>
+            <p class="sub">Cada pergunta leva ao indicador, com a fonte.</p>
+            <ul class="perguntas">
+              <li>
+                <a href="#">Quantas escolas e matrículas tem Floriano?</a>
+                <p class="num">74 escolas e 15.635 matrículas na educação básica em 2025 (INEP).</p>
+              </li>
+              <li>
+                <a href="#">A prefeitura aplica o mínimo exigido em educação?</a>
+                <p class="num">
+                  26,17% da receita de impostos em 2025; o mínimo é 25% (FNDE, SIOPE).
+                </p>
+              </li>
+              <li>
+                <a href="#">Quantas famílias estão no Cadastro Único?</a>
+                <p class="num">16.761 famílias em novembro de 2026 (MDS).</p>
+              </li>
+              <li>
+                <a href="#">Quantos estabelecimentos de saúde existem?</a>
+                <p class="num">191 estabelecimentos ativos em dezembro de 2026 (CNES).</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="bloco" aria-labelledby="ind-a">
+            <p class="migalha">
+              <a href="#">Início</a> › <a href="#">Educação</a> › Receita aplicada em educação
+            </p>
+            <div class="indicador">
+              <div>
+                <h2 id="ind-a" class="titulo-graf" data-titulo></h2>
+                <p class="sub" data-subtitulo></p>
+                <div class="graf" data-grafico="a"></div>
+                <div class="selos">
+                  <span class="selo">Fonte: <a href="#">FNDE, SIOPE</a></span>
+                  <span class="selo">Atualizado em 18/12/2026</span>
+                  <span class="selo lim">Limitação: valor declarado pela prefeitura</span>
+                </div>
+                <details>
+                  <summary>Ver os 18 valores em tabela</summary>
+                  <table data-tabela="a">
+                    <caption class="sr">
+                      Receita de impostos aplicada em educação, Floriano, 2008 a 2025
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Ano</th>
+                        <th scope="col" class="n">% da receita</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </details>
+              </div>
+              <aside>
+                <div class="saber">
+                  <h3>O que saber sobre este dado</h3>
+                  <ul>
+                    <li>
+                      A Constituição exige que o município aplique ao menos 25% da receita de
+                      impostos na manutenção e no desenvolvimento do ensino.
+                    </li>
+                    <li>
+                      O número é declarado pela prefeitura ao FNDE; o FNDE não audita cada valor.
+                    </li>
+                    <li>Até 2016 o ano fecha no 1º período; desde 2017, no 6º bimestre.</li>
+                  </ul>
+                </div>
+                <dl class="ficha">
+                  <dt>Periodicidade</dt>
+                  <dd>anual</dd>
+                  <dt>Fórmula</dt>
+                  <dd>despesa com ensino ÷ receita de impostos × 100</dd>
+                  <dt>Licença</dt>
+                  <dd>ODbL (cite o FNDE)</dd>
+                  <dt>Download</dt>
+                  <dd><a href="#">CSV, 1 KB</a></dd>
+                </dl>
+              </aside>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer>
+        <div class="wrap cols">
+          <div>
+            <a class="marca" href="#"
+              ><b>Dados</b><span>Públicos<i>Floriano/PI</i></span></a
+            >
+            <p>
+              Projeto de extensão da Universidade Federal do Piauí (UFPI), Curso Superior de
+              Tecnologia em Gestão de Dados, Polo de Floriano.
+            </p>
+            <p>Dados abertos e agregados, sem informação pessoal. Código aberto no GitHub.</p>
+          </div>
+          <div>
+            <h4>Os dados</h4>
+            <ul>
+              <li><a href="#">Fontes e licenças</a></li>
+              <li><a href="#">Dicionário de dados</a></li>
+              <li><a href="#">Situação dos dados</a></li>
+              <li><a href="#">Metodologia</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>O projeto</h4>
+            <ul>
+              <li><a href="#">Sobre</a></li>
+              <li><a href="#">Acessibilidade</a></li>
+              <li><a href="#">Privacidade</a></li>
+              <li><a href="#">Contato</a></li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ================= PROPOSTA B ================= -->
+    <div class="proposta pb" id="proposta-b" hidden>
+      <div class="barra">
+        <div class="wrap">
+          <a class="marca" href="#" aria-label="Dados Públicos Floriano/PI, início"
+            ><b>DADOS</b><span>Públicos · Floriano/PI</span></a
+          >
+          <nav aria-label="Principal">
+            <a href="#">Eixos</a><a href="#">Mapa</a><a href="#">IPS</a
+            ><a href="#">Sobre os dados</a>
+          </nav>
+          <div class="busca">Buscar indicador <kbd style="margin-left: auto">/</kbd></div>
+          <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+        </div>
+      </div>
+      <div class="corpo">
+        <aside aria-label="Eixos">
+          <h2>Eixos</h2>
+          <ul>
+            <li>
+              <a href="#" style="--cor: var(--eixo-saude)">Saúde <span class="qtd">8</span></a>
+            </li>
+            <li>
+              <a href="#" style="--cor: var(--eixo-educacao)" aria-current="page"
+                >Educação <span class="qtd">19</span></a
+              >
+            </li>
+            <li>
+              <a href="#" style="--cor: var(--eixo-assistencia)"
+                >Assistência social <span class="qtd">7</span></a
+              >
+            </li>
+            <li>
+              <a href="#" style="--cor: var(--eixo-economia)"
+                >Economia e trabalho <span class="qtd">16</span></a
+              >
+            </li>
+            <li>
+              <a href="#" style="--cor: var(--eixo-saneamento)"
+                >Saneamento <span class="qtd">13</span></a
+              >
+            </li>
+            <li>
+              <a href="#" style="--cor: var(--eixo-meio-ambiente)"
+                >Meio ambiente <span class="qtd">1</span></a
+              >
+            </li>
+            <li>
+              <a href="#" style="--cor: var(--eixo-conectividade)"
+                >Conectividade <span class="qtd">5</span></a
+              >
+            </li>
+            <li>
+              <a href="#" style="--cor: var(--eixo-participacao)"
+                >Participação <span class="qtd">2</span></a
+              >
+            </li>
+            <li>
+              <a href="#" style="--cor: var(--eixo-contexto)"
+                >Contexto do município <span class="qtd">13</span></a
+              >
+            </li>
+          </ul>
+        </aside>
+        <main>
+          <div class="cabeca">
+            <div>
+              <span class="local">Floriano · PI · IBGE 2203909</span>
+              <h1>Os números públicos de Floriano, com fonte e data.</h1>
+              <p class="apoio">84 indicadores de 17 fontes oficiais, conferidos toda semana.</p>
+            </div>
+            <form class="campo" role="search" onsubmit="return false;">
+              <label class="sr" for="busca-b">Buscar indicador</label>
+              <input id="busca-b" placeholder="escolas, Bolsa Família, água…" /><button>
+                Buscar
+              </button>
+            </form>
+          </div>
+
+          <section class="painel" aria-label="Números de destaque">
+            <div class="celula" style="--cor: var(--eixo-contexto)">
+              <p class="rotulo">População estimada</p>
+              <p class="valor num">64.614 <small>pessoas</small></p>
+              <span class="var">+221 vs. 2025</span>
+              <p class="meta">2026 · IBGE</p>
+            </div>
+            <div class="celula" style="--cor: var(--eixo-educacao)">
+              <p class="rotulo">Matrículas, educação básica</p>
+              <p class="valor num">15.635</p>
+              <span class="var">−199 vs. 2024</span>
+              <p class="meta">2025 · INEP</p>
+            </div>
+            <div class="celula" style="--cor: var(--eixo-assistencia)">
+              <p class="rotulo">Famílias no Cadastro Único</p>
+              <p class="valor num">16.761</p>
+              <span class="var">+41 vs. out/2026</span>
+              <p class="meta">nov/2026 · MDS</p>
+            </div>
+            <div class="celula" style="--cor: var(--eixo-participacao)">
+              <p class="rotulo">Abstenção nas eleições</p>
+              <p class="valor num">18,33 <small>%</small></p>
+              <span class="var">−0,11 p.p. vs. 2024</span>
+              <p class="meta">2026 · TSE</p>
+            </div>
+          </section>
+
+          <h2 class="sec">Perguntas que este painel responde</h2>
+          <div class="perguntas">
+            <a href="#"
+              >Quantas escolas e matrículas tem Floriano?<span
+                >74 escolas · 15.635 matrículas (2025)</span
+              ></a
+            >
+            <a href="#"
+              >A prefeitura aplica o mínimo em educação?<span>26,17% em 2025 · mínimo 25%</span></a
+            >
+            <a href="#">Quantas famílias estão no Cadastro Único?<span>16.761 (nov/2026)</span></a>
+          </div>
+
+          <h2 class="sec">Educação › Receita aplicada em educação</h2>
+          <p class="sub">Exemplo de página de indicador.</p>
+          <div class="grade-ind">
+            <div>
+              <p class="titulo-graf" data-titulo></p>
+              <p class="sub" data-subtitulo></p>
+              <div class="graf" data-grafico="b"></div>
+              <div class="selos">
+                <span class="selo">Fonte: FNDE/SIOPE</span
+                ><span class="selo">Atualizado 18/12/2026</span
+                ><span class="selo lim">Limitação: autodeclarado</span>
+              </div>
+            </div>
+            <div>
+              <div class="saber">
+                <h3>O que saber</h3>
+                <ul>
+                  <li>Mínimo constitucional: 25% da receita de impostos.</li>
+                  <li>Valor declarado pela prefeitura ao FNDE.</li>
+                  <li>Até 2016: 1º período; desde 2017: 6º bimestre.</li>
+                </ul>
+              </div>
+              <table data-tabela="b" style="margin-top: 16px">
+                <caption class="sr">
+                  Receita de impostos aplicada em educação, Floriano, 2008 a 2025
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Ano</th>
+                    <th scope="col" class="n">%</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div>
+      <footer>
+        <div class="wrap cols">
+          <div>
+            <p><b style="color: #fff">Dados Públicos Floriano/PI</b></p>
+            <p>
+              Projeto de extensão da Universidade Federal do Piauí (UFPI), Curso Superior de
+              Tecnologia em Gestão de Dados, Polo de Floriano.
+            </p>
+          </div>
+          <div>
+            <h4>Dados</h4>
+            <ul>
+              <li><a href="#">Fontes e licenças</a></li>
+              <li><a href="#">Dicionário</a></li>
+              <li><a href="#">Situação</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Projeto</h4>
+            <ul>
+              <li><a href="#">Sobre</a></li>
+              <li><a href="#">Acessibilidade</a></li>
+              <li><a href="#">Contato</a></li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Série real: siope_mde, Floriano (v_valores, lida em 18/12/2026).
+      const SERIE = [
+        ["2008", 27.73],
+        ["2009", 29.34],
+        ["2010", 30.43],
+        ["2011", 29.24],
+        ["2012", 28.24],
+        ["2013", 34.44],
+        ["2014", 29.19],
+        ["2015", 25.01],
+        ["2016", 29.91],
+        ["2017", 34.99],
+        ["2018", 35],
+        ["2019", 31.48],
+        ["2020", 34.64],
+        ["2021", 25.89],
+        ["2022", 28.8],
+        ["2023", 30.25],
+        ["2024", 26.53],
+        ["2025", 26.17],
+      ];
+      const MINIMO = 25;
+      const fmt = (v) =>
+        v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const p = new URLSearchParams(location.search).get("p") === "b" ? "b" : "a";
+      document.getElementById("proposta-a").hidden = p !== "a";
+      document.getElementById("proposta-b").hidden = p !== "b";
+      document.getElementById("link-" + p).setAttribute("aria-current", "page");
+
+      // Título calculado: só afirma "acima do mínimo em todos os anos" se o menor valor for maior que o mínimo.
+      const menor = SERIE.reduce((a, b) => (b[1] < a[1] ? b : a));
+      const ultimo = SERIE[SERIE.length - 1];
+      const titulo =
+        menor[1] > MINIMO
+          ? `Floriano aplicou mais que o mínimo de 25% em educação em todos os anos desde ${SERIE[0][0]}`
+          : `Floriano ficou abaixo do mínimo de 25% em pelo menos um ano`;
+      document.querySelectorAll("[data-titulo]").forEach((e) => (e.textContent = titulo));
+      document
+        .querySelectorAll("[data-subtitulo]")
+        .forEach(
+          (e) =>
+            (e.textContent = `Receita de impostos aplicada em educação, Floriano (PI), ${SERIE[0][0]} a ${ultimo[0]}, em %`),
+        );
+
+      function grafico(alvo, estilo) {
+        const W = 640,
+          H = 300,
+          m = { t: 28, r: 92, b: 34, l: 40 },
+          max = 40;
+        const x = (i) => m.l + (i * (W - m.l - m.r)) / (SERIE.length - 1),
+          y = (v) => m.t + (1 - v / max) * (H - m.t - m.b);
+        const A = estilo === "a";
+        const cor = "#336BC9",
+          tinta = A ? "#1D1F1E" : "#16181B",
+          fraca = A ? "#5C5A54" : "#55595F",
+          grade = A ? "#E4DFD3" : "#E3E5E8",
+          marca = A ? "#A4471A" : "#16181B";
+        let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t-${estilo} d-${estilo}" style="font-family:${A ? "'Public Sans Variable'" : "'IBM Plex Sans'"}">
+  <title id="t-${estilo}">${titulo}</title>
+  <desc id="d-${estilo}">Gráfico de linha. O menor valor foi ${fmt(menor[1])}% em ${menor[0]} e o último, ${fmt(ultimo[1])}% em ${ultimo[0]}. A tabela traz todos os valores.</desc>`;
+        for (const v of [0, 10, 20, 30, 40]) {
+          s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? tinta : grade}" stroke-width="1"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="${fraca}">${v}</text>`;
+        }
+        for (const i of [0, 4, 8, 12, 17])
+          s += `<text x="${x(i)}" y="${H - 12}" text-anchor="middle" font-size="12" fill="${fraca}">${SERIE[i][0]}</text>`;
+        if (!A)
+          s += `<rect x="${m.l}" y="${y(MINIMO)}" width="${W - m.l - m.r}" height="${y(0) - y(MINIMO)}" fill="#F4F5F6"/>`;
+        // linha de referência rotulada
+        s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(MINIMO)}" y2="${y(MINIMO)}" stroke="${tinta}" stroke-dasharray="4 4"/>`;
+        s += `<text x="${m.l + 6}" y="${y(MINIMO) + 16}" font-size="12" fill="${tinta}" font-weight="600">mínimo legal: 25%</text>`;
+        s += `<polyline fill="none" stroke="${cor}" stroke-width="${A ? 2.5 : 2}" points="${SERIE.map((d, i) => x(i) + "," + y(d[1])).join(" ")}"/>`;
+        SERIE.forEach((d, i) => {
+          s += `<circle class="ponto" data-i="${i}" tabindex="0" cx="${x(i)}" cy="${y(d[1])}" r="${i === SERIE.length - 1 ? 5 : 3.5}" fill="${i === SERIE.length - 1 ? (A ? marca : cor) : "#fff"}" stroke="${cor}" stroke-width="2"><title>${d[0]}: ${fmt(d[1])}%</title></circle>`;
+        });
+        // rótulo direto no último ponto
+        s += `<text x="${x(SERIE.length - 1) + 10}" y="${y(ultimo[1]) - 6}" font-size="13" font-weight="700" fill="${tinta}">${fmt(ultimo[1])}%</text><text x="${x(SERIE.length - 1) + 10}" y="${y(ultimo[1]) + 10}" font-size="12" fill="${fraca}">em ${ultimo[0]}</text>`;
+        // anotação no menor valor
+        const im = SERIE.indexOf(menor);
+        s += `<line x1="${x(im)}" x2="${x(im)}" y1="${y(menor[1]) + 6}" y2="${y(menor[1]) + 26}" stroke="${marca}"/>`;
+        s += `<text x="${x(im)}" y="${y(menor[1]) + 40}" text-anchor="middle" font-size="12" fill="${marca}" font-weight="600">${menor[0]}: ${fmt(menor[1])}%, o mais perto do mínimo</text>`;
+        s += "</svg>";
+        alvo.innerHTML = s;
+      }
+      document.querySelectorAll("[data-grafico]").forEach((e) => grafico(e, e.dataset.grafico));
+      document.querySelectorAll("[data-tabela] tbody").forEach((tb) => {
+        tb.innerHTML = SERIE.map(
+          (d, i) =>
+            `<tr data-i="${i}" tabindex="0"><th scope="row">${d[0]}</th><td class="n num">${fmt(d[1])}</td></tr>`,
+        ).join("");
+      });
+      // destaque sincronizado entre gráfico e tabela (mouse e foco)
+      function ativar(i) {
+        document
+          .querySelectorAll(".ponto")
+          .forEach((c) => c.classList.toggle("ativo", c.dataset.i == i));
+        document
+          .querySelectorAll("[data-tabela] tr[data-i]")
+          .forEach((r) => r.classList.toggle("ativo", r.dataset.i == i));
+      }
+      document.addEventListener("mouseover", (e) => {
+        const t = e.target.closest("[data-i]");
+        if (t) ativar(t.dataset.i);
+      });
+      document.addEventListener("focusin", (e) => {
+        const t = e.target.closest("[data-i]");
+        if (t) ativar(t.dataset.i);
+      });
+    </script>
+  </body>
+</html>
