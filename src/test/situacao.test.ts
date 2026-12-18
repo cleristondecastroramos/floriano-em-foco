@@ -44,6 +44,7 @@ describe("situação das fontes", () => {
       "ms_cnes_estabelecimentos",
       "sinisa",
       "tesouro_siconfi",
+      "tse_eleicoes",
     ]);
   });
 });

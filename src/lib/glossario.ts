@@ -9,6 +9,12 @@ export const glossario: Termo[] = [
       "Quinta geração da telefonia celular, mais rápida que o 4G. Só funciona com aparelho, plano e antena compatíveis.",
   },
   {
+    id: "abstencao",
+    termo: "Abstenção",
+    definicao:
+      "Eleitores aptos que não foram votar numa eleição. Inclui quem se mudou para outra cidade e ainda não transferiu o título.",
+  },
+  {
     id: "anatel",
     termo: "Anatel",
     definicao:
@@ -115,6 +121,12 @@ export const glossario: Termo[] = [
     termo: "Educação básica",
     definicao:
       "Reúne a educação infantil (creche e pré-escola), o ensino fundamental e o ensino médio, além de modalidades como a educação de jovens e adultos (EJA) e a educação profissional.",
+  },
+  {
+    id: "eleitor-apto",
+    termo: "Eleitor apto",
+    definicao:
+      "Pessoa com título de eleitor válido no município, que pode votar na eleição. Não é o mesmo que morador: o título fica onde a pessoa se cadastrou.",
   },
   {
     id: "estimativa-de-populacao",
@@ -231,6 +243,12 @@ export const glossario: Termo[] = [
       "Mostram o que aconteceu com os alunos no fim do ano: aprovados, reprovados ou que abandonaram a escola. As três taxas somam 100%.",
   },
   {
+    id: "tse",
+    termo: "TSE (Tribunal Superior Eleitoral)",
+    definicao:
+      "Tribunal que organiza as eleições no Brasil e publica, como dados abertos, o número de eleitores, de votos e de abstenções de cada município.",
+  },
+  {
     id: "unidade-basica-de-saude",
     termo: "Unidade básica de saúde (UBS)",
     definicao:
@@ -247,5 +265,11 @@ export const glossario: Termo[] = [
     termo: "Valor adicionado bruto",
     definicao:
       "Valor que cada atividade (agropecuária, indústria, serviços, administração pública) acrescenta à economia: o que produziu menos o que consumiu para produzir. É a base do PIB.",
+  },
+  {
+    id: "zona-eleitoral",
+    termo: "Zona eleitoral",
+    definicao:
+      "Área atendida por um cartório eleitoral. Um município pode ter mais de uma zona, e uma zona pode atender mais de um município.",
   },
 ];
