@@ -87,6 +87,12 @@ export const glossario: Termo[] = [
       "Nota de 0 a 10 calculada pelo INEP a cada dois anos. Junta o aprendizado dos alunos no Saeb com a aprovação escolar. Quanto maior, melhor.",
   },
   {
+    id: "indice-de-envelhecimento",
+    termo: "Índice de envelhecimento",
+    definicao:
+      "Número de pessoas com 60 anos ou mais para cada 100 pessoas de 0 a 14 anos. Acima de 100, há mais idosos do que crianças e adolescentes.",
+  },
+  {
     id: "indisponivel",
     termo: "Indisponível",
     definicao:
@@ -105,6 +111,12 @@ export const glossario: Termo[] = [
       "Ano ou mês a que o número se refere. Por exemplo, matrículas de 2025 contam a situação do Censo Escolar de 2025.",
   },
   {
+    id: "razao-de-sexo",
+    termo: "Razão de sexo",
+    definicao:
+      "Número de homens para cada 100 mulheres. Abaixo de 100, há mais mulheres do que homens.",
+  },
+  {
     id: "saeb",
     termo: "Saeb (Sistema de Avaliação da Educação Básica)",
     definicao:
@@ -115,6 +127,12 @@ export const glossario: Termo[] = [
     termo: "Série histórica",
     definicao:
       "Os valores de um mesmo indicador ao longo do tempo: por mês, por ano ou, no Ideb, a cada dois anos. Serve para ver se o número aumentou ou diminuiu.",
+  },
+  {
+    id: "situacao-do-domicilio",
+    termo: "Situação do domicílio (urbana ou rural)",
+    definicao:
+      "Classificação do IBGE que diz se o domicílio fica em área urbana ou rural, conforme os limites definidos para o Censo. Os números por área urbana e rural do site seguem essa classificação.",
   },
   {
     id: "suprimido",

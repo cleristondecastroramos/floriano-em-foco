@@ -69,9 +69,46 @@ function Metodologia() {
         <h2 id="situacao">Área urbana e área rural</h2>
         <p>
           A área urbana e a área rural seguem a situação (urbana ou rural) que o IBGE atribuiu a
-          cada setor no Censo 2022. Quando houver números por área urbana e rural, eles virão das
-          tabelas oficiais do IBGE para essa divisão, e não da soma de setores feita por nós.
+          cada setor no Censo 2022. Os números por área urbana e rural vêm das tabelas oficiais do
+          IBGE para essa divisão (SIDRA), e não da soma de setores ou bairros feita por nós.
         </p>
+        <p>
+          O rendimento do responsável pelo domicílio não aparece por área urbana e rural porque o
+          IBGE não publica esse recorte para os municípios.
+        </p>
+      </section>
+
+      <section className="reading" aria-labelledby="numeros">
+        <h2 id="numeros">Números do Censo 2022 no mapa</h2>
+        <p>
+          Os números por bairro vêm dos arquivos do IBGE &ldquo;Agregados por setores
+          censitários&rdquo;, na versão por bairro. Os do município e das áreas urbana e rural vêm
+          das tabelas oficiais do SIDRA. São dois produtos diferentes do IBGE e podem ter pequenas
+          diferenças entre si: os arquivos por bairro contam os moradores dos domicílios, e as
+          tabelas contam a população residente.
+        </p>
+        <ul>
+          <li>
+            A soma dos bairros não fecha com a área urbana: três setores urbanos não pertencem a
+            bairro nenhum. Em 2022, a soma dos 40 bairros dá 54.610 pessoas, e a área urbana tem
+            55.966.
+          </li>
+          <li>
+            Os percentuais (água, esgoto, lixo e alfabetização) e as médias são calculados por nós a
+            partir das contagens do IBGE para cada bairro; as fórmulas estão no dicionário de dados
+            do projeto.
+          </li>
+          <li>
+            As cores do mapa dividem as áreas em até cinco faixas com quantidades parecidas de áreas
+            (quantis). Cores mais escuras indicam valores maiores, e não necessariamente melhores ou
+            piores. Para população e domicílios, bairros maiores tendem a ter números maiores só por
+            serem maiores; compare de preferência os percentuais e as médias.
+          </li>
+          <li>
+            O IBGE revisa os arquivos de tempos em tempos. A data do arquivo usado aparece na
+            observação de cada valor e no dicionário de dados.
+          </li>
+        </ul>
       </section>
 
       <section className="reading" aria-labelledby="setores">

@@ -56,7 +56,16 @@ Cole esse `insert` no editor SQL do Lovable Cloud. O token local tem a descriç�
 npm run ingestao:local -- --seco   # confere sem gravar
 npm run ingestao:local             # grava CNES e INEP
 npm run ingestao:cnes              # rotina mensal: só o CNES (não baixa a Sinopse do INEP)
+npm run ingestao:censo             # Censo 2022 por bairro e por área (só quando o IBGE revisar)
 ```
+
+O **Censo 2022** (`ibge_censo_2022`) também roda só no computador, sob demanda: os arquivos
+mudam raramente, e o agendamento semanal não precisa baixá-los. Ele baixa cerca de 17 MB de
+arquivos nacionais do IBGE, guarda só as linhas de Floriano e consulta seis tabelas do SIDRA.
+Quando o IBGE publicar um arquivo revisado (o nome traz a data, ex.: `..._BR_20261021.zip`),
+troque o endereço em `ARQUIVOS` (`pipeline/fontes/ibge-censo-2022.ts`), confira com
+`npm run ingestao -- --seco ibge_censo_2022`, atualize a fixture e a tabela de revisões do
+dicionário de dados e abra um PR.
 
 Frequência: o CNES é um retrato do cadastro no mês da coleta, então rode **uma vez por mês**
 (sem rodar, o mês fica sem dado). A Sinopse e as taxas de rendimento do INEP são anuais: rode quando

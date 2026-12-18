@@ -41,6 +41,7 @@ O **Lovable Cloud** continua apenas como backend (banco Postgres/Supabase). Leia
 | Ingestão (sem gravar) | `npm run ingestao -- --seco`                  |
 | Ingestão CNES e INEP  | `npm run ingestao:local` (no computador)      |
 | Rotina mensal do CNES | `npm run ingestao:cnes` (no computador)       |
+| Censo 2022 (bairros)  | `npm run ingestao:censo` (no computador)      |
 | Malha do mapa (IBGE)  | `npm run geo:malha` (grava em `public/geo/`)  |
 
 O CI (`.github/workflows/ci.yml`) roda lint, formatação, typecheck, testes e build em cada PR,
@@ -126,7 +127,10 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
   partir da malha de setores do IBGE e conferidos por `pipeline/test/geo-malha.test.ts`
   (geometria válida, tudo dentro do município). O banco guarda só códigos (`territorios`,
   com `pai_codigo`). Bairros: só a divisão do IBGE (Censo 2022). Setores: só desenho, sem
-  números. Leaflet só na página do mapa; o provedor do mapa de fundo fica em
+  números. Valores por bairro e por área urbana/rural ficam nas mesmas views, com
+  `territorio_codigo` do bairro (`2203909001`…) ou da área (`2203909_urbana`/`_rural`); o mapa e
+  a página do indicador os leem com `listarValoresNoMunicipio`. Números por área urbana/rural
+  vêm sempre das tabelas do SIDRA, nunca de soma de setores. Leaflet só na página do mapa; o provedor do mapa de fundo fica em
   `src/lib/mapa.ts` (trocar ali troca também o CSP).
 - Consultas de cartões e séries **sempre filtram pelo território** (`CODIGO_IBGE_FLORIANO`):
   as views têm uma linha por território, inclusive bairros e área urbana/rural.
