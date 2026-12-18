@@ -19,6 +19,7 @@ import * as cnesEstabelecimentos from "./fontes/cnes-estabelecimentos.ts";
 import * as ibgeCenso2022 from "./fontes/ibge-censo-2022.ts";
 import * as ibgePopulacao from "./fontes/ibge-populacao.ts";
 import * as inpeQueimadas from "./fontes/inpe-queimadas.ts";
+import * as ipsBrasil from "./fontes/ips-brasil.ts";
 import * as inepIdeb from "./fontes/inep-ideb.ts";
 import * as inepRendimento from "./fontes/inep-rendimento.ts";
 import * as inepSinopse from "./fontes/inep-sinopse.ts";
@@ -37,6 +38,11 @@ export type ModuloFonte = {
   FONTE: Fonte;
   extrair: () => Promise<unknown>;
   transformar: (bruto: unknown) => Lote;
+  /**
+   * Motivo pelo qual a fonte não pode ser gravada no banco (ex.: licença por confirmar).
+   * Com bloqueio, o modo seco funciona, mas a carga é recusada sem contato com o banco.
+   */
+  BLOQUEIO?: string | null;
 };
 
 export const fontes: readonly ModuloFonte[] = [
@@ -57,6 +63,7 @@ export const fontes: readonly ModuloFonte[] = [
   anatelAcessos,
   tseEleicoes,
   fndeSiope,
+  ipsBrasil,
 ];
 
 export type Resultado =
@@ -72,6 +79,15 @@ export async function executar(
   const falhar = dependencias.falhar ?? registrarFalha;
   const resultados: Resultado[] = [];
   for (const fonte of selecionadas) {
+    if (fonte.BLOQUEIO && !opcoes.seco && opcoes.config) {
+      // Recusa antes de baixar e sem registrar falha: nada desta fonte chega ao banco.
+      resultados.push({
+        fonte: fonte.CODIGO_FONTE,
+        ok: false,
+        erro: `bloqueada: ${fonte.BLOQUEIO}`,
+      });
+      continue;
+    }
     try {
       const lote = fonte.transformar(await fonte.extrair());
       if (opcoes.seco || !opcoes.config) {
@@ -119,7 +135,10 @@ async function principal(argv: string[]): Promise<number> {
     console.error(`disponíveis: ${fontes.map((f) => f.CODIGO_FONTE).join(", ")}`);
     return 2;
   }
-  const selecionadas = nomes.length ? fontes.filter((f) => nomes.includes(f.CODIGO_FONTE)) : fontes;
+  // Sem nomes, roda todas as fontes liberadas; uma fonte bloqueada só roda se for pedida.
+  const selecionadas = nomes.length
+    ? fontes.filter((f) => nomes.includes(f.CODIGO_FONTE))
+    : fontes.filter((f) => !f.BLOQUEIO || seco);
   const config = seco ? undefined : lerConfigIngestao();
   const resultados = await executar(selecionadas, { seco, config });
   for (const r of resultados) (r.ok ? console.log : console.error)(resumir(r));

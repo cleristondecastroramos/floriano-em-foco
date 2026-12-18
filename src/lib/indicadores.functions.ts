@@ -3,14 +3,19 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
 import { lerEnvServidor } from "@/lib/env";
+import { CODIGO_FONTE_IPS, IPS_PUBLICADO } from "@/lib/ips";
 import { CODIGO_IBGE_FLORIANO } from "@/lib/territorios";
 import {
   colunasFonte,
   colunasIndicadorRecente,
+  colunasItemIps,
+  colunasValorIps,
   colunasValorNoMunicipio,
   colunasValorSerie,
   esquemaFonte,
   esquemaIndicadorRecente,
+  esquemaItemIps,
+  esquemaValorIps,
   esquemaCarga,
   esquemaStatusFonte,
   esquemaValorNoMunicipio,
@@ -53,12 +58,16 @@ function falhaDeConsulta(oQue: string, mensagem: string): never {
   throw new Error(`Não foi possível carregar ${oQue}.`);
 }
 
-/** Valor mais recente de cada indicador para Floriano (view v_indicadores_recentes). */
+/**
+ * Valor mais recente de cada indicador para Floriano (view v_indicadores_recentes). O IPS Brasil
+ * fica de fora: os itens dele têm página própria (/ips), e não cartões nos eixos.
+ */
 export const listarIndicadores = createServerFn({ method: "GET" }).handler(async () => {
   const { data, error } = await criarClientePublico()
     .from("v_indicadores_recentes")
     .select(colunasIndicadorRecente)
     .eq("territorio_codigo", CODIGO_IBGE_FLORIANO)
+    .neq("fonte_codigo", CODIGO_FONTE_IPS)
     .order("eixo")
     .order("ordem");
 
@@ -111,6 +120,8 @@ export function validarCodigoIndicador(entrada: unknown): { codigo: string } {
 export const obterIndicador = createServerFn({ method: "GET" })
   .inputValidator(validarCodigoIndicador)
   .handler(async ({ data: { codigo } }) => {
+    // Enquanto o IPS não for publicado, suas páginas não existem, mesmo que haja dados.
+    if (!IPS_PUBLICADO && codigo.startsWith("ips_")) return { indicador: null, serie: [] };
     const cliente = criarClientePublico();
     const [recente, serie] = await Promise.all([
       cliente
@@ -135,12 +146,49 @@ export const obterIndicador = createServerFn({ method: "GET" })
     };
   });
 
+/**
+ * IPS Brasil de Floriano: a hierarquia (índice, dimensões, componentes e indicadores) e os
+ * valores de todas as edições, com o farol. null enquanto IPS_PUBLICADO for false.
+ */
+export const obterIps = createServerFn({ method: "GET" }).handler(async () => {
+  if (!IPS_PUBLICADO) return null;
+  const cliente = criarClientePublico();
+  const [itens, valores] = await Promise.all([
+    cliente
+      .from("indicadores")
+      .select(colunasItemIps)
+      .eq("fonte_codigo", CODIGO_FONTE_IPS)
+      .eq("ativo", true)
+      .order("ordem"),
+    cliente
+      .from("v_valores")
+      .select(colunasValorIps)
+      .eq("fonte_codigo", CODIGO_FONTE_IPS)
+      .eq("territorio_codigo", CODIGO_IBGE_FLORIANO)
+      .order("periodo")
+      .limit(5000),
+  ]);
+  if (itens.error) falhaDeConsulta("o IPS Brasil", itens.error.message);
+  if (valores.error) falhaDeConsulta("o IPS Brasil", valores.error.message);
+  return {
+    itens: validar(z.array(esquemaItemIps), itens.data, "o IPS Brasil"),
+    valores: validar(z.array(esquemaValorIps), valores.data, "o IPS Brasil"),
+  };
+});
+
 /** Fontes de dados públicas (sem as de exemplo), com a data da última carga bem-sucedida. */
 export const listarFontes = createServerFn({ method: "GET" }).handler(
   async (): Promise<FontePublica[]> => {
     const cliente = criarClientePublico();
     const [fontes, status, tentativas] = await Promise.all([
-      cliente.from("fontes").select(colunasFonte).eq("exemplo", false).order("nome"),
+      IPS_PUBLICADO
+        ? cliente.from("fontes").select(colunasFonte).eq("exemplo", false).order("nome")
+        : cliente
+            .from("fontes")
+            .select(colunasFonte)
+            .eq("exemplo", false)
+            .neq("codigo", CODIGO_FONTE_IPS)
+            .order("nome"),
       cliente.from("v_status_fontes").select("codigo, ultima_carga_em"),
       cliente
         .from("cargas")

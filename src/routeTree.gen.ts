@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FontesRouteImport } from './routes/fontes'
 import { Route as GlossarioRouteImport } from './routes/glossario'
+import { Route as IpsRouteImport } from './routes/ips'
 import { Route as MapaRouteImport } from './routes/mapa'
 import { Route as MetodologiaRouteImport } from './routes/metodologia'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
@@ -32,6 +33,11 @@ const FontesRoute = FontesRouteImport.update({
 const GlossarioRoute = GlossarioRouteImport.update({
   id: '/glossario',
   path: '/glossario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IpsRoute = IpsRouteImport.update({
+  id: '/ips',
+  path: '/ips',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapaRoute = MapaRouteImport.update({
@@ -69,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/fontes': typeof FontesRoute
   '/glossario': typeof GlossarioRoute
+  '/ips': typeof IpsRoute
   '/mapa': typeof MapaRoute
   '/metodologia': typeof MetodologiaRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/fontes': typeof FontesRoute
   '/glossario': typeof GlossarioRoute
+  '/ips': typeof IpsRoute
   '/mapa': typeof MapaRoute
   '/metodologia': typeof MetodologiaRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/fontes': typeof FontesRoute
   '/glossario': typeof GlossarioRoute
+  '/ips': typeof IpsRoute
   '/mapa': typeof MapaRoute
   '/metodologia': typeof MetodologiaRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -105,6 +114,7 @@ export interface FileRouteTypes {
     | '/'
     | '/fontes'
     | '/glossario'
+    | '/ips'
     | '/mapa'
     | '/metodologia'
     | '/privacidade'
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/'
     | '/fontes'
     | '/glossario'
+    | '/ips'
     | '/mapa'
     | '/metodologia'
     | '/privacidade'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/'
     | '/fontes'
     | '/glossario'
+    | '/ips'
     | '/mapa'
     | '/metodologia'
     | '/privacidade'
@@ -139,6 +151,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FontesRoute: typeof FontesRoute
   GlossarioRoute: typeof GlossarioRoute
+  IpsRoute: typeof IpsRoute
   MapaRoute: typeof MapaRoute
   MetodologiaRoute: typeof MetodologiaRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
@@ -168,6 +181,13 @@ declare module '@tanstack/react-router' {
       path: '/glossario'
       fullPath: '/glossario'
       preLoaderRoute: typeof GlossarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ips': {
+      id: '/ips'
+      path: '/ips'
+      fullPath: '/ips'
+      preLoaderRoute: typeof IpsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mapa': {
@@ -219,6 +239,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FontesRoute: FontesRoute,
   GlossarioRoute: GlossarioRoute,
+  IpsRoute: IpsRoute,
   MapaRoute: MapaRoute,
   MetodologiaRoute: MetodologiaRoute,
   PrivacidadeRoute: PrivacidadeRoute,

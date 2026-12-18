@@ -62,6 +62,9 @@ workflow agendado falha.
   (`ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/`) se algum
   dos arquivos por bairro usados foi revisado (a data está no nome). Se foi, siga o passo a passo
   de "Execução local" em `docs/ingestao.md` e, depois do merge, rode `npm run ingestao:censo`.
+- **IPS Brasil (quando publicado):** a cada edição nova do IPS, siga "Edição nova" em
+  `docs/ingestao.md` (inclui reler o farol na página do município) e, depois do merge, rode
+  `npm run ingestao:ips`. Enquanto a licença dos dados não for confirmada, nada a fazer.
 - **SINISA (em dezembro, quando o Ministério das Cidades divulga um ano novo):** na página de
   resultados do SINISA, veja se Floriano voltou às planilhas de água e esgoto e se saiu a de
   resíduos sólidos do ano seguinte. Troque os endereços e os nomes de arquivo em `ARQUIVOS`, no

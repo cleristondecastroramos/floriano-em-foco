@@ -19,6 +19,7 @@
     "ingestao:local": "node --env-file-if-exists=.env pipeline/executar.ts ms_cnes_estabelecimentos inep_sinopse_educacao_basica inep_ideb inep_taxas_rendimento",
     "ingestao:cnes": "node --env-file-if-exists=.env pipeline/executar.ts ms_cnes_estabelecimentos",
     "ingestao:censo": "node --env-file-if-exists=.env pipeline/executar.ts ibge_censo_2022",
+    "ingestao:ips": "node --env-file-if-exists=.env pipeline/executar.ts ips_brasil",
     "ingestao:sinisa": "node --env-file-if-exists=.env pipeline/executar.ts sinisa",
     "geo:malha": "node pipeline/geo/gerar-malha.ts",
     "ingestao:token-local": "node pipeline/gerar-token-local.ts"

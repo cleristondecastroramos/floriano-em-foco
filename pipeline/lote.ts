@@ -78,6 +78,8 @@ export const esquemaValor = z
     valor: z.number().finite().nullable(),
     situacao: z.enum(situacoes),
     observacao: z.string().nullable(),
+    /** Farol de desempenho do IPS Brasil; só as fontes que o publicam preenchem. */
+    farol: z.enum(["forte", "neutro", "fraco", "sem_informacao"]).optional(),
   })
   // Mesma regra do banco: só valores "ok" têm número; suprimido nunca vira zero.
   .refine((v) => (v.situacao === "ok") === (v.valor !== null), {

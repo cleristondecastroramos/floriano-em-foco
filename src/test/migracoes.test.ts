@@ -428,6 +428,63 @@ describe("territórios dentro do município (bairro e situação)", () => {
   });
 });
 
+describe("farol de desempenho (IPS)", () => {
+  const fonte = {
+    codigo: "fonte_farol",
+    nome: "Fonte com farol",
+    orgao: "Órgão de teste",
+    url: "https://exemplo.org",
+    licenca: "CC-BY 4.0",
+    periodicidade: "anual",
+  };
+  const indicador = {
+    codigo: "teste_indice_farol",
+    eixo: "contexto",
+    nome: "Índice com farol",
+    descricao: "Teste",
+    unidade: "pontos (0 a 100)",
+    nivel_territorial: "municipio",
+  };
+  const valor = (farol: string | undefined, nota = 60.75) => ({
+    indicador_codigo: "teste_indice_farol",
+    territorio_codigo: "2203909",
+    periodo: "2026-01-01",
+    valor: nota,
+    situacao: "ok",
+    ...(farol ? { farol } : {}),
+  });
+
+  it("guarda o farol do valor e o mostra nas duas views", async () => {
+    await carregar({ fonte, indicadores: [indicador], valores: [valor("forte")] });
+    for (const view of ["v_valores", "v_indicadores_recentes"]) {
+      const { rows } = await comoAnon(() =>
+        db.query<{ farol: string }>(
+          `select farol::text from public.${view} where indicador_codigo = 'teste_indice_farol' and territorio_codigo = '2203909'`,
+        ),
+      );
+      expect(rows).toEqual([{ farol: "forte" }]);
+    }
+  });
+
+  it("atualiza o farol quando só ele muda e aceita lote sem farol", async () => {
+    const r = await carregar({ fonte, indicadores: [indicador], valores: [valor("fraco")] });
+    expect(r).toMatchObject({ valores_alterados: 1 });
+    await carregar({ fonte, indicadores: [indicador], valores: [valor(undefined)] });
+    const { rows } = await comoAnon(() =>
+      db.query<{ farol: string | null }>(
+        "select farol::text from public.valores where indicador_codigo = 'teste_indice_farol'",
+      ),
+    );
+    expect(rows).toEqual([{ farol: null }]);
+  });
+
+  it("recusa farol fora da lista", async () => {
+    await expect(
+      carregar({ fonte, indicadores: [indicador], valores: [valor("verde")] }),
+    ).rejects.toThrow(/farol/);
+  });
+});
+
 describe("seed de exemplo", () => {
   it("é aplicado, recusa cargas reais e é removido por completo", async () => {
     await db.exec(lerSql(join(pastaSeed, "exemplo.sql")));

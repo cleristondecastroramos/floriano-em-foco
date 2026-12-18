@@ -1,7 +1,25 @@
 /** Termos do glossário, em linguagem simples. Mantenha em ordem alfabética. */
+import { IPS_PUBLICADO } from "./ips";
+
 export type Termo = { id: string; termo: string; definicao: string };
 
-export const glossario: Termo[] = [
+/** Termos do IPS Brasil: só aparecem quando o IPS for publicado (ver src/lib/ips.ts). */
+export const termosIps: Termo[] = [
+  {
+    id: "farol",
+    termo: "Farol de desempenho (IPS)",
+    definicao:
+      "Cores que o IPS Brasil usa para comparar Floriano com 50 municípios da mesma faixa de PIB per capita: verde quando o resultado está bem acima da média do grupo, amarelo quando está perto da média, vermelho quando está bem abaixo e cinza quando não há como comparar. Não diz se o resultado é bom ou ruim em termos absolutos.",
+  },
+  {
+    id: "ips",
+    termo: "IPS (Índice de Progresso Social)",
+    definicao:
+      "Nota de 0 a 100 que resume a qualidade de vida no município só com resultados sociais e ambientais, sem usar a renda. É calculado pelo IPS Brasil a cada ano, em três dimensões e doze componentes. As edições 2024, 2025 e 2026 não são estritamente comparáveis.",
+  },
+];
+
+const termosGerais: Termo[] = [
   {
     id: "5g",
     termo: "5G",
@@ -285,3 +303,7 @@ export const glossario: Termo[] = [
       "Área atendida por um cartório eleitoral. Um município pode ter mais de uma zona, e uma zona pode atender mais de um município.",
   },
 ];
+
+export const glossario: Termo[] = [...termosGerais, ...(IPS_PUBLICADO ? termosIps : [])].sort(
+  (a, b) => a.termo.localeCompare(b.termo, "pt-BR"),
+);

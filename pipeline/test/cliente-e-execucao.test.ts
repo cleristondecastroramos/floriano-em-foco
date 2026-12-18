@@ -158,6 +158,25 @@ describe("execução", () => {
     expect(falhar).toHaveBeenCalledWith(config, ruim.FONTE, "servidor fora do ar");
     expect(carregar).toHaveBeenCalledTimes(1);
   });
+
+  it("fonte bloqueada roda no modo seco, mas não baixa nem grava fora dele", async () => {
+    const extrair = vi.fn(async () => ({}));
+    const bloqueada: ModuloFonte = { ...boa, extrair, BLOQUEIO: "licença por confirmar" };
+    const carregar = vi.fn();
+    const falhar = vi.fn();
+    const [seco] = await executar([bloqueada], { seco: true, config }, { carregar });
+    expect(seco?.ok).toBe(true);
+    extrair.mockClear();
+    const [real] = await executar([bloqueada], { seco: false, config }, { carregar, falhar });
+    expect(real).toEqual({
+      fonte: "fonte_teste",
+      ok: false,
+      erro: "bloqueada: licença por confirmar",
+    });
+    expect(extrair).not.toHaveBeenCalled();
+    expect(carregar).not.toHaveBeenCalled();
+    expect(falhar).not.toHaveBeenCalled();
+  });
 });
 
 describe("token local", () => {

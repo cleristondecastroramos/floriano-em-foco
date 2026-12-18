@@ -57,6 +57,7 @@ npm run ingestao:local -- --seco   # confere sem gravar
 npm run ingestao:local             # grava CNES e INEP
 npm run ingestao:cnes              # rotina mensal: só o CNES (não baixa a Sinopse do INEP)
 npm run ingestao:censo             # Censo 2022 por bairro e por área (só quando o IBGE revisar)
+npm run ingestao:ips               # IPS Brasil (bloqueado até a licença; ver abaixo)
 npm run ingestao:sinisa            # SINISA: água, esgoto e resíduos (uma vez por ano)
 ```
 
@@ -67,6 +68,31 @@ Quando o IBGE publicar um arquivo revisado (o nome traz a data, ex.: `..._BR_202
 troque o endereço em `ARQUIVOS` (`pipeline/fontes/ibge-censo-2022.ts`), confira com
 `npm run ingestao -- --seco ibge_censo_2022`, atualize a fixture e a tabela de revisões do
 dicionário de dados e abra um PR.
+
+### IPS Brasil (bloqueado até a licença)
+
+A fonte `ips_brasil` está implementada, testada e **bloqueada**: com `IPS_PUBLICADO = false`
+(`src/lib/ips.ts`), `npm run ingestao:ips` termina com "bloqueada" sem baixar nem gravar nada,
+e a ingestão sem nomes de fonte a deixa de fora. O modo seco funciona
+(`npm run ingestao -- --seco ips_brasil`, baixa cerca de 8 MB, três CSVs nacionais). Detalhes em
+`docs/dicionario-de-dados.md`.
+
+**Publicar o IPS** (só com a licença dos dados confirmada por escrito):
+
+1. Mantenedor: aplicar a migração `20261227120000_farol_de_desempenho.sql` no Lovable Cloud
+   (`docs/migracoes.md`). Ela só acrescenta a coluna `farol`; o site atual continua funcionando.
+2. Trocar `IPS_PUBLICADO` para `true`, registrar a licença confirmada em `FONTE.licenca`
+   (`pipeline/fontes/ips-brasil.ts`) e abrir o PR. O teste "fica bloqueado" e o e2e
+   "fica fora do ar" passam a ser os da página publicada: ajuste os testes que conferem a chave.
+3. Depois do merge, rodar `npm run ingestao:ips` e conferir `/ips` no site.
+
+**Edição nova** (uma vez por ano): pegar o `edition_id` no botão de download do portal e
+acrescentá-lo em `ARQUIVOS`; acrescentar a edição em `EDICOES` (`ips-brasil-itens.ts`), com o
+nome de cada coluna, e em `EDICOES_IPS` (`src/lib/ips.ts`), com o relatório metodológico;
+conferir unidade e sentido de cada indicador no Anexo II do relatório novo; ler o farol na
+página do município (`/explore/scorecard/2203909?year=AAAA`) e gravá-lo em
+`pipeline/fontes/dados/ips-farol.json`, com a data da consulta e os 50 municípios do grupo;
+atualizar a fixture e conferir com o modo seco.
 
 Frequência: o CNES é um retrato do cadastro no mês da coleta, então rode **uma vez por mês**
 (sem rodar, o mês fica sem dado). A Sinopse e as taxas de rendimento do INEP são anuais: rode quando

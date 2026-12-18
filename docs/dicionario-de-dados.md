@@ -141,6 +141,66 @@ Regras e limitações:
   SIDRA). O site sempre usa o SIDRA para o município e as áreas.
 - Rendimento em reais de 2022, sem correção pela inflação, só de quem tem rendimento.
 
+## IPS Brasil — Índice de Progresso Social (não publicado)
+
+> **Fora do ar até a confirmação da licença dos dados.** Os relatórios metodológicos são
+> CC BY 4.0, mas o portal de dados não indica licença; a confirmação foi pedida por escrito ao
+> IPS Brasil. Enquanto `IPS_PUBLICADO` (`src/lib/ips.ts`) for `false`, a ingestão recusa gravar
+> esta fonte e o site não mostra nada dela. Ver "Publicar o IPS" em `docs/ingestao.md`.
+
+| Campo         | Valor                                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| Código        | `ips_brasil` (`pipeline/fontes/ips-brasil.ts` e `ips-brasil-itens.ts`)                             |
+| Órgão         | Imazon, Amazônia 2030, Fundación Avina, Anattá e Social Progress Imperative                        |
+| Endereço      | https://ipsbrasil.org.br/explore/data (exportação em CSV por edição) e página do município (farol) |
+| Periodicidade | anual (uma edição por ano: 2024, 2025, 2026)                                                       |
+| Territórios   | só Floriano (`2203909`)                                                                            |
+| Período       | ano da edição (`2026-01-01` = IPS Brasil 2026); cada edição usa dados de anos anteriores           |
+| Eixo          | `contexto`, com página própria (`/ips`); fica fora dos cartões da home                             |
+| Licença       | em confirmação; cite a fonte e a edição                                                            |
+| Execução      | manual, no computador: `npm run ingestao:ips` (bloqueado enquanto `IPS_PUBLICADO` for `false`)     |
+
+**Arquivos.** O CSV de cada edição sai de
+`https://ipsbrasil.org.br/explore/data/export?edition_id=<id>` (ids em `ARQUIVOS`): separado por
+vírgula, UTF-8 com BOM, uma linha por município (5.570), ponto decimal. **Não traz o código do
+IBGE**: Floriano é achado por `Município = Floriano` e `UF = PI`, e a linha tem de ser única. O
+XLSX do mesmo portal **não é usado**: nele, mais de 13 mil células viraram números de data do
+Excel (a mortalidade infantil de Floriano em 2026 aparece como 46340; no CSV, 14,11).
+
+**Estrutura.** Índice geral → 3 dimensões → 12 componentes (notas de 0 a 100) → indicadores
+(53 em 2024, 57 em 2025 e 2026), ligados por `indicadores.pai_codigo`. Os nomes das colunas
+mudam entre edições (maiúsculas e redação); `ips-brasil-itens.ts` dá o nome exato de cada
+edição para um código estável. Coluna nova ou renomeada interrompe a carga. Mudanças de medida
+viram indicadores separados: `ips_enem_media` (só 2024) e `ips_enem_mediana` (2025 e 2026).
+Só em 2024: Trabalho Infantil. Só em 2025 e 2026: Famílias em Situação de Rua, Resposta a
+Processos Familiares e Previdenciários e IVCAD.
+
+**Unidade e sentido.** Conferidos no Anexo II ("Limites superiores e inferiores") e nas fichas
+do Anexo I de cada relatório metodológico; `maiorMelhor` segue a coluna "Indicador invertido
+para cálculo do IPS?". O valor é o do CSV, sem transformação. Quando os valores publicados não
+cabem na unidade do relatório, o valor é gravado como `indisponivel`, com o motivo em
+`observacao` e sem o número:
+
+| Indicador                           | Edição      | Motivo                                                                |
+| ----------------------------------- | ----------- | --------------------------------------------------------------------- |
+| `ips_qualidade_internet_movel`      | 2024        | o relatório dá "porcentagem de quedas", o contrário do indicador      |
+| `ips_mortalidade_15_50`             | 2024 e 2025 | valores de 0,2 a 8,3, fora da escala de óbitos por 100 mil habitantes |
+| `ips_resposta_processos_familiares` | 2026        | valores de 3,7 a 92,9, fora da escala de dias (limite de 2.368)       |
+| `ips_congestionamento_processos`    | 2026        | valores até 381,6, fora da escala de 0 a 100%                         |
+
+**Farol** (`valores.farol`: `forte`, `neutro`, `fraco`, `sem_informacao`). Compara Floriano com
+50 municípios da mesma faixa de PIB per capita: forte ou fraco quando o resultado está a mais de
+um desvio padrão da média do grupo. Não está no CSV nem no XLSX, e não dá para recalculá-lo
+pelo CSV (testamos; o resultado diverge do oficial). Foi lido na página do município
+(`/explore/scorecard/2203909?year=AAAA`) e gravado em `pipeline/fontes/dados/ips-farol.json`,
+com a data da consulta, a nota mostrada na página (a carga confere com o CSV) e a lista oficial
+do grupo de comparação, que vai na `observacao` do índice. A interface sempre mostra o farol com
+texto e com essa explicação.
+
+**Comparabilidade.** O próprio IPS avisa que as edições 2024, 2025 e 2026 não são estritamente
+comparáveis. Por isso as páginas do IPS mostram uma tabela por edição, sem gráfico de linha, e
+o aviso aparece em toda tela com mais de uma edição.
+
 ## IBGE — Economia e trabalho (SIDRA)
 
 Quatro fontes do IBGE, todas lidas pela API de agregados v3 só para Floriano (`N6[2203909]`),

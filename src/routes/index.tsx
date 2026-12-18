@@ -10,6 +10,7 @@ import * as Tabs from "@radix-ui/react-tabs";
 import {
   BookOpen,
   Briefcase,
+  Compass,
   Droplets,
   HeartPulse,
   Info,
@@ -31,6 +32,7 @@ import {
   temDadosDeExemplo,
 } from "@/lib/indicadores";
 import { CartaoIndicador } from "@/components/cartao-indicador";
+import { IPS_PUBLICADO } from "@/lib/ips";
 
 const icones: Record<Eixo, typeof Users> = {
   saude: HeartPulse,
@@ -148,6 +150,12 @@ function Index() {
               <h2>{nomeDoEixo(item.id)}</h2>
               <span>Indicadores do município</span>
             </div>
+            {item.id === "contexto" && IPS_PUBLICADO && (
+              <p className="context-strip">
+                <Compass size={16} aria-hidden="true" /> Qualidade de vida comparada com outros
+                municípios: <Link to="/ips">ver o Índice de Progresso Social (IPS Brasil)</Link>
+              </p>
+            )}
             <div className="indicator-grid">
               {filtrarIndicadores(indicadores, item.id).map((indicador) => (
                 <CartaoIndicador key={indicador.indicador_codigo} indicador={indicador} />

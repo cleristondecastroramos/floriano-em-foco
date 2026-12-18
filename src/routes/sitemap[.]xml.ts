@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { listarIndicadores } from "@/lib/indicadores.functions";
+import { IPS_PUBLICADO } from "@/lib/ips";
 import { URL_DO_SITE } from "@/lib/site";
 
 const paginasFixas = [
@@ -11,6 +12,8 @@ const paginasFixas = [
   "/metodologia",
   "/glossario",
   "/privacidade",
+  // O IPS só entra quando for publicado (licença dos dados confirmada).
+  ...(IPS_PUBLICADO ? ["/ips"] : []),
 ];
 
 /** Sitemap com as páginas fixas e uma página por indicador publicado. */
