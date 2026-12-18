@@ -3,6 +3,12 @@ import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 test.describe("página do indicador", () => {
+  test("endereço de indicador substituído redireciona com 301", async ({ request }) => {
+    const resposta = await request.get("/indicadores/tesouro_minimo_educacao", { maxRedirects: 0 });
+    expect(resposta.status()).toBe(301);
+    expect(resposta.headers()["location"]).toMatch(/\/indicadores\/siope_mde$/);
+  });
+
   test("série longa tem gráfico descrito em texto e tabela", async ({ page }) => {
     await page.goto("/indicadores/mds_bolsa_familia_familias");
     const grafico = page.getByRole("img", { name: /Famílias no Bolsa Família em Floriano/ });

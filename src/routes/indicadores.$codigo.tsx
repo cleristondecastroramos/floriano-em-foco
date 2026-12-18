@@ -2,6 +2,7 @@ import {
   Link,
   createFileRoute,
   notFound,
+  redirect,
   useRouter,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
@@ -25,11 +26,19 @@ import {
   nomeDoEixo,
   valoresNoMunicipioQueryOptions,
 } from "@/lib/indicadores";
+import { substitutoDe } from "@/lib/caminhos-antigos";
 import { CODIGO_FONTE_IPS } from "@/lib/ips";
 import { periodosSemDado, pontosComValor } from "@/lib/serie";
 import { metaDaPagina } from "@/lib/site";
 
 export const Route = createFileRoute("/indicadores/$codigo")({
+  // Indicador substituído por outro equivalente: redirecionamento permanente para o novo endereço.
+  beforeLoad: ({ params }) => {
+    const novo = substitutoDe(params.codigo);
+    if (novo) {
+      throw redirect({ to: "/indicadores/$codigo", params: { codigo: novo }, statusCode: 301 });
+    }
+  },
   loader: async ({ context, params }) => {
     // Valores por bairro e por área: carregados junto, mas sem bloquear a página se falharem.
     const [dados] = await Promise.all([
