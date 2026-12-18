@@ -1,0 +1,84 @@
+{
+  "cempre": [
+    {
+      "id": "706",
+      "variavel": "Número de unidades locais",
+      "unidade": "Unidades",
+      "resultados": [
+        {
+          "classificacoes": [],
+          "series": [
+            {
+              "localidade": {
+                "id": "2203909",
+                "nivel": { "id": "N6", "nome": "Município" },
+                "nome": "Floriano (PI)"
+              },
+              "serie": { "2022": "3045", "2023": "3208", "2024": "3270" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "707",
+      "variavel": "Pessoal ocupado total",
+      "unidade": "Pessoas",
+      "resultados": [
+        {
+          "classificacoes": [],
+          "series": [
+            {
+              "localidade": {
+                "id": "2203909",
+                "nivel": { "id": "N6", "nome": "Município" },
+                "nome": "Floriano (PI)"
+              },
+              "serie": { "2022": "15235", "2023": "15169", "2024": "16105" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "708",
+      "variavel": "Pessoal ocupado assalariado",
+      "unidade": "Pessoas",
+      "resultados": [
+        {
+          "classificacoes": [],
+          "series": [
+            {
+              "localidade": {
+                "id": "2203909",
+                "nivel": { "id": "N6", "nome": "Município" },
+                "nome": "Floriano (PI)"
+              },
+              "serie": { "2022": "11843", "2023": "11573", "2024": "12475" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1606",
+      "variavel": "Salário médio mensal",
+      "unidade": "Salários mínimos",
+      "resultados": [
+        {
+          "classificacoes": [],
+          "series": [
+            {
+              "localidade": {
+                "id": "2203909",
+                "nivel": { "id": "N6", "nome": "Município" },
+                "nome": "Floriano (PI)"
+              },
+              "serie": { "2022": "1.6", "2023": "1.7", "2024": "1.8" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
