@@ -25,6 +25,7 @@ import * as ibgePam from "./fontes/ibge-pam.ts";
 import * as ibgePibMunicipios from "./fontes/ibge-pib-municipios.ts";
 import * as ibgePpm from "./fontes/ibge-ppm.ts";
 import * as mdsMisocial from "./fontes/mds-misocial.ts";
+import * as sinisa from "./fontes/sinisa.ts";
 import * as tesouroSiconfi from "./fontes/tesouro-siconfi.ts";
 
 export type ModuloFonte = {
@@ -47,6 +48,7 @@ export const fontes: readonly ModuloFonte[] = [
   ibgeCempre,
   ibgePam,
   ibgePpm,
+  sinisa,
 ];
 
 export type Resultado =
