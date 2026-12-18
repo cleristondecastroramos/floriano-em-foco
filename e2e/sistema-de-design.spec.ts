@@ -44,9 +44,11 @@ test("no celular, os temas ficam num menu que abre, fecha com Esc e fecha ao nav
   await temas.getByRole("link", { name: "Educação" }).click();
   await expect(page).toHaveURL(/eixo=educacao/);
   await expect(botao).toHaveAttribute("aria-expanded", "false");
-  await expect(page.getByRole("tab", { name: "Educação" })).toHaveAttribute(
-    "aria-selected",
-    "true",
+  await expect(page.getByRole("heading", { level: 1, name: "Educação" })).toBeVisible();
+  await botao.click();
+  await expect(temas.getByRole("link", { name: "Educação" })).toHaveAttribute(
+    "aria-current",
+    "page",
   );
 });
 

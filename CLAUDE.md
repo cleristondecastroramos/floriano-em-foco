@@ -56,7 +56,7 @@ Ver `docs/qualidade.md` (Lighthouse, cabeçalhos de segurança, SEO).
 ```
 src/
   routes/                 páginas (file-based). __root.tsx = shell, cabeçalho, rodapé, erro e 404
-                          index (abas por eixo), indicadores.$codigo (série, tabela, CSV),
+                          index (início: busca, destaques, temas, perguntas; com ?eixo=, página do tema), indicadores.$codigo (série, tabela, CSV),
                           mapa (Leaflet + tabela), glossario, fontes ("Sobre os dados"),
                           situacao (status das fontes), metodologia, privacidade,
                           sitemap[.]xml (rota de servidor), design (guia visual interno, noindex)
@@ -114,7 +114,9 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
 - Imports com alias `@/` (ex.: `@/lib/indicadores`).
 - Arquivos `*.server.ts` só rodam no servidor; `*.functions.ts` e rotas vão para o bundle do
   cliente — não importar código com segredos no topo desses arquivos.
-- Seleção de eixo fica no search param da URL (`?eixo=`), para links e recarregamentos.
+- Seleção de eixo fica no search param da URL (`?eixo=`), para links e recarregamentos. Destaques
+  e perguntas da página inicial ficam em `src/lib/inicio.ts` (um destaque por tema, variação
+  calculada por `regraVariacao`); páginas internas usam a trilha (`src/components/trilha.tsx`).
 - Eixos (tipo `public.eixo`): `saude`, `educacao`, `assistencia_social`, `economia`, `saneamento`, `meio_ambiente`,
   `conectividade`, `participacao` e `contexto`.
   Eixo novo exige migração (`alter type ... add value`), `pipeline/lote.ts`, `src/types/banco.ts`
@@ -162,7 +164,7 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
   as views têm uma linha por território, inclusive bairros e área urbana/rural.
 - Arquivos com fim de linha LF (`.gitattributes`).
 
-## Critérios de design e de painel (redesenho, Fases 0 e 1)
+## Critérios de design e de painel (redesenho, Fases 0 a 2)
 
 **Direção escolhida: proposta A, "Caderno de dados"** (`docs/design/direcao-visual.md`).
 
