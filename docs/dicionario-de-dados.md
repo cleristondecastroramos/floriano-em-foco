@@ -365,6 +365,32 @@ diante; os anexos completos de saúde (12) e educação (8) não estão no Sicon
 Exercício ainda não entregue vem vazio da API e não gera valor. Conta ausente ou repetida num
 exercício entregue interrompe a carga.
 
+## INPE — focos de queimada (meio ambiente)
+
+| Campo         | Valor                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------ |
+| Código        | `inpe_queimadas` (`pipeline/fontes/inpe-queimadas.ts`)                                           |
+| Órgão         | Instituto Nacional de Pesquisas Espaciais (INPE), Programa Queimadas                             |
+| Endereço      | `dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/` (CSV dentro de `.zip`)           |
+| Periodicidade | anual (o ano fechado sai no início do ano seguinte)                                              |
+| Território    | só Floriano (registros com `estado` PIAUÍ e `municipio` FLORIANO)                                |
+| Licença       | **sem licença escrita**; gratuitos para qualquer pessoa, com citação ABNT (perguntas frequentes) |
+| Execução      | automática, toda segunda-feira (GitHub Actions); baixa cerca de 15 MB                            |
+
+**Arquivos.** Um por ano, do satélite de referência (AQUA, sensor MODIS, desde julho de 2002; a
+série começa em 2003). Usa o arquivo do Piauí (`EstadosBr_sat_ref/PI/focos_br_pi_ref_AAAA.zip`)
+e, se ele não existe, o do Brasil (`Brasil_sat_ref/focos_br_ref_AAAA.zip`). Só anos completos:
+o ano anterior ao atual pode faltar (ainda não publicado); qualquer ano mais antigo que falte
+interrompe a carga. Colunas diferentes de `id_bdq,foco_id,lat,lon,data_pas,pais,estado,municipio,bioma`
+também interrompem.
+
+| Indicador             | Cálculo                                             | Unidade | Anos      |
+| --------------------- | --------------------------------------------------- | ------- | --------- |
+| `inpe_focos_queimada` | contagem dos registros de Floriano no arquivo anual | focos   | 2003–2025 |
+
+Eixo **`meio_ambiente`** (aba "Meio ambiente", migração `20261223120000_eixo_meio_ambiente.sql`).
+A `observacao` de cada valor diz de qual arquivo veio a contagem.
+
 ## Ministério das Cidades — SINISA (saneamento)
 
 | Campo         | Valor                                                                                        |
