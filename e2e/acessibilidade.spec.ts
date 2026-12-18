@@ -8,6 +8,7 @@ const paginas = [
   "/?eixo=saneamento",
   "/?eixo=meio_ambiente",
   "/?eixo=conectividade",
+  "/?eixo=participacao",
   "/indicadores/mds_cadunico_familias",
   "/indicadores/cnes_hospitais",
   "/glossario",

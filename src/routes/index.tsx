@@ -16,6 +16,7 @@ import {
   Leaf,
   MapPin,
   Users,
+  Vote,
   Wifi,
 } from "lucide-react";
 import {
@@ -39,13 +40,14 @@ const icones: Record<Eixo, typeof Users> = {
   saneamento: Droplets,
   meio_ambiente: Leaf,
   conectividade: Wifi,
+  participacao: Vote,
   contexto: MapPin,
 };
 import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados";
 import { metaDaPagina } from "@/lib/site";
 
 const descricao =
-  "Indicadores de saúde, educação, assistência social, economia, saneamento, meio ambiente e conectividade de Floriano-PI.";
+  "Indicadores de saúde, educação, assistência social, economia, saneamento, meio ambiente, conectividade e participação eleitoral de Floriano-PI.";
 
 export const Route = createFileRoute("/")({
   // Validação sem zod: este arquivo vai para o navegador e o zod pesaria no pacote.
@@ -94,7 +96,7 @@ function Index() {
         </h1>
         <p className="page-description">
           Um olhar sobre a saúde, a educação, a assistência social, a economia, o saneamento, o meio
-          ambiente e a conectividade do município.
+          ambiente, a conectividade e a participação eleitoral do município.
         </p>
         {populacao && (
           <p className="context-strip">
