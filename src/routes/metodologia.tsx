@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 
+import { AVISO_COMPARABILIDADE, EXPLICACAO_FAROL, IPS_PUBLICADO } from "@/lib/ips";
 import { malha, mapaDeFundo } from "@/lib/mapa";
 import { metaDaPagina } from "@/lib/site";
 
@@ -141,6 +142,30 @@ function Metodologia() {
           <Link to="/privacidade">Privacidade</Link>.
         </p>
       </section>
+
+      {IPS_PUBLICADO && (
+        <section className="reading" aria-labelledby="ips">
+          <h2 id="ips">Índice de Progresso Social (IPS Brasil)</h2>
+          <p>
+            Os valores de Floriano vêm da exportação em CSV do portal do IPS Brasil, edição por
+            edição, sem transformação. A planilha XLSX do mesmo portal não é usada porque parte dos
+            números aparece nela convertida em datas. Unidade e sentido de cada indicador (se maior
+            ou menor é melhor) foram conferidos no anexo de limites do relatório metodológico de
+            cada edição. Quando os valores publicados não cabem na unidade do relatório, o valor
+            aparece como indisponível, com o motivo.
+          </p>
+          <p>{EXPLICACAO_FAROL}</p>
+          <p>
+            O portal não publica o farol em arquivo: ele foi lido na página de Floriano no portal,
+            uma vez por edição, e guardado com a data da consulta e a lista oficial dos 50
+            municípios do grupo de comparação.
+          </p>
+          <p>
+            {AVISO_COMPARABILIDADE} Por isso, a página de cada indicador do IPS mostra uma tabela
+            por edição, sem gráfico de linha. Veja a <Link to="/ips">página do IPS</Link>.
+          </p>
+        </section>
+      )}
     </main>
   );
 }

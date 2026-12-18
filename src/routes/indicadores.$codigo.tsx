@@ -13,6 +13,7 @@ import { EstadoCarregando, EstadoErro } from "@/components/estados";
 import { GraficoSerie } from "@/components/grafico-serie";
 import { TabelaNoMunicipio } from "@/components/tabela-no-municipio";
 import { TabelaSerie } from "@/components/tabela-serie";
+import { TabelaEdicoesIps } from "@/features/ips/tabela-edicoes";
 import {
   formatarData,
   formatarPeriodo,
@@ -20,9 +21,11 @@ import {
   comUnidade,
   unidadeColada,
   indicadorQueryOptions,
+  ipsQueryOptions,
   nomeDoEixo,
   valoresNoMunicipioQueryOptions,
 } from "@/lib/indicadores";
+import { CODIGO_FONTE_IPS } from "@/lib/ips";
 import { periodosSemDado, pontosComValor } from "@/lib/serie";
 import { metaDaPagina } from "@/lib/site";
 
@@ -34,6 +37,9 @@ export const Route = createFileRoute("/indicadores/$codigo")({
       context.queryClient.prefetchQuery(valoresNoMunicipioQueryOptions()),
     ]);
     if (!dados.indicador) throw notFound();
+    if (dados.indicador.fonte_codigo === CODIGO_FONTE_IPS) {
+      await context.queryClient.ensureQueryData(ipsQueryOptions());
+    }
     return { nome: dados.indicador.indicador_nome, descricao: dados.indicador.descricao };
   },
   head: ({ loaderData, params }) =>
@@ -82,16 +88,24 @@ function PaginaIndicador() {
   const quantidade = pontosComValor(serie).length;
   const lacunas = periodosSemDado(serie, indicador.granularidade);
   const voltarPara = indicador.eixo === "contexto" ? undefined : indicador.eixo;
+  const doIps = indicador.fonte_codigo === CODIGO_FONTE_IPS;
   const tituloSerie = `${indicador.indicador_nome} em Floriano, ${
     { mensal: "por mês", anual: "por ano", bienal: "a cada dois anos" }[indicador.granularidade]
   }`;
 
   return (
     <main id="conteudo" tabIndex={-1} className="page">
-      <Link to="/" search={voltarPara ? { eixo: voltarPara } : {}} className="back-link">
-        <ArrowLeft size={16} aria-hidden="true" />
-        Voltar aos indicadores
-      </Link>
+      {doIps ? (
+        <Link to="/ips" className="back-link">
+          <ArrowLeft size={16} aria-hidden="true" />
+          Voltar ao Índice de Progresso Social
+        </Link>
+      ) : (
+        <Link to="/" search={voltarPara ? { eixo: voltarPara } : {}} className="back-link">
+          <ArrowLeft size={16} aria-hidden="true" />
+          Voltar aos indicadores
+        </Link>
+      )}
 
       <header className="page-header">
         <p className="eyebrow">{nomeDoEixo(indicador.eixo).toUpperCase()} · FLORIANO, PI</p>
@@ -141,44 +155,53 @@ function PaginaIndicador() {
         </dl>
       </section>
 
-      <section aria-labelledby="historico">
-        <div className="section-heading">
-          <h2 id="historico">Série histórica</h2>
-          <BotaoCsv indicador={indicador} serie={serie} />
-        </div>
-        {quantidade > 1 ? (
-          <>
-            <GraficoSerie
+      {doIps ? (
+        <TabelaEdicoesIps
+          codigo={indicador.indicador_codigo}
+          nome={indicador.indicador_nome}
+          unidade={indicador.unidade}
+          casasDecimais={indicador.casas_decimais}
+        />
+      ) : (
+        <section aria-labelledby="historico">
+          <div className="section-heading">
+            <h2 id="historico">Série histórica</h2>
+            <BotaoCsv indicador={indicador} serie={serie} />
+          </div>
+          {quantidade > 1 ? (
+            <>
+              <GraficoSerie
+                serie={serie}
+                granularidade={indicador.granularidade}
+                casasDecimais={indicador.casas_decimais}
+                unidade={indicador.unidade}
+                titulo={tituloSerie}
+              />
+              {lacunas > 0 && (
+                <p className="chart-note">
+                  A linha é interrompida em {lacunas} {lacunas === 1 ? "período" : "períodos"} sem
+                  dado publicado pela fonte.
+                </p>
+              )}
+            </>
+          ) : (
+            <p className="chart-note">
+              Por enquanto há só um valor publicado ({periodo}). O gráfico aparece quando a série
+              tiver mais períodos.
+            </p>
+          )}
+          <details className="table-details" open={serie.length <= 12}>
+            <summary>Ver os {serie.length} valores em tabela</summary>
+            <TabelaSerie
               serie={serie}
               granularidade={indicador.granularidade}
               casasDecimais={indicador.casas_decimais}
               unidade={indicador.unidade}
               titulo={tituloSerie}
             />
-            {lacunas > 0 && (
-              <p className="chart-note">
-                A linha é interrompida em {lacunas} {lacunas === 1 ? "período" : "períodos"} sem
-                dado publicado pela fonte.
-              </p>
-            )}
-          </>
-        ) : (
-          <p className="chart-note">
-            Por enquanto há só um valor publicado ({periodo}). O gráfico aparece quando a série
-            tiver mais períodos.
-          </p>
-        )}
-        <details className="table-details" open={serie.length <= 12}>
-          <summary>Ver os {serie.length} valores em tabela</summary>
-          <TabelaSerie
-            serie={serie}
-            granularidade={indicador.granularidade}
-            casasDecimais={indicador.casas_decimais}
-            unidade={indicador.unidade}
-            titulo={tituloSerie}
-          />
-        </details>
-      </section>
+          </details>
+        </section>
+      )}
 
       {noMunicipio.length > 0 && (
         <TabelaNoMunicipio

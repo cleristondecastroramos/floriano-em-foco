@@ -92,6 +92,35 @@ export type ValorSerie = z.infer<typeof esquemaValorSerie>;
 
 export const colunasValorSerie = Object.keys(esquemaValorSerie.shape).join(", ");
 
+/**
+ * IPS Brasil: valores de Floriano com o farol (v_valores, coluna criada em
+ * 20261220120000_farol_de_desempenho). Só é lido quando IPS_PUBLICADO é true, porque a coluna
+ * não existe no banco antes dessa migração.
+ */
+export const esquemaValorIps = z.object({
+  indicador_codigo: z.string(),
+  periodo: z.iso.date(),
+  valor: z.number().nullable(),
+  situacao: z.enum(situacoesValor),
+  observacao: z.string().nullable(),
+  atualizado_em: z.string(),
+  farol: z.enum(["forte", "neutro", "fraco", "sem_informacao"]).nullable(),
+});
+
+export const colunasValorIps = Object.keys(esquemaValorIps.shape).join(", ");
+
+/** Item da hierarquia do IPS (public.indicadores com pai_codigo). */
+export const esquemaItemIps = z.object({
+  codigo: z.string(),
+  nome: z.string(),
+  pai_codigo: z.string().nullable(),
+  unidade: z.string(),
+  casas_decimais: z.number().int(),
+  ordem: z.number().int(),
+});
+
+export const colunasItemIps = Object.keys(esquemaItemIps.shape).join(", ");
+
 /** Linha de public.fontes (dados descritivos e licença), lida pela página "Sobre os dados". */
 export const esquemaFonte = z.object({
   codigo: z.string(),

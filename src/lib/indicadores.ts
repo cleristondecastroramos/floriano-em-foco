@@ -6,6 +6,7 @@ import {
   listarIndicadores,
   listarValoresNoMunicipio,
   obterIndicador,
+  obterIps,
 } from "./indicadores.functions";
 import { CODIGO_IBGE_FLORIANO } from "./territorios";
 
@@ -103,6 +104,13 @@ export const valoresNoMunicipioQueryOptions = () =>
   queryOptions({
     queryKey: ["valores-no-municipio", CODIGO_IBGE_FLORIANO],
     queryFn: () => listarValoresNoMunicipio(),
+  });
+
+/** IPS Brasil (hierarquia e valores com farol); null enquanto não for publicado. */
+export const ipsQueryOptions = () =>
+  queryOptions({
+    queryKey: ["ips", CODIGO_IBGE_FLORIANO],
+    queryFn: () => obterIps(),
   });
 
 export const fontesQueryOptions = () =>

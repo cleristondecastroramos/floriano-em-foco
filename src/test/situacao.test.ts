@@ -34,6 +34,7 @@ describe("situação das fontes", () => {
       "inep_ideb",
       "inep_sinopse_educacao_basica",
       "inep_taxas_rendimento",
+      "ips_brasil",
       "mds_misocial",
       "ms_cnes_estabelecimentos",
     ]);

@@ -31,3 +31,101 @@ export const textoDoFarol = {
 } as const;
 
 export type Farol = keyof typeof textoDoFarol;
+
+/** Edições publicadas, da mais recente para a mais antiga, com o relatório metodológico. */
+export const EDICOES_IPS = [
+  {
+    ano: "2026",
+    relatorio:
+      "https://ipsbrasil.org.br/relatorios/download/IPSBrasil2026_RMETODOLOGICO_PT_DIGITAL.pdf",
+  },
+  {
+    ano: "2025",
+    relatorio:
+      "https://ipsbrasil.org.br/relatorios/download/IPS_Brasil2025_RelMETODOLOGICO_PT_WEB_v2.pdf",
+  },
+  {
+    ano: "2024",
+    relatorio: "https://ipsbrasil.org.br/relatorios/download/IpsBrasil2024_RelMetodo_PT.pdf",
+  },
+] as const;
+
+export type AnoIps = (typeof EDICOES_IPS)[number]["ano"];
+
+export function normalizarEdicao(ano?: string): AnoIps {
+  return EDICOES_IPS.find((e) => e.ano === ano)?.ano ?? EDICOES_IPS[0].ano;
+}
+
+/** Página do município no portal do IPS Brasil (onde o farol foi lido). */
+export const urlDoScorecard = (ano: string) =>
+  `https://ipsbrasil.org.br/explore/scorecard/2203909?year=${ano}`;
+
+/** Citação exigida em toda tela com dados do IPS. */
+export const citacaoIps = (ano: string) =>
+  `Fonte: IPS Brasil ${ano} (Índice de Progresso Social), Imazon e parceiros. Dados de Floriano (PI).`;
+
+type ItemDoBanco = {
+  codigo: string;
+  nome: string;
+  pai_codigo: string | null;
+  unidade: string;
+  casas_decimais: number;
+  ordem: number;
+};
+
+type ValorDoBanco = {
+  indicador_codigo: string;
+  periodo: string;
+  valor: number | null;
+  situacao: "ok" | "suprimido" | "indisponivel";
+  observacao: string | null;
+  atualizado_em: string;
+  farol: Farol | null;
+};
+
+export type NoIps = ItemDoBanco & {
+  /** Valor da edição escolhida; undefined quando o item não existe nessa edição. */
+  valor: ValorDoBanco | undefined;
+  filhos: NoIps[];
+};
+
+/**
+ * Árvore índice → dimensões → componentes → indicadores para uma edição. Itens sem valor na
+ * edição (ex.: Trabalho Infantil, só em 2024) ficam de fora dela.
+ */
+export function montarArvoreIps(
+  itens: readonly ItemDoBanco[],
+  valores: readonly ValorDoBanco[],
+  ano: string,
+): NoIps | null {
+  const daEdicao = new Map(
+    valores.filter((v) => v.periodo.startsWith(`${ano}-`)).map((v) => [v.indicador_codigo, v]),
+  );
+  const ordenados = [...itens].sort((a, b) => a.ordem - b.ordem);
+  const montar = (item: ItemDoBanco): NoIps => ({
+    ...item,
+    valor: daEdicao.get(item.codigo),
+    filhos: ordenados
+      .filter((i) => i.pai_codigo === item.codigo && daEdicao.has(i.codigo))
+      .map(montar),
+  });
+  const raiz = ordenados.find((i) => i.pai_codigo === null && daEdicao.has(i.codigo));
+  return raiz ? montar(raiz) : null;
+}
+
+/** Valores de um item em todas as edições, da mais recente para a mais antiga. */
+export function valoresPorEdicao(valores: readonly ValorDoBanco[], codigo: string) {
+  return valores
+    .filter((v) => v.indicador_codigo === codigo)
+    .sort((a, b) => b.periodo.localeCompare(a.periodo));
+}
+
+/** Lista do grupo de comparação gravada na observação do índice pela ingestão. */
+export function grupoDeComparacao(observacao: string | null | undefined): string[] {
+  const lista = observacao?.split("PIB per capita): ")[1];
+  if (!lista) return [];
+  return lista
+    .replace(/\.$/, "")
+    .split(", ")
+    .filter((m) => m.length > 0);
+}
