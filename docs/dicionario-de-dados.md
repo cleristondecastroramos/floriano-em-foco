@@ -365,6 +365,49 @@ diante; os anexos completos de saúde (12) e educação (8) não estão no Sicon
 Exercício ainda não entregue vem vazio da API e não gera valor. Conta ausente ou repetida num
 exercício entregue interrompe a carga.
 
+## Anatel — acessos de internet fixa e celular (conectividade)
+
+| Campo         | Valor                                                                                                                       |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Código        | `anatel_acessos` (`pipeline/fontes/anatel-acessos.ts`)                                                                      |
+| Órgão         | Agência Nacional de Telecomunicações (Anatel), dados informados pelas prestadoras                                           |
+| Endereço      | `www.anatel.gov.br/dadosabertos/paineis_de_dados/acessos/` (`acessos_banda_larga_fixa.zip` e `acessos_telefonia_movel.zip`) |
+| Periodicidade | mensal; usamos a situação em **dezembro** de cada ano                                                                       |
+| Território    | só Floriano (`Código IBGE Município` = `2203909`)                                                                           |
+| Licença       | **Creative Commons Atribuição** (dados.gov.br)                                                                              |
+| Execução      | automática, toda segunda-feira (GitHub Actions); lê cerca de 130 MB e leva cerca de 1 min                                   |
+
+**Leitura por faixas.** Os zips têm 1,1 GB e 3,3 GB. `pipeline/zip-remoto.ts` lê o índice do zip
+e baixa só as entradas usadas, com o cabeçalho HTTP `Range` (aceita ZIP64):
+
+- banda larga fixa: todos os `Acessos_Banda_Larga_Fixa_*_Colunas.csv` (um mês por coluna,
+  `AAAA-MM`; a ordem das colunas muda entre arquivos, por isso cada uma é achada pelo nome);
+- celular: os `Acessos_Telefonia_Movel_AAAA_2S_Colunas.csv` de 2022 em diante (o 2º semestre tem
+  dezembro); o semestre em curso, ainda sem dezembro, é ignorado;
+- os totais nacionais `Acessos_Banda_Larga_Fixa_Total.csv`, `Acessos_Telefonia_Movel_Total.csv`
+  e `Acessos_Telefonia_Movel_Pre_Pos_Total.csv`.
+
+**Conferência.** Em cada dezembro, a soma de todas as linhas do país tem de bater com o total
+nacional publicado no mesmo zip; se não bater, a carga para. O total oficial de linhas de
+celular exclui chips de máquinas (`M2M`) e pontos de serviço (`PONTO_DE_SERVICO`): somamos só
+`VOZ+DADOS`, `DADOS` e `VOZ`, e um tipo de produto desconhecido também para a carga. Células
+vazias valem zero (a Anatel deixa em branco o que não existe).
+
+**Celular só desde 2022.** Em agosto de 2022 a contagem de Floriano cai de cerca de 266 mil para
+94 mil linhas; os números anteriores não são comparáveis.
+
+| Indicador                            | Cálculo (dezembro)                                    | Unidade | Anos      |
+| ------------------------------------ | ----------------------------------------------------- | ------- | --------- |
+| `anatel_banda_larga_acessos`         | soma dos acessos de banda larga fixa de Floriano      | acessos | 2007–2025 |
+| `anatel_banda_larga_fibra`           | acessos com `Meio de Acesso` = `Fibra` ÷ total × 100  | %       | 2007–2025 |
+| `anatel_banda_larga_alta_velocidade` | acessos na faixa `> 34Mbps` ÷ total × 100             | %       | 2007–2025 |
+| `anatel_celular_linhas`              | linhas `VOZ+DADOS`, `DADOS` e `VOZ` de Floriano       | linhas  | 2022–2025 |
+| `anatel_celular_5g`                  | linhas com `Tecnologia Geração` = `5G` ÷ linhas × 100 | %       | 2022–2025 |
+
+Eixo **`conectividade`** (aba "Conectividade", migração `20261224120000_eixo_conectividade.sql`).
+Não usamos o arquivo de densidades da Anatel: para Floriano ele tem meses zerados e anos
+faltando.
+
 ## INPE — focos de queimada (meio ambiente)
 
 | Campo         | Valor                                                                                            |

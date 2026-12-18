@@ -98,7 +98,7 @@ autenticada a mais no pipeline para economizar um download que acontece uma vez 
 ## Agendamento (GitHub Actions)
 
 O workflow `.github/workflows/ingestao.yml` roda toda segunda-feira às 9h UTC (6h em Brasília),
-só com IBGE (população e economia), MDS, Tesouro (Siconfi) e INPE (queimadas), e pode ser disparado à mão em _Actions → Ingestão de dados → Run workflow_,
+só com IBGE (população e economia), MDS, Tesouro (Siconfi), INPE (queimadas) e Anatel (acessos), e pode ser disparado à mão em _Actions → Ingestão de dados → Run workflow_,
 escolhendo fontes e o modo seco. Para ativá-lo:
 
 1. Crie o token de ingestão e registre o hash no banco (ver `docs/migracoes.md`).
