@@ -53,32 +53,33 @@ describe("Tesouro Nacional — Siconfi", () => {
     expect(serie(lote, "tesouro_despesa_total")["2015"]).toBe(101.26);
   });
 
-  it("lê os percentuais mínimos com o mínimo legal de cada ano", () => {
+  it("lê o percentual mínimo da saúde com o mínimo legal", () => {
     expect(serie(lote, "tesouro_minimo_saude")).toEqual({
       "2023": 18.6,
       "2024": 18.8,
       "2025": 20.4,
     });
-    expect(serie(lote, "tesouro_minimo_educacao")["2024"]).toBe(26.63);
-    expect(serie(lote, "tesouro_fundeb_remuneracao")["2025"]).toBe(86.38);
-    const educacao = lote.valores.find(
-      (v) => v.indicador_codigo === "tesouro_minimo_educacao" && v.periodo === "2024-01-01",
+    const saude = lote.valores.find(
+      (v) => v.indicador_codigo === "tesouro_minimo_saude" && v.periodo === "2024-01-01",
     );
-    expect(educacao?.observacao).toMatch(
-      /^Mínimo legal: 25% \(Constituição Federal, art\. 212\)\./,
+    expect(saude?.observacao).toMatch(
+      /^Mínimo legal: 15% \(Lei Complementar 141\/2012, art\. 7º\)\./,
     );
   });
 
+  it("deixa os mínimos da educação para o SIOPE (fnde_siope)", () => {
+    const codigos = lote.indicadores.map((i) => i.codigo);
+    expect(codigos).not.toContain("tesouro_minimo_educacao");
+    expect(codigos).not.toContain("tesouro_fundeb_remuneracao");
+  });
+
   it("usa o mínimo da lei, não o número digitado no relatório", () => {
-    // Em 2025 o relatório de Floriano traz o mínimo da educação como 0,25 em vez de 25.
     const ehMinimo = (i: { cod_conta: string; coluna: string }) =>
-      i.cod_conta.startsWith("MinimoAnualDasReceitasDeImpostos") &&
+      i.cod_conta.startsWith("AplicacaoTotalDasDespesasComAcoesEServicosPublicosDeSaude") &&
       i.coluna === "% Mínimo a Aplicar no Exercício";
-    expect(entrada.rreo["2025"]!.find(ehMinimo)?.valor).toBe(0.25);
-    const v2025 = lote.valores.find(
-      (v) => v.indicador_codigo === "tesouro_minimo_educacao" && v.periodo === "2025-01-01",
-    );
-    expect(v2025?.observacao).toMatch(/^Mínimo legal: 25% /);
+    const fracao = copia();
+    fracao.rreo["2024"]!.find(ehMinimo)!.valor = 0.15;
+    expect(serie(transformar(fracao), "tesouro_minimo_saude")["2024"]).toBe(18.8);
     const outro = copia();
     outro.rreo["2024"]!.find(ehMinimo)!.valor = 30;
     expect(() => transformar(outro)).toThrow(/difere do mínimo legal/);
@@ -88,7 +89,7 @@ describe("Tesouro Nacional — Siconfi", () => {
     const eixo = (codigo: string) => lote.indicadores.find((i) => i.codigo === codigo)?.eixo;
     expect(eixo("tesouro_despesa_total")).toBe("contexto");
     expect(eixo("tesouro_despesa_saude_participacao")).toBe("saude");
-    expect(eixo("tesouro_fundeb_remuneracao")).toBe("educacao");
+    expect(eixo("tesouro_despesa_educacao")).toBe("educacao");
     expect(eixo("tesouro_despesa_assistencia")).toBe("assistencia_social");
   });
 
@@ -137,5 +138,46 @@ describe("Tesouro Nacional — Siconfi", () => {
        where indicador_codigo = 'tesouro_minimo_saude' and territorio_codigo = '2203909'`,
     );
     expect(rows).toEqual([{ valor: "20.4", eixo: "saude" }]);
+  }, 60_000);
+  it("a migração 20261226 tira do banco só os mínimos da educação do Siconfi", async () => {
+    const { carregar, db } = await criarBancoDeTeste();
+    // Lote como o Siconfi gerava antes: o mínimo da saúde e um da educação.
+    const saude = lote.indicadores.find((i) => i.codigo === "tesouro_minimo_saude")!;
+    const antigo = {
+      ...lote,
+      indicadores: [
+        ...lote.indicadores,
+        { ...saude, codigo: "tesouro_minimo_educacao", eixo: "educacao" as const },
+      ],
+      valores: [
+        ...lote.valores,
+        ...lote.valores
+          .filter((v) => v.indicador_codigo === "tesouro_minimo_saude")
+          .map((v) => ({ ...v, indicador_codigo: "tesouro_minimo_educacao" })),
+      ],
+    };
+    await carregar(antigo);
+    const sql = readFileSync(
+      join(
+        __dirname,
+        "../../supabase/migrations/20261226120000_remove_minimos_educacao_siconfi.sql",
+      ),
+      "utf8",
+    );
+    const apagar = /delete from public\.indicadores[\s\S]*?;/.exec(sql)![0];
+    await db.exec(apagar);
+    const contar = async (codigo: string) =>
+      (
+        await db.query<{ n: number }>(
+          "select count(*)::int as n from public.valores where indicador_codigo = $1",
+          [codigo],
+        )
+      ).rows[0]!.n;
+    expect(await contar("tesouro_minimo_educacao")).toBe(0);
+    expect(await contar("tesouro_minimo_saude")).toBe(3);
+    const { rows } = await db.query(
+      "select 1 from public.indicadores where codigo = 'tesouro_minimo_educacao'",
+    );
+    expect(rows).toEqual([]);
   }, 60_000);
 });
