@@ -17,6 +17,7 @@ import type { Fonte, Lote } from "./lote.ts";
 import * as cnesEstabelecimentos from "./fontes/cnes-estabelecimentos.ts";
 import * as ibgeCenso2022 from "./fontes/ibge-censo-2022.ts";
 import * as ibgePopulacao from "./fontes/ibge-populacao.ts";
+import * as inpeQueimadas from "./fontes/inpe-queimadas.ts";
 import * as inepIdeb from "./fontes/inep-ideb.ts";
 import * as inepRendimento from "./fontes/inep-rendimento.ts";
 import * as inepSinopse from "./fontes/inep-sinopse.ts";
@@ -49,6 +50,7 @@ export const fontes: readonly ModuloFonte[] = [
   ibgePam,
   ibgePpm,
   sinisa,
+  inpeQueimadas,
 ];
 
 export type Resultado =

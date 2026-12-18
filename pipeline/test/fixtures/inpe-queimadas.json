@@ -1,0 +1,96 @@
+{
+  "anos": {
+    "2003": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2003.zip",
+      "focos": 235
+    },
+    "2004": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2004.zip",
+      "focos": 229
+    },
+    "2005": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2005.zip",
+      "focos": 244
+    },
+    "2006": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2006.zip",
+      "focos": 105
+    },
+    "2007": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2007.zip",
+      "focos": 355
+    },
+    "2008": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2008.zip",
+      "focos": 71
+    },
+    "2009": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2009.zip",
+      "focos": 114
+    },
+    "2010": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2010.zip",
+      "focos": 391
+    },
+    "2011": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2011.zip",
+      "focos": 348
+    },
+    "2012": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2012.zip",
+      "focos": 322
+    },
+    "2013": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2013.zip",
+      "focos": 250
+    },
+    "2014": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2014.zip",
+      "focos": 440
+    },
+    "2015": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2015.zip",
+      "focos": 379
+    },
+    "2016": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2016.zip",
+      "focos": 136
+    },
+    "2017": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2017.zip",
+      "focos": 183
+    },
+    "2018": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2018.zip",
+      "focos": 528
+    },
+    "2019": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2019.zip",
+      "focos": 366
+    },
+    "2020": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2020.zip",
+      "focos": 189
+    },
+    "2021": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2021.zip",
+      "focos": 362
+    },
+    "2022": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2022.zip",
+      "focos": 382
+    },
+    "2023": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2023.zip",
+      "focos": 446
+    },
+    "2024": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PI/focos_br_pi_ref_2024.zip",
+      "focos": 350
+    },
+    "2025": {
+      "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/Brasil_sat_ref/focos_br_ref_2025.zip",
+      "focos": 275
+    }
+  }
+}
