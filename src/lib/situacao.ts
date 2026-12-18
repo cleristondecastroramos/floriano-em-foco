@@ -32,6 +32,10 @@ export const rotinas: Record<string, { como: string; prazoDias: number }> = {
     prazoDias: 10,
   },
   ms_cnes_estabelecimentos: { como: "manual, uma vez por mês", prazoDias: 40 },
+  sinisa: {
+    como: "manual, quando o Ministério das Cidades divulga um novo ano do SINISA (uma vez por ano)",
+    prazoDias: 400,
+  },
   inep_sinopse_educacao_basica: {
     como: "manual, quando o INEP publica uma nova Sinopse (uma vez por ano)",
     prazoDias: 400,

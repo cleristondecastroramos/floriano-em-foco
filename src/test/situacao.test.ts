@@ -40,6 +40,7 @@ describe("situação das fontes", () => {
       "inep_taxas_rendimento",
       "mds_misocial",
       "ms_cnes_estabelecimentos",
+      "sinisa",
       "tesouro_siconfi",
     ]);
   });
