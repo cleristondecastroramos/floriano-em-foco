@@ -1,7 +1,16 @@
 /** Endereço público do site, usado em links canônicos, Open Graph e no sitemap. */
 export const URL_DO_SITE = "https://floriano-em-foco.vercel.app";
 
-export const NOME_DO_SITE = "Floriano em Foco";
+export const NOME_DO_SITE = "Dados Públicos Floriano/PI";
+
+/** Cor da barra do navegador no celular: o papel (--cor-papel em src/design/tokens.css). */
+export const COR_DO_TEMA_DO_NAVEGADOR = "#fbf9f4";
+
+/**
+ * Contato da equipe, no rodapé e na página Sobre os dados. Marcador até o mantenedor decidir
+ * o endereço (decisão da Fase 0 do redesenho).
+ */
+export const CONTATO = "[PREENCHER]";
 
 /** Imagem de compartilhamento (1200 × 630), em public/. */
 export const IMAGEM_DE_COMPARTILHAMENTO = "/compartilhar.png";
@@ -35,7 +44,7 @@ export function metaDaPagina({ titulo, descricao, caminho, tipo = "website" }: P
       {
         property: "og:image:alt",
         content:
-          "Floriano em Foco: dados públicos de saúde, educação, assistência social, economia, saneamento, meio ambiente, conectividade e participação eleitoral",
+          "Dados Públicos Floriano/PI: dados públicos de saúde, educação, assistência social, economia, saneamento, meio ambiente, conectividade e participação eleitoral",
       },
       { name: "twitter:card", content: "summary_large_image" },
     ],

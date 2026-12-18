@@ -12,7 +12,7 @@ test.describe("cabeçalhos e SEO", () => {
 
   test("página tem título, descrição, canônico e imagem de compartilhamento", async ({ page }) => {
     await page.goto("/glossario");
-    await expect(page).toHaveTitle("Glossário · Floriano em Foco");
+    await expect(page).toHaveTitle("Glossário · Dados Públicos Floriano/PI");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       "https://floriano-em-foco.vercel.app/glossario",
@@ -47,7 +47,10 @@ test("o CSP não bloqueia nada nas páginas (console sem erros)", async ({ page 
     await page.goto(caminho);
     await page.waitForLoadState("networkidle");
   }
-  await page.getByRole("link", { name: "Indicadores", exact: true }).click();
+  await page
+    .getByRole("link", { name: /^Dados Públicos Floriano\/PI/ })
+    .first()
+    .click();
   await page.getByRole("tab", { name: "Saúde" }).click();
   expect(erros).toEqual([]);
 });

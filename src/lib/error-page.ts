@@ -5,18 +5,18 @@ export function renderErrorPage(): string {
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <title>Não foi possível carregar a página · Floriano em Foco</title>
+    <title>Não foi possível carregar a página · Dados Públicos Floriano/PI</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
-      body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: #fafafa; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
+      body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: #fbf9f4; color: #1d1f1e; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
       .card { max-width: 28rem; width: 100%; text-align: center; padding: 2rem; }
       h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
-      p { color: #4b5563; margin: 0 0 1.5rem; }
+      p { color: #5c5a54; margin: 0 0 1.5rem; }
       .actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
       a, button { padding: 0.5rem 1rem; border-radius: 0.375rem; font: inherit; cursor: pointer; text-decoration: none; border: 1px solid transparent; }
-      a:focus-visible, button:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
-      .primary { background: #111; color: #fff; }
-      .secondary { background: #fff; color: #111; border-color: #6b7280; }
+      a:focus-visible, button:focus-visible { outline: 3px solid #0b4f6c; outline-offset: 3px; }
+      .primary { background: #0b4f6c; color: #fff; }
+      .secondary { background: #fff; color: #1d1f1e; border-color: #1d1f1e; }
     </style>
   </head>
   <body>

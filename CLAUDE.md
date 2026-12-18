@@ -17,7 +17,8 @@ O **Lovable Cloud** continua apenas como backend (banco Postgres/Supabase). Leia
 - **Nitro** gera o servidor e detecta o ambiente: preset `vercel` no Vercel (variável `VERCEL`),
   `node-server` localmente. Para forçar: `NITRO_PRESET=<preset>`.
 - **Tailwind CSS 4** + **shadcn/ui** (só `button` e `skeleton` instalados; adicione outros
-  com `npx shadcn@latest add <componente>`) + `lucide-react`.
+  com `npx shadcn@latest add <componente>`) + `lucide-react`. Fontes Source Serif 4 e Public Sans
+  pelo `@fontsource-variable` (OFL-1.1), servidas do próprio domínio.
 - **TanStack Query** (cache), **zod 4** (validação), **Supabase JS** (leitura pública via PostgREST).
 - **Testes:** Vitest 4 + Testing Library + jsdom; migrações testadas em Postgres em memória (PGlite);
   Playwright + axe-core no navegador (`e2e/`). **Qualidade:** ESLint 9 + Prettier 3.
@@ -58,11 +59,13 @@ src/
                           index (abas por eixo), indicadores.$codigo (série, tabela, CSV),
                           mapa (Leaflet + tabela), glossario, fontes ("Sobre os dados"),
                           situacao (status das fontes), metodologia, privacidade,
-                          sitemap[.]xml (rota de servidor)
+                          sitemap[.]xml (rota de servidor), design (guia visual interno, noindex)
+  design/tokens.css       ÚNICO arquivo com valores de cor, fonte, tamanho, espaço e movimento
   routeTree.gen.ts        GERADO pelo TanStack Router — não editar
   features/{saude,educacao,assistencia}/   código exclusivo de cada eixo
   features/mapa/          mapa (Leaflet só aqui, por import dinâmico), camadas e cores
-  components/             componentes compartilhados (estados, cartão, gráfico SVG, tabela, CSV)
+  components/             componentes compartilhados: cabeçalho, rodapé, marca, selos, dica,
+                          selo de tema, estados, cartão, gráfico SVG, tabela, CSV
   components/ui/          componentes base do shadcn/ui
   lib/
     env.ts                    validação das variáveis de ambiente (zod)
@@ -115,12 +118,21 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
 - Eixos (tipo `public.eixo`): `saude`, `educacao`, `assistencia_social`, `economia`, `saneamento`, `meio_ambiente`,
   `conectividade`, `participacao` e `contexto`.
   Eixo novo exige migração (`alter type ... add value`), `pipeline/lote.ts`, `src/types/banco.ts`
-  e `src/lib/indicadores.ts` (nome e ordem da aba) e o ícone em `src/routes/index.tsx`.
+  e `src/lib/indicadores.ts` (nome e ordem da aba) e o ícone em `src/lib/temas.ts`
+  e a cor `--eixo-<id>` em `src/design/tokens.css` (contraste conferido por `tokens.test.ts`).
 - Leituras públicas via server function com chave publishable e sem sessão: as políticas
   RLS de SELECT controlam o acesso.
 - Estados de carregamento, vazio e erro usam `src/components/estados.tsx`.
 - Gráficos em SVG próprio (`grafico-serie.tsx`), sem biblioteca: eixo a partir de zero, linha
-  interrompida onde não há dado, descrição em texto e tabela com todos os valores.
+  interrompida onde não há dado, rótulo direto no último ponto, descrição em texto e tabela com
+  todos os valores. O título visível vem de `tituloCalculado()` (`src/lib/titulos.ts`): cada regra
+  de texto tem teste e devolve `null` quando os dados não sustentam a frase; texto de destaque
+  novo vira regra testada ou é revisado pelo mantenedor.
+- **Estilo:** valores só em `src/design/tokens.css`; `styles.css` e componentes usam `var(--…)`
+  (o teste `tokens.test.ts` recusa cor literal em outros arquivos e confere os contrastes).
+  Mobile-first (regras base para o celular, `min-width` para telas maiores), foco de 3 px,
+  alvos de 44 px e nada animado com `prefers-reduced-motion`. Componentes novos entram também
+  no guia `/design`.
 - Metadados de página só com `metaDaPagina()` (`src/lib/site.ts`). Cabeçalhos de segurança em
   `src/lib/seguranca.ts` (não no `vercel.json`, que o Nitro não usa).
 - Código que vai para o navegador não importa `zod` (pesa no pacote); validação com zod fica no
@@ -150,7 +162,7 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
   as views têm uma linha por território, inclusive bairros e área urbana/rural.
 - Arquivos com fim de linha LF (`.gitattributes`).
 
-## Critérios de design e de painel (redesenho, Fase 0)
+## Critérios de design e de painel (redesenho, Fases 0 e 1)
 
 **Direção escolhida: proposta A, "Caderno de dados"** (`docs/design/direcao-visual.md`).
 

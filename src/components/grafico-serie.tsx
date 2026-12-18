@@ -9,10 +9,12 @@ type Props = {
   casasDecimais: number;
   unidade: string;
   titulo: string;
+  /** Linha de referência (ex.: mínimo legal), com rótulo curto escrito junto da linha. */
+  referencia?: { valor: number; rotulo: string } | undefined;
 };
 
 const ALTURA = 280;
-const MARGEM = { topo: 16, direita: 20, base: 34, esquerda: 64 } as const;
+const MARGEM = { topo: 24, direita: 20, base: 34, esquerda: 64 } as const;
 
 /** Largura real do contêiner, para o texto do gráfico não encolher no celular. */
 function useLargura(padrao: number) {
@@ -37,8 +39,26 @@ function formatar(valor: number, casas: number) {
   });
 }
 
-/** Gráfico de linha da série histórica, em SVG, sempre com o eixo vertical a partir de zero. */
-export function GraficoSerie({ serie, granularidade, casasDecimais, unidade, titulo }: Props) {
+/** Valor do último ponto escrito junto dele: "26,17%" ou "64.614". */
+function rotuloDoValor(valor: number, casas: number, unidade: string) {
+  const numero = formatar(valor, casas);
+  if (unidade === "%") return `${numero}%`;
+  if (unidade === "R$") return `R$ ${numero}`;
+  return numero;
+}
+
+/**
+ * Gráfico de linha da série histórica, em SVG, sempre com o eixo vertical a partir de zero.
+ * Rótulo direto no último ponto (sem legenda) e, se houver, linha de referência rotulada.
+ */
+export function GraficoSerie({
+  serie,
+  granularidade,
+  casasDecimais,
+  unidade,
+  titulo,
+  referencia,
+}: Props) {
   const [ref, largura] = useLargura(720);
   const idTitulo = useId();
   const idDescricao = useId();
@@ -48,7 +68,7 @@ export function GraficoSerie({ serie, granularidade, casasDecimais, unidade, tit
   const ultimo = pontos.at(-1);
   if (!primeiro || !ultimo) return null;
 
-  const marcasY = escalaVertical(Math.max(...pontos.map((p) => p.valor)));
+  const marcasY = escalaVertical(Math.max(...pontos.map((p) => p.valor), referencia?.valor ?? 0));
   const topo = marcasY.at(-1) ?? 1;
   const larguraUtil = largura - MARGEM.esquerda - MARGEM.direita;
   const alturaUtil = ALTURA - MARGEM.topo - MARGEM.base;
@@ -128,6 +148,39 @@ export function GraficoSerie({ serie, granularidade, casasDecimais, unidade, tit
               />
             ) : null,
           )}
+          <line
+            className="chart-base"
+            x1={MARGEM.esquerda}
+            x2={largura - MARGEM.direita}
+            y1={y(0)}
+            y2={y(0)}
+          />
+          {referencia && (
+            <g>
+              <line
+                className="chart-referencia"
+                x1={MARGEM.esquerda}
+                x2={largura - MARGEM.direita}
+                y1={y(referencia.valor)}
+                y2={y(referencia.valor)}
+              />
+              <text
+                className="chart-referencia-rotulo"
+                x={MARGEM.esquerda + 6}
+                y={y(referencia.valor) + 16}
+              >
+                {referencia.rotulo}
+              </text>
+            </g>
+          )}
+          <text
+            className="chart-label-direto"
+            x={x(ultimo.indice)}
+            y={y(ultimo.valor) - 12}
+            textAnchor="end"
+          >
+            {rotuloDoValor(ultimo.valor, casasDecimais, unidade)}
+          </text>
           <circle
             className="chart-point chart-point-last"
             cx={x(ultimo.indice)}
