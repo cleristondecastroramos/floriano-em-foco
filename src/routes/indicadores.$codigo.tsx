@@ -12,24 +12,25 @@ import { ArrowLeft } from "lucide-react";
 import { BotaoCsv } from "@/components/botao-csv";
 import { EstadoCarregando, EstadoErro } from "@/components/estados";
 import { GraficoSerie } from "@/components/grafico-serie";
+import { SeloAtualizacao, SeloFonte, Selos } from "@/components/selos";
+import { SeloTema } from "@/components/tema";
 import { TabelaNoMunicipio } from "@/components/tabela-no-municipio";
 import { TabelaSerie } from "@/components/tabela-serie";
 import { TabelaEdicoesIps } from "@/features/ips/tabela-edicoes";
 import {
-  formatarData,
   formatarPeriodo,
   formatarValor,
   comUnidade,
   unidadeColada,
   indicadorQueryOptions,
   ipsQueryOptions,
-  nomeDoEixo,
   valoresNoMunicipioQueryOptions,
 } from "@/lib/indicadores";
 import { substitutoDe } from "@/lib/caminhos-antigos";
 import { CODIGO_FONTE_IPS } from "@/lib/ips";
 import { periodosSemDado, pontosComValor } from "@/lib/serie";
 import { metaDaPagina } from "@/lib/site";
+import { MINIMOS_LEGAIS, subtituloDoGrafico, tituloCalculado } from "@/lib/titulos";
 
 export const Route = createFileRoute("/indicadores/$codigo")({
   // Indicador substituído por outro equivalente: redirecionamento permanente para o novo endereço.
@@ -101,6 +102,15 @@ function PaginaIndicador() {
   const tituloSerie = `${indicador.indicador_nome} em Floriano, ${
     { mensal: "por mês", anual: "por ano", bienal: "a cada dois anos" }[indicador.granularidade]
   }`;
+  const minimo = MINIMOS_LEGAIS[indicador.indicador_codigo];
+  const contextoDoTitulo = {
+    serie,
+    granularidade: indicador.granularidade,
+    casasDecimais: indicador.casas_decimais,
+    unidade: indicador.unidade,
+  };
+  const titulo = tituloCalculado(contextoDoTitulo, minimo);
+  const subtitulo = subtituloDoGrafico(contextoDoTitulo);
 
   return (
     <main id="conteudo" tabIndex={-1} className="page">
@@ -117,7 +127,9 @@ function PaginaIndicador() {
       )}
 
       <header className="page-header">
-        <p className="eyebrow">{nomeDoEixo(indicador.eixo).toUpperCase()} · FLORIANO, PI</p>
+        <p className="eyebrow">
+          <SeloTema eixo={indicador.eixo} />
+        </p>
         <h1 className="page-title">{indicador.indicador_nome}</h1>
         <p className="page-description">{indicador.descricao}</p>
       </header>
@@ -140,28 +152,14 @@ function PaginaIndicador() {
             <span>{indicador.unidade}</span>
           )}
         </p>
-        <dl className="indicator-source">
-          <div>
-            <dt>Fonte:</dt>
-            <dd>
-              <a href={indicador.fonte_url} target="_blank" rel="noreferrer">
-                {indicador.fonte_nome}
-                <span className="sr-only"> (abre em nova aba)</span>
-              </a>
-              {indicador.fonte_orgao && !indicador.fonte_nome.includes(indicador.fonte_orgao) && (
-                <> · {indicador.fonte_orgao}</>
-              )}
-            </dd>
-          </div>
-          <div>
-            <dt>Atualizado em:</dt>
-            <dd>
-              <time dateTime={indicador.atualizado_em}>
-                {formatarData(indicador.atualizado_em)}
-              </time>
-            </dd>
-          </div>
-        </dl>
+        <Selos rotulo="Fonte e atualização">
+          <SeloFonte
+            nome={indicador.fonte_nome}
+            url={indicador.fonte_url}
+            orgao={indicador.fonte_orgao}
+          />
+          <SeloAtualizacao data={indicador.atualizado_em} />
+        </Selos>
       </section>
 
       {doIps ? (
@@ -179,12 +177,15 @@ function PaginaIndicador() {
           </div>
           {quantidade > 1 ? (
             <>
+              <h3 className="grafico-titulo">{titulo?.texto ?? tituloSerie}</h3>
+              {subtitulo && <p className="grafico-subtitulo">{subtitulo}</p>}
               <GraficoSerie
                 serie={serie}
                 granularidade={indicador.granularidade}
                 casasDecimais={indicador.casas_decimais}
                 unidade={indicador.unidade}
                 titulo={tituloSerie}
+                referencia={minimo && { valor: minimo.valor, rotulo: minimo.rotulo }}
               />
               {lacunas > 0 && (
                 <p className="chart-note">
