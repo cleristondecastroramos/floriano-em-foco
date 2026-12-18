@@ -12,7 +12,7 @@ import { ArrowLeft } from "lucide-react";
 import { BotaoCsv } from "@/components/botao-csv";
 import { EstadoCarregando, EstadoErro } from "@/components/estados";
 import { GraficoSerie } from "@/components/grafico-serie";
-import { SeloAtualizacao, SeloFonte, Selos } from "@/components/selos";
+import { SeloAtualizacao, SeloFonte, SeloLimitacao, Selos } from "@/components/selos";
 import { SeloTema } from "@/components/tema";
 import { TabelaNoMunicipio } from "@/components/tabela-no-municipio";
 import { TabelaSerie } from "@/components/tabela-serie";
@@ -28,6 +28,7 @@ import {
 } from "@/lib/indicadores";
 import { substitutoDe } from "@/lib/caminhos-antigos";
 import { CODIGO_FONTE_IPS } from "@/lib/ips";
+import { SELOS_DE_LIMITACAO, citacaoDoValor } from "@/lib/mapbiomas";
 import { periodosSemDado, pontosComValor } from "@/lib/serie";
 import { metaDaPagina } from "@/lib/site";
 import { MINIMOS_LEGAIS, subtituloDoGrafico, tituloCalculado } from "@/lib/titulos";
@@ -111,6 +112,9 @@ function PaginaIndicador() {
   };
   const titulo = tituloCalculado(contextoDoTitulo, minimo);
   const subtitulo = subtituloDoGrafico(contextoDoTitulo);
+  const limitacaoEmDestaque = SELOS_DE_LIMITACAO[indicador.indicador_codigo];
+  // Citação exigida pela fonte (ex.: MapBiomas), com a coleção e a data de acesso do valor recente.
+  const citacao = citacaoDoValor(indicador.fonte_codigo, serie.at(-1)?.observacao);
 
   return (
     <main id="conteudo" tabIndex={-1} className="page">
@@ -159,6 +163,7 @@ function PaginaIndicador() {
             orgao={indicador.fonte_orgao}
           />
           <SeloAtualizacao data={indicador.atualizado_em} />
+          {limitacaoEmDestaque && <SeloLimitacao>{limitacaoEmDestaque}</SeloLimitacao>}
         </Selos>
       </section>
 
@@ -230,6 +235,14 @@ function PaginaIndicador() {
         <p>{indicador.como_ler}</p>
         <h2>Limitações</h2>
         <p>{indicador.limitacoes}</p>
+        {citacao && (
+          <>
+            <h2>Como citar</h2>
+            <p>
+              Citação exigida pela fonte: <cite className="citacao">{citacao}</cite>
+            </p>
+          </>
+        )}
         <p>
           Termos desconhecidos? Veja o <Link to="/glossario">glossário</Link>. Sobre as fontes e
           licenças, veja <Link to="/fontes">Sobre os dados</Link>.
