@@ -62,6 +62,9 @@ workflow agendado falha.
   (`ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/`) se algum
   dos arquivos por bairro usados foi revisado (a data está no nome). Se foi, siga o passo a passo
   de "Execução local" em `docs/ingestao.md` e, depois do merge, rode `npm run ingestao:censo`.
+- **IPS Brasil (quando publicado):** a cada edição nova do IPS, siga "Edição nova" em
+  `docs/ingestao.md` (inclui reler o farol na página do município) e, depois do merge, rode
+  `npm run ingestao:ips`. Enquanto a licença dos dados não for confirmada, nada a fazer.
 - **Tokens:** troque os dois tokens de ingestão (ver [Tokens](#tokens-de-ingestao)).
 - **Dependências:** rode `npm audit` e `npm outdated`; atualize em um PR, com o CI verde.
 
