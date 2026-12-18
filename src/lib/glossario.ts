@@ -3,6 +3,18 @@ export type Termo = { id: string; termo: string; definicao: string };
 
 export const glossario: Termo[] = [
   {
+    id: "5g",
+    termo: "5G",
+    definicao:
+      "Quinta geração da telefonia celular, mais rápida que o 4G. Só funciona com aparelho, plano e antena compatíveis.",
+  },
+  {
+    id: "anatel",
+    termo: "Anatel",
+    definicao:
+      "Agência Nacional de Telecomunicações, que regula internet, telefone e TV por assinatura. Recebe das empresas o número de contratos e linhas em cada município.",
+  },
+  {
     id: "atendimento-ambulatorial-sus",
     termo: "Atendimento ambulatorial pelo SUS",
     definicao:
@@ -13,6 +25,12 @@ export const glossario: Termo[] = [
     termo: "Aterro sanitário",
     definicao:
       "Local preparado para receber o lixo sem contaminar o solo e a água, com impermeabilização, drenagem e tratamento do chorume. Lixões e aterros controlados não têm essas proteções e são considerados destino inadequado.",
+  },
+  {
+    id: "banda-larga-fixa",
+    termo: "Banda larga fixa",
+    definicao:
+      "Internet que chega a um endereço por cabo, fibra, rádio ou satélite, contratada com um provedor. Cada contrato conta como um acesso.",
   },
   {
     id: "bolsa-familia",
@@ -103,6 +121,12 @@ export const glossario: Termo[] = [
     termo: "Estimativa de população",
     definicao:
       "Cálculo anual do IBGE do número de moradores de cada município nos anos em que não há censo. Por ser estimativa, pode diferir do número contado no censo seguinte.",
+  },
+  {
+    id: "fibra-optica",
+    termo: "Fibra óptica",
+    definicao:
+      "Cabo que leva a internet por luz. É a tecnologia mais rápida e estável para internet fixa.",
   },
   {
     id: "foco-de-queimada",
