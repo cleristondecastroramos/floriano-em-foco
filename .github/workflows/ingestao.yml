@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       fontes:
-        description: "Códigos das fontes separados por espaço (vazio = IBGE, MDS, Tesouro e INPE)"
+        description: "Códigos das fontes separados por espaço (vazio = IBGE, MDS, Tesouro, INPE e Anatel)"
         required: false
         default: ""
       seco:
@@ -49,7 +49,7 @@ jobs:
           INGESTAO_TOKEN: ${{ secrets.INGESTAO_TOKEN }}
           # Intermediária que o servidor do INEP não envia (ver pipeline/certificados/README.md).
           NODE_EXTRA_CA_CERTS: pipeline/certificados/rnp-icpedu-gr46-ov-tls-ca-2025.pem
-          FONTES: ${{ inputs.fontes || 'ibge_estimativas_populacao mds_misocial tesouro_siconfi ibge_pib_municipios ibge_cempre ibge_pam ibge_ppm inpe_queimadas' }}
+          FONTES: ${{ inputs.fontes || 'ibge_estimativas_populacao mds_misocial tesouro_siconfi ibge_pib_municipios ibge_cempre ibge_pam ibge_ppm inpe_queimadas anatel_acessos' }}
           SECO: ${{ inputs.seco && '--seco' || '' }}
         # FONTES e SECO entram por variável de ambiente, nunca interpolados no script.
         run: npm run --silent ingestao -- $SECO $FONTES

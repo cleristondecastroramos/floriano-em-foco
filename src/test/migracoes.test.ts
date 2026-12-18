@@ -205,7 +205,7 @@ describe("ingestao_carregar", () => {
     expect(rows).toEqual([{ granularidade: "bienal", valor: "5.4" }]);
   });
 
-  it("aceita os eixos economia, saneamento e meio ambiente, antes de contexto", async () => {
+  it("aceita os eixos novos da Fase E, antes de contexto", async () => {
     const economia = lote([], {
       indicadores: [
         {
@@ -245,6 +245,7 @@ describe("ingestao_carregar", () => {
       "economia",
       "saneamento",
       "meio_ambiente",
+      "conectividade",
       "contexto",
     ]);
   });

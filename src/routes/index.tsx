@@ -7,7 +7,17 @@ import {
 } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import * as Tabs from "@radix-ui/react-tabs";
-import { BookOpen, Briefcase, Droplets, HeartPulse, Info, Leaf, MapPin, Users } from "lucide-react";
+import {
+  BookOpen,
+  Briefcase,
+  Droplets,
+  HeartPulse,
+  Info,
+  Leaf,
+  MapPin,
+  Users,
+  Wifi,
+} from "lucide-react";
 import {
   eixos,
   filtrarIndicadores,
@@ -28,13 +38,14 @@ const icones: Record<Eixo, typeof Users> = {
   economia: Briefcase,
   saneamento: Droplets,
   meio_ambiente: Leaf,
+  conectividade: Wifi,
   contexto: MapPin,
 };
 import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados";
 import { metaDaPagina } from "@/lib/site";
 
 const descricao =
-  "Indicadores de saúde, educação, assistência social, economia, saneamento e meio ambiente de Floriano-PI.";
+  "Indicadores de saúde, educação, assistência social, economia, saneamento, meio ambiente e conectividade de Floriano-PI.";
 
 export const Route = createFileRoute("/")({
   // Validação sem zod: este arquivo vai para o navegador e o zod pesaria no pacote.
@@ -82,8 +93,8 @@ function Index() {
           Floriano <span>em Foco</span>
         </h1>
         <p className="page-description">
-          Um olhar sobre a saúde, a educação, a assistência social, a economia, o saneamento e o
-          meio ambiente do município.
+          Um olhar sobre a saúde, a educação, a assistência social, a economia, o saneamento, o meio
+          ambiente e a conectividade do município.
         </p>
         {populacao && (
           <p className="context-strip">

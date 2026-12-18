@@ -29,6 +29,7 @@ describe("situação das fontes", () => {
 
   it("tem rotina para cada fonte implementada no pipeline", () => {
     expect(Object.keys(rotinas).sort()).toEqual([
+      "anatel_acessos",
       "ibge_cempre",
       "ibge_censo_2022",
       "ibge_estimativas_populacao",
