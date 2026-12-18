@@ -64,6 +64,10 @@ export const rotinas: Record<string, { como: string; prazoDias: number }> = {
     como: "manual, quando o INEP divulga um novo Ideb (a cada dois anos)",
     prazoDias: 800,
   },
+  mapbiomas: {
+    como: "manual, quando o MapBiomas publica uma nova coleção (uma vez por ano), com toda a série revista",
+    prazoDias: 400,
+  },
   ips_brasil: {
     como: "manual, quando o IPS Brasil publica uma nova edição (uma vez por ano), com nova leitura do farol",
     prazoDias: 400,

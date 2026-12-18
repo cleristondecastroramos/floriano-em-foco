@@ -42,6 +42,7 @@ describe("situação das fontes", () => {
       "inep_taxas_rendimento",
       "inpe_queimadas",
       "ips_brasil",
+      "mapbiomas",
       "mds_misocial",
       "ms_cnes_estabelecimentos",
       "sinisa",

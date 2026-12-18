@@ -21,6 +21,7 @@
     "ingestao:censo": "node --env-file-if-exists=.env pipeline/executar.ts ibge_censo_2022",
     "ingestao:ips": "node --env-file-if-exists=.env pipeline/executar.ts ips_brasil",
     "ingestao:sinisa": "node --env-file-if-exists=.env pipeline/executar.ts sinisa",
+    "ingestao:mapbiomas": "node --env-file-if-exists=.env pipeline/executar.ts mapbiomas",
     "geo:malha": "node pipeline/geo/gerar-malha.ts",
     "ingestao:token-local": "node pipeline/gerar-token-local.ts"
   },

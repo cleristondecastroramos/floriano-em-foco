@@ -38,7 +38,13 @@ function atributo(atributos: string, nome: string): string | undefined {
 
 export type Pasta = {
   planilhas: string[];
-  lerPlanilha: (nome: string) => Linha[];
+  /**
+   * Lê as linhas de uma planilha. `manter` recebe o XML bruto de cada linha e permite descartar
+   * linhas antes de montar as células (útil em planilhas com centenas de milhares de linhas).
+   */
+  lerPlanilha: (nome: string, manter?: (xmlDaLinha: string, numero: number) => boolean) => Linha[];
+  /** Posição de um texto na tabela de textos compartilhados, ou undefined se não estiver lá. */
+  indiceDoTexto: (texto: string) => number | undefined;
 };
 
 export function abrirXlsx(bytes: Uint8Array): Pasta {
@@ -70,7 +76,10 @@ export function abrirXlsx(bytes: Uint8Array): Pasta {
     ? [...ler("xl/sharedStrings.xml").matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => textoDe(m[1]!))
     : [];
 
-  function lerPlanilha(nome: string): Linha[] {
+  function lerPlanilha(
+    nome: string,
+    manter?: (xmlDaLinha: string, numero: number) => boolean,
+  ): Linha[] {
     const caminho = caminhos.get(nome);
     if (!caminho) throw new Error(`planilha "${nome}" não encontrada`);
     const arquivo = unzipSync(bytes, { filter: (f) => f.name === caminho })[caminho];
@@ -79,6 +88,7 @@ export function abrirXlsx(bytes: Uint8Array): Pasta {
 
     const linhas: Linha[] = [];
     for (const r of xml.matchAll(/<row\b([^>]*)>([\s\S]*?)<\/row>/g)) {
+      if (manter && !manter(r[2]!, Number(atributo(r[1]!, "r")))) continue;
       const celulas: Record<string, string> = {};
       for (const c of r[2]!.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
         const ref = atributo(c[1]!, "r");
@@ -97,5 +107,10 @@ export function abrirXlsx(bytes: Uint8Array): Pasta {
     return linhas;
   }
 
-  return { planilhas: [...caminhos.keys()], lerPlanilha };
+  const indiceDoTexto = (texto: string) => {
+    const i = compartilhadas.indexOf(texto);
+    return i < 0 ? undefined : i;
+  };
+
+  return { planilhas: [...caminhos.keys()], lerPlanilha, indiceDoTexto };
 }
