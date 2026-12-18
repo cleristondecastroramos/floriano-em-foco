@@ -141,6 +141,47 @@ Regras e limitações:
   SIDRA). O site sempre usa o SIDRA para o município e as áreas.
 - Rendimento em reais de 2022, sem correção pela inflação, só de quem tem rendimento.
 
+## IBGE — Economia e trabalho (SIDRA)
+
+Quatro fontes do IBGE, todas lidas pela API de agregados v3 só para Floriano (`N6[2203909]`),
+com o código comum em `pipeline/fontes/sidra.ts`. Indicadores no eixo **`economia`** (aba
+"Economia e trabalho", criada pela migração `20261221120000_eixo_economia.sql`), anuais.
+Licença: dado público do IBGE; as tabelas não indicam licença específica. Carga automática,
+toda segunda-feira (GitHub Actions). Tabelas e códigos conferidos nos metadados em 17/12/2026.
+
+Símbolos do SIDRA: `X` → suprimido; `...` (não disponível) e `..` (não se aplica) **não geram
+linha**, porque o IBGE não publicou o número; outros símbolos (como `-`) → indisponível.
+Valores em reais são correntes, sem correção pela inflação.
+
+| Fonte (código)        | Tabela | Indicador                        | Variável (categoria) | Unidade          | Períodos  |
+| --------------------- | ------ | -------------------------------- | -------------------- | ---------------- | --------- |
+| `ibge_pib_municipios` | 5938   | `ibge_pib`                       | 37 ÷ 1.000           | milhões de reais | 2002–2023 |
+|                       |        | `ibge_vab_agropecuaria`          | 516                  | %                | 2002–2021 |
+|                       |        | `ibge_vab_industria`             | 520                  | %                | 2002–2021 |
+|                       |        | `ibge_vab_servicos`              | 6574                 | %                | 2002–2021 |
+|                       |        | `ibge_vab_administracao_publica` | 528                  | %                | 2002–2021 |
+| `ibge_cempre`         | 9509   | `ibge_cempre_unidades_locais`    | 706                  | unidades locais  | 2022–2024 |
+|                       |        | `ibge_cempre_pessoal_ocupado`    | 707                  | pessoas          | 2022–2024 |
+|                       |        | `ibge_cempre_assalariados`       | 708                  | pessoas          | 2022–2024 |
+|                       |        | `ibge_cempre_salario_medio`      | 1606                 | salários mínimos | 2022–2024 |
+| `ibge_pam`            | 5457   | `ibge_pam_valor_lavouras`        | 215 (782: 0) ÷ 1.000 | milhões de reais | 2002–2025 |
+| `ibge_ppm`            | 74     | `ibge_ppm_valor_producao_animal` | 215 (80: 0) ÷ 1.000  | milhões de reais | 2002–2025 |
+|                       | 3939   | `ibge_ppm_bovinos`               | 105 (79: 2670)       | cabeças          | 2002–2025 |
+|                       |        | `ibge_ppm_caprinos`              | 105 (79: 2681)       | cabeças          | 2002–2025 |
+|                       |        | `ibge_ppm_ovinos`                | 105 (79: 2677)       | cabeças          | 2002–2025 |
+|                       |        | `ibge_ppm_suinos`                | 105 (79: 32794)      | cabeças          | 2002–2025 |
+|                       |        | `ibge_ppm_galinaceos`            | 105 (79: 32796)      | cabeças          | 2002–2025 |
+
+**Setores do PIB.** Para Floriano, a tabela 5938 traz a participação das atividades no valor
+adicionado só até 2021 (2022 e 2023 vêm como `...`).
+
+**CEMPRE.** O IBGE mudou o método do Cadastro Central de Empresas em 2022 (Floriano: 1.856
+unidades locais em 2021 na tabela 1685 e 3.045 em 2022 na tabela 9509). Por decisão do projeto, a
+série antiga não é publicada: as duas não se comparam.
+
+**PAM e PPM.** As tabelas começam em 1974, com moedas anteriores ao real até 1993; usamos de
+2002 em diante, como o PIB.
+
 ## IBGE — Estimativas da população residente
 
 | Campo         | Valor                                                        |
