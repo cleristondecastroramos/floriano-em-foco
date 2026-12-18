@@ -1,9 +1,11 @@
+import { citacaoDoValor } from "@/lib/mapbiomas";
 import type { IndicadorRecente, ValorSerie } from "@/types/banco";
 
 /**
  * CSV da série de um indicador, no formato que o Excel e o LibreOffice em português abrem
  * direto: separador ";", vírgula decimal, UTF-8 com BOM e linhas terminadas em CRLF.
  * Valores suprimidos ou indisponíveis ficam com a coluna "valor" vazia, nunca zero.
+ * A coluna "citacao" traz a citação exigida pela fonte, quando ela exige (ex.: MapBiomas).
  */
 export const cabecalhoCsv = [
   "indicador",
@@ -17,6 +19,7 @@ export const cabecalhoCsv = [
   "fonte",
   "orgao",
   "atualizado_em",
+  "citacao",
 ] as const;
 
 function campo(texto: string): string {
@@ -44,6 +47,7 @@ export function gerarCsv(indicador: IndicadorRecente, serie: ValorSerie[]): stri
       campo(indicador.fonte_nome),
       campo(indicador.fonte_orgao),
       v.atualizado_em,
+      campo(citacaoDoValor(indicador.fonte_codigo, v.observacao) ?? ""),
     ].join(";"),
   );
   return `\uFEFF${[cabecalhoCsv.join(";"), ...linhas].join("\r\n")}\r\n`;

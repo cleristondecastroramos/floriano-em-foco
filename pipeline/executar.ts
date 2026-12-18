@@ -20,6 +20,7 @@ import * as ibgeCenso2022 from "./fontes/ibge-censo-2022.ts";
 import * as ibgePopulacao from "./fontes/ibge-populacao.ts";
 import * as inpeQueimadas from "./fontes/inpe-queimadas.ts";
 import * as ipsBrasil from "./fontes/ips-brasil.ts";
+import * as mapbiomas from "./fontes/mapbiomas.ts";
 import * as inepIdeb from "./fontes/inep-ideb.ts";
 import * as inepRendimento from "./fontes/inep-rendimento.ts";
 import * as inepSinopse from "./fontes/inep-sinopse.ts";
@@ -43,6 +44,8 @@ export type ModuloFonte = {
    * Com bloqueio, o modo seco funciona, mas a carga é recusada sem contato com o banco.
    */
   BLOQUEIO?: string | null;
+  /** Fonte de carga manual (lê arquivos baixados): só roda quando pedida pelo nome. */
+  SOB_PEDIDO?: boolean;
 };
 
 export const fontes: readonly ModuloFonte[] = [
@@ -64,6 +67,7 @@ export const fontes: readonly ModuloFonte[] = [
   tseEleicoes,
   fndeSiope,
   ipsBrasil,
+  mapbiomas,
 ];
 
 export type Resultado =
@@ -135,10 +139,11 @@ async function principal(argv: string[]): Promise<number> {
     console.error(`disponíveis: ${fontes.map((f) => f.CODIGO_FONTE).join(", ")}`);
     return 2;
   }
-  // Sem nomes, roda todas as fontes liberadas; uma fonte bloqueada só roda se for pedida.
+  // Sem nomes, roda todas as fontes liberadas; uma fonte bloqueada ou de carga manual só roda
+  // se for pedida.
   const selecionadas = nomes.length
     ? fontes.filter((f) => nomes.includes(f.CODIGO_FONTE))
-    : fontes.filter((f) => !f.BLOQUEIO || seco);
+    : fontes.filter((f) => !f.SOB_PEDIDO && (!f.BLOQUEIO || seco));
   const config = seco ? undefined : lerConfigIngestao();
   const resultados = await executar(selecionadas, { seco, config });
   for (const r of resultados) (r.ok ? console.log : console.error)(resumir(r));

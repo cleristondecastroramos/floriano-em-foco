@@ -676,10 +676,13 @@ main:focus-visible {
   color: var(--cor-tinta-2);
 }
 .selo-limitacao {
+  align-items: flex-start;
+  max-width: 70ch;
   border-color: var(--cor-destaque);
   color: var(--cor-destaque);
 }
 .selo-limitacao svg {
+  margin-top: 0.2em;
   color: var(--cor-destaque);
 }
 .selo-suprimido,

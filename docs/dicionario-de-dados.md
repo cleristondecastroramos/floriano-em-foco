@@ -558,6 +558,61 @@ também interrompem.
 Eixo **`meio_ambiente`** (aba "Meio ambiente", migração `20261223120000_eixo_meio_ambiente.sql`).
 A `observacao` de cada valor diz de qual arquivo veio a contagem.
 
+## MapBiomas — cobertura e uso da terra e perda de vegetação nativa (meio ambiente)
+
+| Campo         | Valor                                                                                    |
+| ------------- | ---------------------------------------------------------------------------------------- |
+| Código        | `mapbiomas` (`pipeline/fontes/mapbiomas.ts`; textos e citação em `src/lib/mapbiomas.ts`) |
+| Órgão         | Projeto MapBiomas                                                                        |
+| Endereço      | `brasil.mapbiomas.org/downloads/estatisticas/` (tabelas municipais em `.xlsx`)           |
+| Periodicidade | uma coleção por ano; **cada coleção revê toda a série**                                  |
+| Território    | só Floriano (`geocode` 2203909), somando as linhas da Caatinga e do Cerrado              |
+| Licença       | **CC BY 4.0**, uso mediante referência, com a citação exigida (coleção e data de acesso) |
+| Execução      | manual, no computador, uma vez por coleção: `npm run ingestao:mapbiomas` (ver ingestão)  |
+
+**Arquivos (Coleção 11, 1985–2025).** Cobertura: `MAPBIOMAS_BRAZIL-COL.11-BIOME_STATE_MUNICIPALITY.xlsx`
+(dentro de um `.zip` no Google Drive), aba `COVERAGE_11`, uma linha por bioma, município e
+classe, com hectares por ano (`y1985` a `y2025`). Perda:
+`MAPBIOMAS-BRAZIL-DEFORESTATION-ANNUAL-MUNICIPALITY-COLLECTION_11.xlsx`, aba
+`ANNUAL_DEFORESTATION`, com `TRANSITION_CLASS_ID` 4 (perda de vegetação primária) e 6 (de
+secundária) e hectares de `y1987` a `y2025`. A carga só monta as linhas que citam o código de
+Floriano (a planilha de cobertura tem cerca de 170 MB de XML).
+
+| Indicador                          | Classes da legenda (Coleção 11)                                       | Unidade | Anos      |
+| ---------------------------------- | --------------------------------------------------------------------- | ------- | --------- |
+| `mapbiomas_vegetacao_nativa`       | 3 + 4 + 12 (formações florestal, savânica e campestre)                | ha      | 1985–2025 |
+| `mapbiomas_perda_vegetacao_nativa` | transições 4 + 6 da tabela de perda                                   | ha      | 1987–2025 |
+| `mapbiomas_formacao_florestal`     | 3                                                                     | ha      | 1985–2025 |
+| `mapbiomas_formacao_savanica`      | 4                                                                     | ha      | 1985–2025 |
+| `mapbiomas_formacao_campestre`     | 12                                                                    | ha      | 1985–2025 |
+| `mapbiomas_pastagem`               | 15                                                                    | ha      | 1985–2025 |
+| `mapbiomas_agricultura`            | 18 e todas as subclasses (19, 20, 35, 36, 39, 40, 41, 46, 47, 48, 62) | ha      | 1985–2025 |
+| `mapbiomas_mosaico_de_usos`        | 21 (categoria própria, sem somar a pasto ou agricultura)              | ha      | 1985–2025 |
+| `mapbiomas_area_urbanizada`        | 24                                                                    | ha      | 1985–2025 |
+| `mapbiomas_rio_lago`               | 33                                                                    | ha      | 1985–2025 |
+
+**Decisões do mantenedor (18/12/2026).** Nomes oficiais da legenda ("Formação florestal", não
+"Floresta"), agrupados em "Vegetação nativa" com as formações savânica e campestre; campo
+alagado (11) e afloramento rochoso (29) ficam fora do grupo. O mosaico de usos é categoria
+própria, com a descrição oficial da legenda (Caatinga e Cerrado) no selo de limitação. A perda
+conta só as transições de classes nativas para usos antrópicos no mapa de cobertura, como faz a
+tabela oficial de perda (o agrupamento "Native Vegetation" do MapBiomas inclui o campo alagado);
+primária e secundária são somadas. **Fase futura possível:** separar a perda de vegetação
+primária e secundária e mostrar a vegetação secundária, que é outro produto, com outro período.
+
+**Último ano.** A perda de 2025 segue o apêndice oficial "Native Vegetation Loss and Secondary
+Vegetation – Appendix", Coleção 11, versão 1 (outubro de 2026), seção 2.2.6: a regra usa três
+anos anteriores de vegetação, mas não tem o ano seguinte para confirmar o uso antrópico, e os
+eventos perto do fim da série "may be revised when additional annual observations become
+available". Para a cobertura, a nota metodológica geral não traz explicação própria; o aviso diz
+só que o último ano pode ser revisto em coleções futuras.
+
+**Uma coleção por vez.** A `observacao` de cada valor registra a coleção e a data de acesso
+(`Coleção 11 do MapBiomas, acesso em 18/12/2026.`); a página do indicador e a coluna `citacao`
+do CSV montam a partir dela a citação exigida. A carga recusa coleção fora de `COLECOES`, perda
+de outra coleção que a da cobertura, classe fora da legenda e área total que muda entre os anos.
+Cada carga regrava a série inteira, então valores de coleções diferentes nunca convivem.
+
 ## Ministério das Cidades — SINISA (saneamento)
 
 | Campo         | Valor                                                                                        |

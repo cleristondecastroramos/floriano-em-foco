@@ -50,6 +50,19 @@ describe("CSV", () => {
     expect(linhas[1]).toContain(";'=Fonte;");
   });
 
+  it("deixa a citação vazia quando a fonte não exige", () => {
+    expect(linhas[1]?.endsWith(";2026-12-17T00:00:00Z;")).toBe(true);
+  });
+
+  it("traz em cada linha a citação do MapBiomas, com coleção e data de acesso", () => {
+    const doMapbiomas = gerarCsv({ ...indicador, fonte_codigo: "mapbiomas" }, [
+      linha("2025-01-01", 1, "ok", "Coleção 11 do MapBiomas, acesso em 18/12/2026."),
+    ]);
+    expect(doMapbiomas).toContain(
+      ";Projeto MapBiomas – Coleção 11 da Série Anual de Mapas de Cobertura e Uso da Terra do Brasil, acessado em 18/12/2026 através do link: https://brasil.mapbiomas.org/downloads/estatisticas/\r\n",
+    );
+  });
+
   it("nomeia o arquivo pelo indicador", () => {
     expect(nomeDoArquivoCsv("mds_cras")).toBe("floriano-mds-cras.csv");
   });

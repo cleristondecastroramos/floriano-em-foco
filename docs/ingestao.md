@@ -59,6 +59,7 @@ npm run ingestao:cnes              # rotina mensal: só o CNES (não baixa a Sin
 npm run ingestao:censo             # Censo 2022 por bairro e por área (só quando o IBGE revisar)
 npm run ingestao:ips               # IPS Brasil (a cada edição nova; ver abaixo)
 npm run ingestao:sinisa            # SINISA: água, esgoto e resíduos (uma vez por ano)
+npm run ingestao:mapbiomas         # MapBiomas: a cada coleção nova (ver abaixo)
 ```
 
 O **Censo 2022** (`ibge_censo_2022`) também roda só no computador, sob demanda: os arquivos
@@ -68,6 +69,30 @@ Quando o IBGE publicar um arquivo revisado (o nome traz a data, ex.: `..._BR_202
 troque o endereço em `ARQUIVOS` (`pipeline/fontes/ibge-censo-2022.ts`), confira com
 `npm run ingestao -- --seco ibge_censo_2022`, atualize a fixture e a tabela de revisões do
 dicionário de dados e abra um PR.
+
+### MapBiomas
+
+A fonte `mapbiomas` lê arquivos baixados à mão (o de cobertura fica no Google Drive) e só roda
+quando pedida pelo nome. A cada coleção nova, uma vez por ano:
+
+1. Na página de estatísticas (`https://brasil.mapbiomas.org/downloads/estatisticas/`), baixe a
+   tabela municipal de cobertura e uso da terra (`.zip` ou `.xlsx`) e a de perda de vegetação
+   nativa (desmatamento anual por município, `.xlsx`), da mesma coleção.
+2. Leia a nota metodológica e o apêndice de perda da coleção nova; confira os anos, as classes
+   da legenda e o aviso do último ano. Inclua a coleção em `COLECOES` e, se mudarem, as classes em
+   `CLASSES_DA_LEGENDA` e os textos em `src/lib/mapbiomas.ts`.
+3. Confira e grave (a data de acesso é a do download; sem `MAPBIOMAS_ACESSO`, vale a data de
+   modificação do arquivo de cobertura):
+
+```powershell
+$env:MAPBIOMAS_COBERTURA = "C:\caminho\cobertura.zip"; $env:MAPBIOMAS_PERDA = "C:\caminho\perda.xlsx"; $env:MAPBIOMAS_ACESSO = "2026-12-18"
+npm run ingestao -- --seco mapbiomas
+npm run ingestao:mapbiomas
+Remove-Item Env:MAPBIOMAS_COBERTURA, Env:MAPBIOMAS_PERDA, Env:MAPBIOMAS_ACESSO
+```
+
+A carga regrava toda a série com a coleção nova. Atualize a fixture
+(`pipeline/test/fixtures/mapbiomas.json`) e o dicionário de dados.
 
 ### IPS Brasil
 
@@ -153,4 +178,5 @@ no editor SQL.
 | CNES — leitos (`/assistencia-a-saude/cnes-leitos`) | descartada: a série para Floriano termina em 2014 e traz um único estabelecimento        |
 | INEP — Ideb (rede pública, por etapa)              | implementada, 2005 a 2025; roda no computador do mantenedor (cerca de 45 MB)             |
 | INEP — Taxas de rendimento (aprovação e abandono)  | implementada para 2019 a 2025; roda no computador do mantenedor (cerca de 30 MB por ano) |
+| MapBiomas — cobertura e perda de vegetação nativa  | implementada, Coleção 11 (1985–2025); carga manual a cada coleção                        |
 | MDS — CadÚnico, Bolsa Família, CRAS e CREAS        | implementada pelo serviço MI Social, sem documentação oficial dos campos (uso aprovado)  |
