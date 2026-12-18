@@ -44,6 +44,7 @@ O **Lovable Cloud** continua apenas como backend (banco Postgres/Supabase). Leia
 | Rotina mensal do CNES | `npm run ingestao:cnes` (no computador)       |
 | Censo 2022 (bairros)  | `npm run ingestao:censo` (no computador)      |
 | SINISA (saneamento)   | `npm run ingestao:sinisa` (no computador)     |
+| MapBiomas (coleção)   | `npm run ingestao:mapbiomas` (no computador)  |
 | IPS Brasil (edições)  | `npm run ingestao:ips` (no computador)        |
 | Malha do mapa (IBGE)  | `npm run geo:malha` (grava em `public/geo/`)  |
 
@@ -76,6 +77,7 @@ src/
     glossario.ts              termos do glossário, em ordem alfabética
     mapa.ts                   mapa de fundo (blocos, atribuição, origem do CSP), divisões, tabela
     situacao.ts               rotina de atualização e prazo de cada fonte (página /situacao)
+    mapbiomas.ts              citação, avisos e selos do MapBiomas (compartilhado com o pipeline)
     site.ts, seguranca.ts, acessos.ts  metadados, cabeçalhos de segurança, GoatCounter
     error-capture.ts, error-page.ts  captura de erros do SSR e página de erro de último recurso
   types/banco.ts          tipos e esquemas zod das views do banco (mantidos à mão)
@@ -158,6 +160,9 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
   sempre o aviso de comparabilidade e a explicação do grupo de 50 municípios. O IPS não entra
   nos cartões da home (`listarIndicadores` exclui a fonte). A coluna `valores.farol` só existe
   depois da migração `20261227120000_farol_de_desempenho`: só `obterIps` a lê.
+- **MapBiomas (CC BY 4.0):** uma coleção por vez, registrada na `observacao` de cada valor com a
+  data de acesso; a citação exigida aparece na página do indicador e na coluna `citacao` do CSV.
+  Nomes de classe da legenda oficial; avisos de último ano só com o que a nota metodológica afirma.
 - Consultas de cartões e séries **sempre filtram pelo território** (`CODIGO_IBGE_FLORIANO`):
   as views têm uma linha por território, inclusive bairros e área urbana/rural.
 - Arquivos com fim de linha LF (`.gitattributes`).

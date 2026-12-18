@@ -12,7 +12,7 @@ vez em que aparecem.
 | Banco de dados      | números, fontes e registro das cargas                                                                                                                        | Lovable Cloud (Postgres/Supabase)                   |
 | Código              | site, ingestão, testes e documentação                                                                                                                        | GitHub, `cleristondecastroramos/floriano-em-foco`   |
 | Ingestão automática | IBGE (população e economia), MDS, Tesouro (Siconfi), INPE (queimadas), Anatel (acessos), TSE (eleições) e FNDE (SIOPE), toda segunda-feira às 6h de Brasília | GitHub Actions, workflow "Ingestão de dados"        |
-| Ingestão manual     | CNES (mensal) e INEP (anual)                                                                                                                                 | computador do mantenedor (`npm run ingestao:cnes`)  |
+| Ingestão manual     | CNES (mensal), INEP (anual) e MapBiomas (a cada coleção)                                                                                                     | computador do mantenedor (`npm run ingestao:cnes`)  |
 | Medição de acessos  | quantas vezes cada página foi vista, sem cookies                                                                                                             | GoatCounter, `cleriston.goatcounter.com`            |
 
 "Carga" é uma execução da ingestão para uma fonte: baixa os números oficiais, confere e grava.
