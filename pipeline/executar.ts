@@ -29,6 +29,7 @@ import * as ibgePpm from "./fontes/ibge-ppm.ts";
 import * as mdsMisocial from "./fontes/mds-misocial.ts";
 import * as sinisa from "./fontes/sinisa.ts";
 import * as tesouroSiconfi from "./fontes/tesouro-siconfi.ts";
+import * as tseEleicoes from "./fontes/tse-eleicoes.ts";
 
 export type ModuloFonte = {
   CODIGO_FONTE: string;
@@ -53,6 +54,7 @@ export const fontes: readonly ModuloFonte[] = [
   sinisa,
   inpeQueimadas,
   anatelAcessos,
+  tseEleicoes,
 ];
 
 export type Resultado =

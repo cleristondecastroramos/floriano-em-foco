@@ -365,6 +365,36 @@ diante; os anexos completos de saúde (12) e educação (8) não estão no Sicon
 Exercício ainda não entregue vem vazio da API e não gera valor. Conta ausente ou repetida num
 exercício entregue interrompe a carga.
 
+## TSE — eleitores aptos e abstenção (participação)
+
+| Campo         | Valor                                                                                                                                           |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Código        | `tse_eleicoes` (`pipeline/fontes/tse-eleicoes.ts`)                                                                                              |
+| Órgão         | Tribunal Superior Eleitoral (TSE)                                                                                                               |
+| Endereço      | `cdn.tse.jus.br/estatistica/sead/odsele/detalhe_votacao_munzona/detalhe_votacao_munzona_<ANO>.zip` ("Detalhe da apuração por município e zona") |
+| Periodicidade | a cada eleição (anos pares); 1º turno                                                                                                           |
+| Território    | só Floriano (código TSE `10774`; código IBGE `2203909`)                                                                                         |
+| Licença       | **Creative Commons Atribuição** (Portal de Dados Abertos do TSE)                                                                                |
+| Execução      | automática, toda segunda-feira (GitHub Actions); lê cerca de 25 KB por eleição                                                                  |
+
+**Leitura.** De cada zip lemos só `detalhe_votacao_munzona_<ANO>_PI.csv` (Latin 1, `;`, texto
+entre aspas; ver o `leiame.pdf` do próprio zip), por pedidos de faixa (`pipeline/zip-remoto.ts`).
+Ficam as linhas de Floriano com eleição ordinária (`CD_TIPO_ELEICAO` = 2), 1º turno, sem voto em
+trânsito e do cargo de referência: prefeito (`CD_CARGO` 11) nas eleições municipais e governador
+(`CD_CARGO` 3) nas gerais. As zonas eleitorais (9 e, em vários anos, 61) são somadas.
+
+**Conferência.** Em cada zona, comparecimento + abstenções tem de ser igual aos aptos. Valores
+`-1` (`#NULO`) ou `-3` (`#NE`), zona repetida ou código de município com outro nome param a carga.
+Só a eleição do ano corrente pode faltar (ainda não aconteceu ou não foi publicada).
+
+| Indicador             | Cálculo (1º turno)                                 | Unidade   | Anos               |
+| --------------------- | -------------------------------------------------- | --------- | ------------------ |
+| `tse_eleitores_aptos` | soma de `QT_APTOS` das zonas                       | eleitores | 1994–2026 (bienal) |
+| `tse_abstencao`       | soma de `QT_ABSTENCOES` ÷ soma de `QT_APTOS` × 100 | %         | 1994–2026 (bienal) |
+
+Eixo **`participacao`** (aba "Participação", migração `20261225120000_eixo_participacao.sql`).
+Nada sobre candidatos ou partidos é lido nem gravado.
+
 ## Anatel — acessos de internet fixa e celular (conectividade)
 
 | Campo         | Valor                                                                                                                       |
