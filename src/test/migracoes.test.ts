@@ -246,6 +246,7 @@ describe("ingestao_carregar", () => {
       "saneamento",
       "meio_ambiente",
       "conectividade",
+      "participacao",
       "contexto",
     ]);
   });
