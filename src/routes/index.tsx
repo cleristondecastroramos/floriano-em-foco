@@ -7,19 +7,7 @@ import {
 } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import * as Tabs from "@radix-ui/react-tabs";
-import {
-  BookOpen,
-  Briefcase,
-  Compass,
-  Droplets,
-  HeartPulse,
-  Info,
-  Leaf,
-  MapPin,
-  Users,
-  Vote,
-  Wifi,
-} from "lucide-react";
+import { Compass, Info } from "lucide-react";
 import {
   eixos,
   filtrarIndicadores,
@@ -28,25 +16,14 @@ import {
   indicadoresQueryOptions,
   nomeDoEixo,
   normalizarEixo,
-  type Eixo,
   temDadosDeExemplo,
 } from "@/lib/indicadores";
 import { CartaoIndicador } from "@/components/cartao-indicador";
+import { ICONES_DOS_EIXOS, estiloDoEixo } from "@/lib/temas";
 import { IPS_PUBLICADO } from "@/lib/ips";
 
-const icones: Record<Eixo, typeof Users> = {
-  saude: HeartPulse,
-  educacao: BookOpen,
-  assistencia_social: Users,
-  economia: Briefcase,
-  saneamento: Droplets,
-  meio_ambiente: Leaf,
-  conectividade: Wifi,
-  participacao: Vote,
-  contexto: MapPin,
-};
 import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados";
-import { metaDaPagina } from "@/lib/site";
+import { NOME_DO_SITE, metaDaPagina } from "@/lib/site";
 
 const descricao =
   "Indicadores de saúde, educação, assistência social, economia, saneamento, meio ambiente, conectividade e participação eleitoral de Floriano-PI.";
@@ -56,7 +33,7 @@ export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { eixo?: string } =>
     typeof search["eixo"] === "string" ? { eixo: search["eixo"] } : {},
   loader: ({ context }) => context.queryClient.ensureQueryData(indicadoresQueryOptions()),
-  head: () => metaDaPagina({ titulo: "Floriano em Foco", descricao, caminho: "/" }),
+  head: () => metaDaPagina({ titulo: NOME_DO_SITE, descricao, caminho: "/" }),
   pendingComponent: () => (
     <main id="conteudo" tabIndex={-1}>
       <EstadoCarregando mensagem="Carregando indicadores…" />
@@ -92,10 +69,8 @@ function Index() {
   return (
     <main id="conteudo" tabIndex={-1} className="dashboard" aria-busy={!hydrated}>
       <header className="page-header">
-        <p className="eyebrow">DADOS PÚBLICOS · FLORIANO, PI</p>
-        <h1>
-          Floriano <span>em Foco</span>
-        </h1>
+        <p className="eyebrow">Floriano, Piauí</p>
+        <h1>Os números públicos de Floriano, com fonte e data</h1>
         <p className="page-description">
           Um olhar sobre a saúde, a educação, a assistência social, a economia, o saneamento, o meio
           ambiente, a conectividade e a participação eleitoral do município.
@@ -134,9 +109,14 @@ function Index() {
       >
         <Tabs.List className="axis-tabs" aria-label="Eixos dos indicadores">
           {eixos.map((item) => {
-            const Icon = icones[item.id];
+            const Icon = ICONES_DOS_EIXOS[item.id];
             return (
-              <Tabs.Trigger className="axis-tab" key={item.id} value={item.id}>
+              <Tabs.Trigger
+                className="axis-tab"
+                key={item.id}
+                value={item.id}
+                style={estiloDoEixo(item.id)}
+              >
                 <Icon size={18} aria-hidden="true" />
                 <span>{item.nome}</span>
               </Tabs.Trigger>

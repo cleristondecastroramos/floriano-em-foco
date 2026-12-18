@@ -11,9 +11,14 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
 
+import { buttonVariants } from "@/components/ui/button";
+
 import appCss from "../styles.css?url";
 import { carregarGoatCounter, contarPagina, deveMedir } from "@/lib/acessos";
 import { EstadoErro } from "@/components/estados";
+import { Cabecalho } from "@/components/cabecalho";
+import { Rodape } from "@/components/rodape";
+import { COR_DO_TEMA_DO_NAVEGADOR, NOME_DO_SITE } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -23,16 +28,11 @@ function NotFoundComponent() {
       className="flex min-h-[60vh] items-center justify-center bg-background px-4"
     >
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          A página que você procura não existe ou foi movida.
-        </p>
+        <p className="eyebrow">Erro 404</p>
+        <h1 className="page-title">Página não encontrada</h1>
+        <p className="page-description">A página que você procura não existe ou foi movida.</p>
         <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-          >
+          <Link to="/" className={buttonVariants()}>
             Voltar ao início
           </Link>
         </div>
@@ -66,9 +66,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Floriano em Foco" },
-      { name: "description", content: "Indicadores públicos de Floriano-PI." },
-      { name: "theme-color", content: "#2f5d4f" },
+      { title: NOME_DO_SITE },
+      { name: "description", content: "Dados públicos de Floriano (PI), com fonte e data." },
+      { name: "theme-color", content: COR_DO_TEMA_DO_NAVEGADOR },
     ],
     links: [
       {
@@ -129,45 +129,9 @@ function RootComponent() {
       <a href="#conteudo" className="skip-link">
         Pular para o conteúdo
       </a>
-      <header className="site-header">
-        <div className="site-header-inner">
-          <Link to="/" className="brand">
-            Floriano <span>em Foco</span>
-          </Link>
-          <nav aria-label="Principal">
-            <ul className="site-nav">
-              <li>
-                <Link to="/" activeOptions={{ exact: true, includeSearch: false }}>
-                  Indicadores
-                </Link>
-              </li>
-              <li>
-                <Link to="/mapa" activeOptions={{ includeSearch: false }}>
-                  Mapa
-                </Link>
-              </li>
-              <li>
-                <Link to="/fontes">Sobre os dados</Link>
-              </li>
-              <li>
-                <Link to="/glossario">Glossário</Link>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </header>
+      <Cabecalho />
       <Outlet />
-      <footer className="site-footer">
-        <p>
-          Projeto de extensão da UFPI (CST em Gestão de Dados, Polo de Floriano). Números de fontes
-          oficiais e públicas, sem dados pessoais.
-        </p>
-        <p>
-          <Link to="/fontes">Sobre os dados</Link> · <Link to="/situacao">Situação dos dados</Link>{" "}
-          · <Link to="/metodologia">Metodologia</Link> · <Link to="/glossario">Glossário</Link> ·{" "}
-          <Link to="/privacidade">Privacidade</Link>
-        </p>
-      </footer>
+      <Rodape />
     </>
   );
 }

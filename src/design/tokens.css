@@ -1,0 +1,124 @@
+/*
+ * Tokens do sistema de design: o ÚNICO arquivo do site com valores de cor, fonte, tamanho,
+ * espaço, borda e movimento. Todo o resto (styles.css, componentes) usa var(--…).
+ * Direção visual: proposta A, "Caderno de dados" (docs/design/direcao-visual.md).
+ *
+ * Regras, conferidas por src/test/tokens.test.ts:
+ * - cores em hexadecimal de seis dígitos;
+ * - texto com contraste de pelo menos 4,5:1 sobre os fundos em que aparece;
+ * - cores de tema e elementos gráficos com pelo menos 3:1;
+ * - nenhum outro arquivo de estilo ou componente define cor (exceções no teste).
+ */
+
+:root {
+  /* ---------- Cores de base ---------- */
+  --cor-papel: #fbf9f4; /* fundo da página */
+  --cor-papel-2: #f3f0e8; /* faixas e superfícies discretas */
+  --cor-branco: #ffffff; /* campos, cartões e tabelas */
+  --cor-tinta: #1d1f1e; /* texto principal */
+  --cor-tinta-2: #5c5a54; /* texto secundário */
+  --cor-regua: #cfc9bc; /* linhas decorativas (nunca a única borda de um controle) */
+  --cor-principal: #0b4f6c; /* azul-petróleo: links, botões, linha do gráfico */
+  --cor-principal-escuro: #083a50; /* hover do botão principal */
+  --cor-principal-claro: #e3edf1; /* fundo de item ativo */
+  --cor-sobre-principal: #ffffff;
+  --cor-destaque: #a4471a; /* terracota: limitações, sobretítulos, marcações */
+  --cor-destaque-claro: #f2e3d9; /* linha destacada em tabela */
+
+  /* ---------- Situação (sempre acompanhada de texto e ícone) ---------- */
+  --cor-sucesso: #2d6a3a;
+  --cor-sucesso-fundo: #e3f0e3;
+  --cor-alerta: #7a5600;
+  --cor-alerta-fundo: #f7edcf;
+  --cor-erro: #a12a1e;
+  --cor-erro-fundo: #f7e1dd;
+
+  /* ---------- Rodapé (fundo escuro) ---------- */
+  --cor-rodape-fundo: #1d1f1e;
+  --cor-rodape-texto: #e9e6df;
+  --cor-rodape-secundario: #bdb8ad;
+  --cor-rodape-link: #ffffff;
+
+  /* ---------- Cores dos nove temas (validadas na Fase 0, sempre com nome e ícone) ---------- */
+  --eixo-saude: #b03124;
+  --eixo-educacao: #336bc9;
+  --eixo-assistencia_social: #ba4671;
+  --eixo-economia: #a87828;
+  --eixo-saneamento: #358ead;
+  --eixo-meio_ambiente: #26803d;
+  --eixo-conectividade: #4f26a7;
+  --eixo-participacao: #8b3691;
+  --eixo-contexto: #45433d;
+
+  /* ---------- Tipografia ---------- */
+  --fonte-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+  --fonte-sans: "Public Sans Variable", "Segoe UI", Arial, sans-serif;
+  /* Escala 1,25 a partir de 16 px. */
+  --texto-xs: 0.8125rem; /* 13 px: notas e metadados */
+  --texto-sm: 0.875rem; /* 14 px: tabelas, selos */
+  --texto-base: 1rem; /* 16 px: corpo */
+  --texto-lg: 1.25rem; /* 20 px: abertura */
+  --texto-xl: 1.5625rem; /* 25 px: título de seção no celular */
+  --texto-2xl: 1.9375rem; /* 31 px: título de seção */
+  --texto-3xl: 2.4375rem; /* 39 px: título de página no celular, números grandes */
+  --texto-4xl: 3.0625rem; /* 49 px: título de página */
+  --altura-linha: 1.55;
+  --altura-linha-titulo: 1.15;
+  --espacamento-caixa-alta: 0.1em;
+
+  /* ---------- Espaço e medidas ---------- */
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 0.75rem;
+  --espaco-4: 1rem;
+  --espaco-5: 1.5rem;
+  --espaco-6: 2rem;
+  --espaco-7: 3rem;
+  --espaco-8: 4rem;
+  --largura-conteudo: 70rem; /* 1120 px */
+  --largura-texto: 46rem; /* cerca de 75 caracteres */
+  --margem-lateral: 1.25rem;
+  --alvo-minimo: 44px; /* alvo de toque (WCAG 2.2 pede 24 px; o projeto usa 44) */
+  --raio: 2px; /* cantos quase retos, de caderno */
+  --raio-pilula: 999px;
+  --borda: 1px;
+  --borda-forte: 3px;
+
+  /* ---------- Foco ---------- */
+  --foco-cor: #0b4f6c;
+  --foco-cor-sobre-escuro: #ffffff;
+  --foco-largura: 3px;
+  --foco-afastamento: 2px;
+
+  /* ---------- Movimento (zerado com prefers-reduced-motion) ---------- */
+  --duracao-curta: 120ms;
+  --curva: ease-out;
+
+  /* ---------- Nomes usados pelo shadcn/ui e pelas classes do Tailwind ---------- */
+  --radius: var(--raio);
+  --background: var(--cor-papel);
+  --foreground: var(--cor-tinta);
+  --card: var(--cor-branco);
+  --card-foreground: var(--cor-tinta);
+  --popover: var(--cor-branco);
+  --popover-foreground: var(--cor-tinta);
+  --primary: var(--cor-principal);
+  --primary-foreground: var(--cor-sobre-principal);
+  --secondary: var(--cor-papel-2);
+  --secondary-foreground: var(--cor-tinta);
+  --muted: var(--cor-papel-2);
+  --muted-foreground: var(--cor-tinta-2);
+  --accent: var(--cor-principal-claro);
+  --accent-foreground: var(--cor-principal);
+  --destructive: var(--cor-erro);
+  --destructive-foreground: var(--cor-branco);
+  --border: var(--cor-regua);
+  --input: var(--cor-tinta);
+  --ring: var(--foco-cor);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracao-curta: 0ms;
+  }
+}

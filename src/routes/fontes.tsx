@@ -5,10 +5,10 @@ import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados"
 import { CODIGO_GOATCOUNTER } from "@/lib/acessos";
 import { fontesQueryOptions, formatarData } from "@/lib/indicadores";
 import { malha } from "@/lib/mapa";
-import { metaDaPagina } from "@/lib/site";
+import { CONTATO, metaDaPagina } from "@/lib/site";
 
 const descricao =
-  "De onde vêm os números do Floriano em Foco, com que frequência são atualizados e sob qual licença.";
+  "De onde vêm os números do Dados Públicos Floriano/PI, com que frequência são atualizados e sob qual licença.";
 
 export const Route = createFileRoute("/fontes")({
   loader: ({ context }) => context.queryClient.ensureQueryData(fontesQueryOptions()),
@@ -42,7 +42,7 @@ function SobreOsDados() {
   return (
     <main id="conteudo" tabIndex={-1} className="page">
       <header className="page-header">
-        <p className="eyebrow">FLORIANO EM FOCO</p>
+        <p className="eyebrow">Dados Públicos Floriano/PI</p>
         <h1 className="page-title">Sobre os dados</h1>
         <p className="page-description">{descricao}</p>
       </header>
@@ -201,6 +201,17 @@ function SobreOsDados() {
             </dl>
           </article>
         </div>
+      </section>
+
+      <section className="reading" aria-labelledby="projeto">
+        <h2 id="projeto">O projeto</h2>
+        <p>
+          Projeto de extensão da Universidade Federal do Piauí (UFPI), Curso Superior de Tecnologia
+          em Gestão de Dados, Polo de Floriano. Contato: {CONTATO}.
+        </p>
+        <p className="nota-historica">
+          Nota histórica: o projeto de extensão começou com o nome Floriano em Foco.
+        </p>
       </section>
     </main>
   );
