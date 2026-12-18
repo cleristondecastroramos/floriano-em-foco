@@ -1,9 +1,9 @@
-import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Menu, Search, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { Marca } from "@/components/marca";
-import { ICONES_DOS_EIXOS, estiloDoEixo } from "@/lib/temas";
+import { ICONES_DOS_EIXOS, eixoDoSlug, estiloDoEixo, slugDoEixo } from "@/lib/temas";
 import { eixos, type Eixo } from "@/lib/indicadores";
 import { IPS_PUBLICADO } from "@/lib/ips";
 
@@ -17,11 +17,34 @@ export function Cabecalho() {
   const idMenu = useId();
   const botao = useRef<HTMLButtonElement>(null);
   const local = useRouterState({ select: (s) => s.location });
-  // Tema marcado como atual só na página do tema (/?eixo=); a página inicial não marca nenhum.
-  const eixoAtual = local.pathname === "/" ? (local.search as { eixo?: string }).eixo : undefined;
+  // Tema marcado como atual só na página do tema (/temas/…); as outras páginas não marcam nenhum.
+  const eixoAtual = local.pathname.startsWith("/temas/")
+    ? eixoDoSlug(local.pathname.slice("/temas/".length))
+    : undefined;
 
   // Ao trocar de página, o menu fecha.
   useEffect(() => setAberto(false), [local.href]);
+
+  // Atalho Ctrl+K (⌘K no Mac): leva à busca. Na página inicial, ao campo de busca dela; nas
+  // outras, ao campo do cabeçalho (abrindo o menu no celular). Tem tecla modificadora, então
+  // não dispara ao digitar texto (WCAG 2.1.4).
+  const naInicio = local.pathname === "/";
+  useEffect(() => {
+    const aoTeclar = (evento: KeyboardEvent) => {
+      if (evento.key.toLowerCase() !== "k" || !(evento.ctrlKey || evento.metaKey)) return;
+      if (evento.altKey || evento.shiftKey) return;
+      evento.preventDefault();
+      if (naInicio) {
+        document.getElementById("busca-indicador")?.focus();
+        return;
+      }
+      setAberto(true);
+      // O campo fica visível depois que o menu abre.
+      requestAnimationFrame(() => document.getElementById("busca-global")?.focus());
+    };
+    document.addEventListener("keydown", aoTeclar);
+    return () => document.removeEventListener("keydown", aoTeclar);
+  }, [naInicio]);
 
   useEffect(() => {
     if (!aberto) return;
@@ -67,6 +90,11 @@ export function Cabecalho() {
                 </li>
               )}
               <li>
+                <Link to="/comparar" activeOptions={{ includeSearch: false }}>
+                  Comparar
+                </Link>
+              </li>
+              <li>
                 <Link to="/fontes">Sobre os dados</Link>
               </li>
               <li>
@@ -74,6 +102,8 @@ export function Cabecalho() {
               </li>
             </ul>
           </nav>
+          {/* Na página inicial, a busca principal fica no conteúdo; aqui não se repete. */}
+          {!naInicio && <BuscaGlobal />}
           <nav aria-label="Temas" className="temas-faixa">
             <h2>Temas</h2>
             <ul className="temas-lista">
@@ -101,15 +131,59 @@ function LinkDoTema({
   return (
     <li>
       <Link
-        to="/"
-        search={{ eixo }}
+        to="/temas/$tema"
+        params={{ tema: slugDoEixo(eixo) }}
         style={estiloDoEixo(eixo)}
-        activeOptions={{ exact: true, includeSearch: true }}
         aria-current={atual === eixo ? "page" : undefined}
       >
         <Icone size={16} aria-hidden="true" />
         {nome}
       </Link>
     </li>
+  );
+}
+
+/**
+ * Busca do cabeçalho: envia para a página inicial (/?busca=), que mostra os resultados com ou
+ * sem JavaScript.
+ */
+function BuscaGlobal() {
+  const navigate = useNavigate();
+  return (
+    <form
+      role="search"
+      aria-label="Buscar indicador"
+      action="/"
+      method="get"
+      className="busca-global"
+      onSubmit={(evento) => {
+        evento.preventDefault();
+        const termo = String(new FormData(evento.currentTarget).get("busca") ?? "").trim();
+        void navigate({ to: "/", search: termo ? { busca: termo } : {} });
+      }}
+    >
+      <label htmlFor="busca-global" className="sr-only">
+        Buscar indicador
+      </label>
+      <input
+        id="busca-global"
+        name="busca"
+        type="search"
+        placeholder="Buscar indicador"
+        autoComplete="off"
+        aria-keyshortcuts="Control+K Meta+K"
+        aria-describedby="busca-global-dica"
+      />
+      <span id="busca-global-dica" className="sr-only">
+        Atalho: Ctrl+K.
+      </span>
+      <button type="submit">
+        <Search size={18} aria-hidden="true" />
+        <span className="sr-only">Buscar</span>
+      </button>
+      <kbd className="busca-global-atalho" aria-hidden="true">
+        Ctrl K
+      </kbd>
+    </form>
   );
 }

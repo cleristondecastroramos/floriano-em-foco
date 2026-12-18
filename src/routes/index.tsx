@@ -1,9 +1,15 @@
-import { Link, createFileRoute, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import {
+  Link,
+  createFileRoute,
+  redirect,
+  useRouter,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
 import { useQueries, useSuspenseQuery } from "@tanstack/react-query";
 import { Compass, Info, Map as IconeMapa, Search } from "lucide-react";
 import { useState } from "react";
 
-import { CartaoIndicador } from "@/components/cartao-indicador";
+import { CartaoDestaque } from "@/components/destaque";
 import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados";
 import { SeloTema } from "@/components/tema";
 import { Trilha } from "@/components/trilha";
@@ -30,7 +36,7 @@ import {
 } from "@/lib/inicio";
 import { IPS_PUBLICADO } from "@/lib/ips";
 import { NOME_DO_SITE, metaDaPagina } from "@/lib/site";
-import { ICONES_DOS_EIXOS, estiloDoEixo } from "@/lib/temas";
+import { ICONES_DOS_EIXOS, estiloDoEixo, slugDoEixo } from "@/lib/temas";
 import { regraVariacao } from "@/lib/titulos";
 
 const descricao =
@@ -47,25 +53,21 @@ export const Route = createFileRoute("/")({
     ...(typeof search["eixo"] === "string" ? { eixo: search["eixo"] } : {}),
     ...(typeof search["busca"] === "string" ? { busca: search["busca"] } : {}),
   }),
-  loaderDeps: ({ search }) => ({ eixo: eixoValido(search.eixo) }),
-  loader: async ({ context, deps }) => {
+  // Endereço antigo do tema (/?eixo=saude): redirecionamento permanente para /temas/saude.
+  beforeLoad: ({ search }) => {
+    const eixo = eixoValido(search.eixo);
+    if (eixo) {
+      throw redirect({ to: "/temas/$tema", params: { tema: slugDoEixo(eixo) }, statusCode: 301 });
+    }
+  },
+  loader: async ({ context }) => {
     await context.queryClient.ensureQueryData(indicadoresQueryOptions());
-    if (deps.eixo) return;
     // Séries dos destaques, para o texto de variação; sem bloquear a página se falharem.
     await Promise.allSettled(
       DESTAQUES.map((d) => context.queryClient.ensureQueryData(indicadorQueryOptions(d.codigo))),
     );
   },
-  head: ({ match }) => {
-    const eixo = eixoValido(match.search.eixo);
-    return eixo
-      ? metaDaPagina({
-          titulo: `${nomeDoEixo(eixo)} · ${NOME_DO_SITE}`,
-          descricao: `Indicadores de ${nomeDoEixo(eixo).toLowerCase()} de Floriano-PI, com fonte, período e data de atualização.`,
-          caminho: `/?eixo=${eixo}`,
-        })
-      : metaDaPagina({ titulo: NOME_DO_SITE, descricao, caminho: "/" });
-  },
+  head: () => metaDaPagina({ titulo: NOME_DO_SITE, descricao, caminho: "/" }),
   pendingComponent: () => (
     <main id="conteudo" tabIndex={-1}>
       <EstadoCarregando mensagem="Carregando indicadores…" />
@@ -92,13 +94,7 @@ function ErroIndicadores({ reset }: ErrorComponentProps) {
 
 function Index() {
   const { data: indicadores } = useSuspenseQuery(indicadoresQueryOptions());
-  const { eixo } = Route.useSearch();
-  const tema = eixoValido(eixo);
-  return tema ? (
-    <PaginaDoTema eixo={tema} indicadores={indicadores} />
-  ) : (
-    <Inicio indicadores={indicadores} />
-  );
+  return <Inicio indicadores={indicadores} />;
 }
 
 function AvisoDeExemplo({ indicadores }: { indicadores: IndicadorRecente[] }) {
@@ -169,6 +165,7 @@ function Busca({ indicadores }: { indicadores: IndicadorRecente[] }) {
             placeholder="Ex.: matrículas, Bolsa Família, água"
             autoComplete="off"
             aria-describedby="busca-situacao"
+            aria-keyshortcuts="Control+K Meta+K"
           />
           <button type="submit">
             <Search size={18} aria-hidden="true" />
@@ -205,12 +202,6 @@ function Busca({ indicadores }: { indicadores: IndicadorRecente[] }) {
   );
 }
 
-function valorComUnidade(i: IndicadorRecente) {
-  return unidadeColada(i.unidade)
-    ? comUnidade(formatarValor(i), i.unidade)
-    : `${formatarValor(i)} ${i.unidade}`;
-}
-
 function Destaques({ indicadores }: { indicadores: IndicadorRecente[] }) {
   const destaques = destaquesDisponiveis(indicadores);
   const series = useQueries({
@@ -228,50 +219,9 @@ function Destaques({ indicadores }: { indicadores: IndicadorRecente[] }) {
         Um número de cada tema, o mais recente publicado pela fonte oficial.
       </p>
       <ul className="destaques-grade">
-        {destaques.map((d, n) => {
-          const serie = series[n]?.data?.serie;
-          const variacao = serie
-            ? regraVariacao({
-                serie,
-                granularidade: d.granularidade,
-                casasDecimais: d.casas_decimais,
-                unidade: d.unidade,
-              })
-            : null;
-          return (
-            <li key={d.indicador_codigo} className="destaque" style={estiloDoEixo(d.eixo)}>
-              <SeloTema eixo={d.eixo} />
-              <h3>
-                <Link to="/indicadores/$codigo" params={{ codigo: d.indicador_codigo }}>
-                  {d.indicador_nome}
-                </Link>
-              </h3>
-              <p className="destaque-valor">{valorComUnidade(d)}</p>
-              <p className="destaque-variacao">
-                {variacao
-                  ? variacao.texto
-                  : serie
-                    ? "Sem valor anterior publicado para comparar."
-                    : null}
-              </p>
-              <dl className="destaque-meta">
-                <div>
-                  <dt>Período:</dt>
-                  <dd>{formatarPeriodo(d.periodo, d.granularidade)}</dd>
-                </div>
-                <div>
-                  <dt>Fonte:</dt>
-                  <dd>
-                    <a href={d.fonte_url} target="_blank" rel="noreferrer">
-                      {d.fonte_orgao}
-                      <span className="sr-only"> (abre em nova aba)</span>
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-            </li>
-          );
-        })}
+        {destaques.map((d, n) => (
+          <CartaoDestaque key={d.indicador_codigo} indicador={d} serie={series[n]?.data?.serie} />
+        ))}
       </ul>
     </section>
   );
@@ -288,7 +238,7 @@ function Temas({ indicadores }: { indicadores: IndicadorRecente[] }) {
           const n = contagem[e.id];
           return (
             <li key={e.id} style={estiloDoEixo(e.id)}>
-              <Link to="/" search={{ eixo: e.id }} className="tema-cartao">
+              <Link to="/temas/$tema" params={{ tema: slugDoEixo(e.id) }} className="tema-cartao">
                 <Icone size={22} aria-hidden="true" />
                 <span className="tema-nome">{e.nome}</span>
                 <span className="tema-contagem">
@@ -346,54 +296,5 @@ function Perguntas({ indicadores }: { indicadores: IndicadorRecente[] }) {
         ))}
       </ul>
     </section>
-  );
-}
-
-// ---------------------------------------------------------------------------------------------
-// Página do tema (/?eixo=)
-
-function PaginaDoTema({ eixo, indicadores }: { eixo: Eixo; indicadores: IndicadorRecente[] }) {
-  const doTema = filtrarIndicadores(indicadores, eixo);
-  return (
-    <main id="conteudo" tabIndex={-1} className="dashboard">
-      <Trilha passos={[{ rotulo: "Início", to: "/" }, { rotulo: nomeDoEixo(eixo) }]} />
-      <header className="page-header">
-        <p className="eyebrow">
-          <SeloTema eixo={eixo} />
-        </p>
-        <h1>{nomeDoEixo(eixo)}</h1>
-        <p className="page-description">
-          {doTema.length === 1
-            ? "1 indicador de Floriano"
-            : `${doTema.length} indicadores de Floriano`}
-          , cada um com fonte, período de referência e data de atualização.
-        </p>
-      </header>
-
-      <AvisoDeExemplo indicadores={doTema} />
-
-      {eixo === "contexto" && IPS_PUBLICADO && (
-        <p className="context-strip">
-          <Compass size={16} aria-hidden="true" /> Qualidade de vida comparada com outros
-          municípios: <Link to="/ips">ver o Índice de Progresso Social (IPS Brasil)</Link>
-        </p>
-      )}
-      {doTema.length === 0 ? (
-        <EstadoVazio titulo="Ainda não há dados publicados para este tema">
-          Os dados oficiais estão sendo preparados.
-        </EstadoVazio>
-      ) : (
-        <section aria-labelledby="indicadores-do-tema">
-          <h2 id="indicadores-do-tema" className="sr-only">
-            Indicadores
-          </h2>
-          <div className="indicator-grid">
-            {doTema.map((indicador) => (
-              <CartaoIndicador key={indicador.indicador_codigo} indicador={indicador} />
-            ))}
-          </div>
-        </section>
-      )}
-    </main>
   );
 }

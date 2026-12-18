@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CompararRouteImport } from './routes/comparar'
 import { Route as DesignRouteImport } from './routes/design'
 import { Route as FontesRouteImport } from './routes/fontes'
 import { Route as GlossarioRouteImport } from './routes/glossario'
@@ -20,10 +21,16 @@ import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SituacaoRouteImport } from './routes/situacao'
 import { Route as IndicadoresCodigoRouteImport } from './routes/indicadores.$codigo'
+import { Route as TemasTemaRouteImport } from './routes/temas.$tema'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompararRoute = CompararRouteImport.update({
+  id: '/comparar',
+  path: '/comparar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesignRoute = DesignRouteImport.update({
@@ -76,9 +83,15 @@ const IndicadoresCodigoRoute = IndicadoresCodigoRouteImport.update({
   path: '/indicadores/$codigo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TemasTemaRoute = TemasTemaRouteImport.update({
+  id: '/temas/$tema',
+  path: '/temas/$tema',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/comparar': typeof CompararRoute
   '/design': typeof DesignRoute
   '/fontes': typeof FontesRoute
   '/glossario': typeof GlossarioRoute
@@ -89,9 +102,11 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/situacao': typeof SituacaoRoute
   '/indicadores/$codigo': typeof IndicadoresCodigoRoute
+  '/temas/$tema': typeof TemasTemaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/comparar': typeof CompararRoute
   '/design': typeof DesignRoute
   '/fontes': typeof FontesRoute
   '/glossario': typeof GlossarioRoute
@@ -102,10 +117,12 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/situacao': typeof SituacaoRoute
   '/indicadores/$codigo': typeof IndicadoresCodigoRoute
+  '/temas/$tema': typeof TemasTemaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/comparar': typeof CompararRoute
   '/design': typeof DesignRoute
   '/fontes': typeof FontesRoute
   '/glossario': typeof GlossarioRoute
@@ -116,11 +133,13 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/situacao': typeof SituacaoRoute
   '/indicadores/$codigo': typeof IndicadoresCodigoRoute
+  '/temas/$tema': typeof TemasTemaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/comparar'
     | '/design'
     | '/fontes'
     | '/glossario'
@@ -131,9 +150,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/situacao'
     | '/indicadores/$codigo'
+    | '/temas/$tema'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/comparar'
     | '/design'
     | '/fontes'
     | '/glossario'
@@ -144,9 +165,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/situacao'
     | '/indicadores/$codigo'
+    | '/temas/$tema'
   id:
     | '__root__'
     | '/'
+    | '/comparar'
     | '/design'
     | '/fontes'
     | '/glossario'
@@ -157,10 +180,12 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/situacao'
     | '/indicadores/$codigo'
+    | '/temas/$tema'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CompararRoute: typeof CompararRoute
   DesignRoute: typeof DesignRoute
   FontesRoute: typeof FontesRoute
   GlossarioRoute: typeof GlossarioRoute
@@ -171,6 +196,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SituacaoRoute: typeof SituacaoRoute
   IndicadoresCodigoRoute: typeof IndicadoresCodigoRoute
+  TemasTemaRoute: typeof TemasTemaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -180,6 +206,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comparar': {
+      id: '/comparar'
+      path: '/comparar'
+      fullPath: '/comparar'
+      preLoaderRoute: typeof CompararRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/design': {
@@ -252,11 +285,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndicadoresCodigoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/temas/$tema': {
+      id: '/temas/$tema'
+      path: '/temas/$tema'
+      fullPath: '/temas/$tema'
+      preLoaderRoute: typeof TemasTemaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CompararRoute: CompararRoute,
   DesignRoute: DesignRoute,
   FontesRoute: FontesRoute,
   GlossarioRoute: GlossarioRoute,
@@ -267,6 +308,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SituacaoRoute: SituacaoRoute,
   IndicadoresCodigoRoute: IndicadoresCodigoRoute,
+  TemasTemaRoute: TemasTemaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
