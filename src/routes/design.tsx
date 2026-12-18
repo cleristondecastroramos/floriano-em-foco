@@ -1,5 +1,4 @@
-import * as Tabs from "@radix-ui/react-tabs";
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Download, Info } from "lucide-react";
 
@@ -18,6 +17,7 @@ import {
 } from "@/components/selos";
 import { TabelaSerie } from "@/components/tabela-serie";
 import { SeloTema } from "@/components/tema";
+import { Trilha } from "@/components/trilha";
 import { ICONES_DOS_EIXOS, estiloDoEixo } from "@/lib/temas";
 import { Button } from "@/components/ui/button";
 import { eixos, indicadorQueryOptions, indicadoresQueryOptions } from "@/lib/indicadores";
@@ -167,31 +167,29 @@ function GuiaVisual() {
         </div>
       </section>
 
-      <section aria-labelledby="g-abas">
-        <h2 id="g-abas">Abas de tema</h2>
-        <Tabs.Root defaultValue="saude">
-          <Tabs.List className="axis-tabs" aria-label="Exemplo de abas de tema">
-            {eixos.slice(0, 4).map((e) => {
-              const Icone = ICONES_DOS_EIXOS[e.id];
-              return (
-                <Tabs.Trigger
-                  key={e.id}
-                  value={e.id}
-                  className="axis-tab"
-                  style={estiloDoEixo(e.id)}
-                >
-                  <Icone size={18} aria-hidden="true" />
-                  {e.nome}
-                </Tabs.Trigger>
-              );
-            })}
-          </Tabs.List>
-          {eixos.slice(0, 4).map((e) => (
-            <Tabs.Content key={e.id} value={e.id} className="axis-content">
-              <p>Conteúdo da aba {e.nome}.</p>
-            </Tabs.Content>
-          ))}
-        </Tabs.Root>
+      <section aria-labelledby="g-navegacao">
+        <h2 id="g-navegacao">Trilha e cartões de tema</h2>
+        <Trilha
+          passos={[
+            { rotulo: "Início", to: "/" },
+            { rotulo: "Educação", to: "/", eixo: "educacao" },
+            { rotulo: "Matrículas na educação básica" },
+          ]}
+        />
+        <ul className="temas-grade">
+          {eixos.slice(0, 3).map((e) => {
+            const Icone = ICONES_DOS_EIXOS[e.id];
+            return (
+              <li key={e.id} style={estiloDoEixo(e.id)}>
+                <Link to="/" search={{ eixo: e.id }} className="tema-cartao">
+                  <Icone size={22} aria-hidden="true" />
+                  <span className="tema-nome">{e.nome}</span>
+                  <span className="tema-contagem">exemplo de cartão de tema</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section aria-labelledby="g-selos">
