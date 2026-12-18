@@ -14,6 +14,7 @@ import {
   type ResultadoCarga,
 } from "./cliente.ts";
 import type { Fonte, Lote } from "./lote.ts";
+import * as anatelAcessos from "./fontes/anatel-acessos.ts";
 import * as cnesEstabelecimentos from "./fontes/cnes-estabelecimentos.ts";
 import * as ibgeCenso2022 from "./fontes/ibge-censo-2022.ts";
 import * as ibgePopulacao from "./fontes/ibge-populacao.ts";
@@ -51,6 +52,7 @@ export const fontes: readonly ModuloFonte[] = [
   ibgePpm,
   sinisa,
   inpeQueimadas,
+  anatelAcessos,
 ];
 
 export type Resultado =

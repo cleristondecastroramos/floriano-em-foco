@@ -1,0 +1,194 @@
+{
+  "banda_larga": {
+    "2007": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2007-2010_Colunas.csv",
+      "total": 921,
+      "fibra": 0,
+      "acima_34": 1,
+      "brasil": 8260540,
+      "brasil_oficial": 8260540
+    },
+    "2008": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2007-2010_Colunas.csv",
+      "total": 1431,
+      "fibra": 0,
+      "acima_34": 1,
+      "brasil": 10618609,
+      "brasil_oficial": 10618609
+    },
+    "2009": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2007-2010_Colunas.csv",
+      "total": 1980,
+      "fibra": 0,
+      "acima_34": 2,
+      "brasil": 12491817,
+      "brasil_oficial": 12491817
+    },
+    "2010": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2007-2010_Colunas.csv",
+      "total": 2408,
+      "fibra": 0,
+      "acima_34": 2,
+      "brasil": 14956750,
+      "brasil_oficial": 14956750
+    },
+    "2011": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2011-2012_Colunas.csv",
+      "total": 2472,
+      "fibra": 3,
+      "acima_34": 2,
+      "brasil": 17021367,
+      "brasil_oficial": 17021367
+    },
+    "2012": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2011-2012_Colunas.csv",
+      "total": 2750,
+      "fibra": 69,
+      "acima_34": 4,
+      "brasil": 19828739,
+      "brasil_oficial": 19828739
+    },
+    "2013": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2013-2014_Colunas.csv",
+      "total": 3200,
+      "fibra": 271,
+      "acima_34": 9,
+      "brasil": 22185749,
+      "brasil_oficial": 22185749
+    },
+    "2014": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2013-2014_Colunas.csv",
+      "total": 3748,
+      "fibra": 181,
+      "acima_34": 14,
+      "brasil": 23968352,
+      "brasil_oficial": 23968352
+    },
+    "2015": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2015-2016_Colunas.csv",
+      "total": 4256,
+      "fibra": 187,
+      "acima_34": 17,
+      "brasil": 25490708,
+      "brasil_oficial": 25490708
+    },
+    "2016": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2015-2016_Colunas.csv",
+      "total": 4407,
+      "fibra": 673,
+      "acima_34": 17,
+      "brasil": 26759384,
+      "brasil_oficial": 26759384
+    },
+    "2017": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2017-2018_Colunas.csv",
+      "total": 3450,
+      "fibra": 580,
+      "acima_34": 23,
+      "brasil": 28907867,
+      "brasil_oficial": 28907867
+    },
+    "2018": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2017-2018_Colunas.csv",
+      "total": 3661,
+      "fibra": 1003,
+      "acima_34": 23,
+      "brasil": 31233004,
+      "brasil_oficial": 31233004
+    },
+    "2019": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2019_2020_Colunas.csv",
+      "total": 5107,
+      "fibra": 3165,
+      "acima_34": 1125,
+      "brasil": 32906998,
+      "brasil_oficial": 32906998
+    },
+    "2020": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2019_2020_Colunas.csv",
+      "total": 13033,
+      "fibra": 11791,
+      "acima_34": 10174,
+      "brasil": 36344670,
+      "brasil_oficial": 36344670
+    },
+    "2021": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2021_Colunas.csv",
+      "total": 15314,
+      "fibra": 14667,
+      "acima_34": 14508,
+      "brasil": 41657433,
+      "brasil_oficial": 41657433
+    },
+    "2022": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2022_Colunas.csv",
+      "total": 15453,
+      "fibra": 15068,
+      "acima_34": 14880,
+      "brasil": 45359471,
+      "brasil_oficial": 45359471
+    },
+    "2023": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2023_Colunas.csv",
+      "total": 15892,
+      "fibra": 15579,
+      "acima_34": 15353,
+      "brasil": 48616954,
+      "brasil_oficial": 48616954
+    },
+    "2024": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2024_Colunas.csv",
+      "total": 17952,
+      "fibra": 17361,
+      "acima_34": 17214,
+      "brasil": 52545157,
+      "brasil_oficial": 52545157
+    },
+    "2025": {
+      "arquivo": "Acessos_Banda_Larga_Fixa_2025_Colunas.csv",
+      "total": 19061,
+      "fibra": 18547,
+      "acima_34": 18450,
+      "brasil": 55466489,
+      "brasil_oficial": 55466489
+    }
+  },
+  "movel": {
+    "2022": {
+      "arquivo": "Acessos_Telefonia_Movel_2022_2S_Colunas.csv",
+      "linhas": 81874,
+      "linhas_5g": 0,
+      "brasil_linhas": 212925716,
+      "brasil_todas": 251987984,
+      "brasil_linhas_oficial": 212925716,
+      "brasil_todas_oficial": 251987984
+    },
+    "2023": {
+      "arquivo": "Acessos_Telefonia_Movel_2023_2S_Colunas.csv",
+      "linhas": 75833,
+      "linhas_5g": 0,
+      "brasil_linhas": 213294905,
+      "brasil_todas": 256353976,
+      "brasil_linhas_oficial": 213294905,
+      "brasil_todas_oficial": 256353976
+    },
+    "2024": {
+      "arquivo": "Acessos_Telefonia_Movel_2024_2S_Colunas.csv",
+      "linhas": 73916,
+      "linhas_5g": 0,
+      "brasil_linhas": 216083460,
+      "brasil_todas": 263421871,
+      "brasil_linhas_oficial": 216083460,
+      "brasil_todas_oficial": 263421871
+    },
+    "2025": {
+      "arquivo": "Acessos_Telefonia_Movel_2025_2S_Colunas.csv",
+      "linhas": 77492,
+      "linhas_5g": 12768,
+      "brasil_linhas": 216449609,
+      "brasil_todas": 270415590,
+      "brasil_linhas_oficial": 216449609,
+      "brasil_todas_oficial": 270415590
+    }
+  }
+}
