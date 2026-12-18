@@ -60,13 +60,10 @@ const valores = [
 ];
 
 describe("IPS Brasil no site", () => {
-  it("fica fora do ar enquanto a licença dos dados não for confirmada", async () => {
-    expect(IPS_PUBLICADO).toBe(false);
-    expect(gerarSitemap([])).not.toContain("/ips");
-    const loader = RotaIps.options.loader as unknown as (a: unknown) => Promise<unknown>;
-    await expect(loader({ context: { queryClient: new QueryClient() } })).rejects.toMatchObject({
-      isNotFound: true,
-    });
+  it("está publicado, com a página no sitemap", () => {
+    expect(IPS_PUBLICADO).toBe(true);
+    expect(gerarSitemap([])).toContain("/ips");
+    expect(RotaIps.options.loader).toBeDefined();
   });
 
   it("monta a árvore de uma edição só com os itens que existem nela", () => {

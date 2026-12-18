@@ -138,11 +138,11 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
   a página do indicador os leem com `listarValoresNoMunicipio`. Números por área urbana/rural
   vêm sempre das tabelas do SIDRA, nunca de soma de setores. Leaflet só na página do mapa; o provedor do mapa de fundo fica em
   `src/lib/mapa.ts` (trocar ali troca também o CSP).
-- **IPS Brasil: bloqueado até a licença dos dados.** A chave `IPS_PUBLICADO` (`src/lib/ips.ts`)
-  barra a carga (`BLOQUEIO` em `pipeline/executar.ts`) e esconde `/ips`, as páginas `ips_*`, o
-  sitemap, o glossário e a metodologia do IPS. Branch `fase-d-ips` só no computador até a
-  licença: sem push nem PR. Valores do CSV (nunca do XLSX, corrompido), farol lido na página do
-  município (`pipeline/fontes/dados/ips-farol.json`), tabela por edição sem gráfico de linha, e
+- **IPS Brasil: publicado com autorização**, sob a condição de citar a fonte e a edição e trazer
+  link para o IPS Brasil em toda tela com valores do IPS (`CitacaoIps`). A chave `IPS_PUBLICADO`
+  (`src/lib/ips.ts`) desliga carga e páginas de uma vez. Valores do CSV (nunca do XLSX,
+  corrompido), farol lido na página do município (`pipeline/fontes/dados/ips-farol.json`),
+  tabela por edição sem gráfico de linha, e
   sempre o aviso de comparabilidade e a explicação do grupo de 50 municípios. O IPS não entra
   nos cartões da home (`listarIndicadores` exclui a fonte). A coluna `valores.farol` só existe
   depois da migração `20261227120000_farol_de_desempenho`: só `obterIps` a lê.

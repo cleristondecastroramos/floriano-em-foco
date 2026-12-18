@@ -1,17 +1,16 @@
 /**
  * IPS Brasil (Índice de Progresso Social): chave de publicação e textos obrigatórios.
  *
- * A licença dos DADOS do IPS Brasil ainda não foi confirmada por escrito (os relatórios
- * metodológicos são CC BY 4.0, mas o portal de dados não indica licença). Enquanto
- * IPS_PUBLICADO for false:
- *   - a ingestão recusa gravar a fonte ips_brasil no banco (o modo seco continua funcionando);
- *   - o site não mostra a página /ips, a seção do IPS nem o link no sitemap.
- * Para publicar: confirmar a licença, trocar para true, aplicar a migração do farol
- * (20261227120000_farol_de_desempenho) e rodar `npm run ingestao:ips`. Ver docs/ingestao.md.
+ * Publicado com autorização do IPS Brasil para os dados, com uma condição: toda tela com valores
+ * do IPS cita a fonte e a edição e traz link para o IPS Brasil (citacaoIps e
+ * features/ips/citacao.tsx). Os relatórios metodológicos são CC BY 4.0.
+ * Com IPS_PUBLICADO = false, a ingestão recusa gravar a fonte e o site esconde /ips, as páginas
+ * ips_*, o sitemap, o glossário e a metodologia do IPS (a coluna valores.farol só existe depois da
+ * migração 20261227120000_farol_de_desempenho).
  *
  * Este arquivo é lido pelo site e pelo pipeline: não importe nada com alias "@/" aqui.
  */
-export const IPS_PUBLICADO = false;
+export const IPS_PUBLICADO = true;
 
 export const CODIGO_FONTE_IPS = "ips_brasil";
 

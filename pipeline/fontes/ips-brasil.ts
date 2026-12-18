@@ -9,7 +9,8 @@
 // Farol: o portal só o mostra na página do município (não há arquivo de dados). A leitura de
 // cada edição está em dados/ips-farol.json, com a data da consulta e o grupo de comparação.
 //
-// Publicação BLOQUEADA até a confirmação da licença dos dados (IPS_PUBLICADO em src/lib/ips.ts).
+// Publicado com autorização do IPS Brasil: citar a fonte e a edição e trazer link para o IPS Brasil
+// (ver FONTE.licenca e IPS_PUBLICADO em src/lib/ips.ts).
 
 import { readFileSync } from "node:fs";
 
@@ -31,7 +32,7 @@ export const CODIGO_FONTE = CODIGO_FONTE_IPS;
 
 export const BLOQUEIO = IPS_PUBLICADO
   ? null
-  : "a licença dos dados do IPS Brasil ainda não foi confirmada (IPS_PUBLICADO em src/lib/ips.ts)";
+  : "a publicação do IPS Brasil está desligada (IPS_PUBLICADO em src/lib/ips.ts)";
 
 /** Exportação em CSV de cada edição (id da edição lido no botão de download do portal). */
 export const ARQUIVOS: Record<Edicao, string> = {
@@ -49,7 +50,7 @@ export const FONTE: Fonte = {
   orgao: "Imazon, Amazônia 2030, Fundación Avina, Anattá e Social Progress Imperative",
   url: "https://ipsbrasil.org.br/",
   licenca:
-    "Relatórios metodológicos sob CC BY 4.0; licença dos dados em confirmação com o IPS Brasil. Cite a fonte e a edição.",
+    "Dados republicados com autorização do IPS Brasil, mediante citação da fonte e da edição e link para ipsbrasil.org.br; relatórios metodológicos sob CC BY 4.0.",
   periodicidade: "anual",
   descricao:
     "Índice de Progresso Social de Floriano nas edições 2024, 2025 e 2026: índice geral, 3 dimensões, 12 componentes e os indicadores de cada edição, com o farol de desempenho do portal.",

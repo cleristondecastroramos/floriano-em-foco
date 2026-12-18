@@ -12,7 +12,7 @@ const paginasFixas = [
   "/metodologia",
   "/glossario",
   "/privacidade",
-  // O IPS só entra quando for publicado (licença dos dados confirmada).
+  // O IPS só entra quando a publicação está ligada.
   ...(IPS_PUBLICADO ? ["/ips"] : []),
 ];
 

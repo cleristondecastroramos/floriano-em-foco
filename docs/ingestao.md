@@ -57,7 +57,7 @@ npm run ingestao:local -- --seco   # confere sem gravar
 npm run ingestao:local             # grava CNES e INEP
 npm run ingestao:cnes              # rotina mensal: só o CNES (não baixa a Sinopse do INEP)
 npm run ingestao:censo             # Censo 2022 por bairro e por área (só quando o IBGE revisar)
-npm run ingestao:ips               # IPS Brasil (bloqueado até a licença; ver abaixo)
+npm run ingestao:ips               # IPS Brasil (a cada edição nova; ver abaixo)
 npm run ingestao:sinisa            # SINISA: água, esgoto e resíduos (uma vez por ano)
 ```
 
@@ -69,22 +69,16 @@ troque o endereço em `ARQUIVOS` (`pipeline/fontes/ibge-censo-2022.ts`), confira
 `npm run ingestao -- --seco ibge_censo_2022`, atualize a fixture e a tabela de revisões do
 dicionário de dados e abra um PR.
 
-### IPS Brasil (bloqueado até a licença)
+### IPS Brasil
 
-A fonte `ips_brasil` está implementada, testada e **bloqueada**: com `IPS_PUBLICADO = false`
-(`src/lib/ips.ts`), `npm run ingestao:ips` termina com "bloqueada" sem baixar nem gravar nada,
-e a ingestão sem nomes de fonte a deixa de fora. O modo seco funciona
-(`npm run ingestao -- --seco ips_brasil`, baixa cerca de 8 MB, três CSVs nacionais). Detalhes em
-`docs/dicionario-de-dados.md`.
+A fonte `ips_brasil` roda no computador (`npm run ingestao:ips`), não no GitHub Actions: o farol
+é lido à mão na página do município. O modo seco baixa cerca de 8 MB (três CSVs nacionais):
+`npm run ingestao -- --seco ips_brasil`. Detalhes em `docs/dicionario-de-dados.md`.
 
-**Publicar o IPS** (só com a licença dos dados confirmada por escrito):
-
-1. Mantenedor: aplicar a migração `20261227120000_farol_de_desempenho.sql` no Lovable Cloud
-   (`docs/migracoes.md`). Ela só acrescenta a coluna `farol`; o site atual continua funcionando.
-2. Trocar `IPS_PUBLICADO` para `true`, registrar a licença confirmada em `FONTE.licenca`
-   (`pipeline/fontes/ips-brasil.ts`) e abrir o PR. O teste "fica bloqueado" e o e2e
-   "fica fora do ar" passam a ser os da página publicada: ajuste os testes que conferem a chave.
-3. Depois do merge, rodar `npm run ingestao:ips` e conferir `/ips` no site.
+**Licença:** autorização do IPS Brasil para republicar os dados, com citação da fonte e da edição
+e link para o IPS Brasil em toda tela com valores do IPS. A chave `IPS_PUBLICADO`
+(`src/lib/ips.ts`) desliga tudo de uma vez, se um dia for preciso: com `false`, a carga termina
+com "bloqueada" e o site esconde as páginas do IPS.
 
 **Edição nova** (uma vez por ano): pegar o `edition_id` no botão de download do portal e
 acrescentá-lo em `ARQUIVOS`; acrescentar a edição em `EDICOES` (`ips-brasil-itens.ts`), com o
