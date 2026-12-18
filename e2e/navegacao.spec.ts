@@ -26,7 +26,7 @@ test.describe("navegação", () => {
 
     const temas = page.getByRole("region", { name: "Temas" });
     await temas.getByRole("link", { name: /^Educação/ }).click();
-    await expect(page).toHaveURL(/eixo=educacao/);
+    await expect(page).toHaveURL(/\/temas\/educacao$/);
     await expect(page.getByRole("heading", { level: 1, name: "Educação" })).toBeVisible();
     const trilha = page.getByRole("navigation", { name: "Trilha de navegação" });
     await expect(trilha.getByRole("link", { name: "Início" })).toBeVisible();
@@ -42,7 +42,7 @@ test.describe("navegação", () => {
       .getByRole("navigation", { name: "Trilha de navegação" })
       .getByRole("link", { name: "Educação" })
       .click();
-    await expect(page).toHaveURL(/eixo=educacao/);
+    await expect(page).toHaveURL(/\/temas\/educacao$/);
   });
 
   test("a busca encontra indicadores sem diferença de acentos, também sem JavaScript", async ({
@@ -69,7 +69,7 @@ test.describe("navegação", () => {
   });
 
   test("todo cartão mostra fonte e data de atualização", async ({ page }) => {
-    await page.goto("/?eixo=assistencia_social");
+    await page.goto("/temas/assistencia-social");
     const cartoes = page.getByRole("main").locator("article");
     await expect(cartoes.first()).toBeVisible();
     for (const cartao of await cartoes.all()) {
