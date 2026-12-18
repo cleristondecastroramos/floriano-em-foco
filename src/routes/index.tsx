@@ -7,7 +7,7 @@ import {
 } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import * as Tabs from "@radix-ui/react-tabs";
-import { BookOpen, HeartPulse, Info, MapPin, Users } from "lucide-react";
+import { BookOpen, Briefcase, HeartPulse, Info, MapPin, Users } from "lucide-react";
 import {
   eixos,
   filtrarIndicadores,
@@ -25,12 +25,13 @@ const icones: Record<Eixo, typeof Users> = {
   saude: HeartPulse,
   educacao: BookOpen,
   assistencia_social: Users,
+  economia: Briefcase,
   contexto: MapPin,
 };
 import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados";
 import { metaDaPagina } from "@/lib/site";
 
-const descricao = "Indicadores de saúde, educação e assistência social de Floriano-PI.";
+const descricao = "Indicadores de saúde, educação, assistência social e economia de Floriano-PI.";
 
 export const Route = createFileRoute("/")({
   // Validação sem zod: este arquivo vai para o navegador e o zod pesaria no pacote.
@@ -78,7 +79,7 @@ function Index() {
           Floriano <span>em Foco</span>
         </h1>
         <p className="page-description">
-          Um olhar sobre a saúde, a educação e a assistência social do município.
+          Um olhar sobre a saúde, a educação, a assistência social e a economia do município.
         </p>
         {populacao && (
           <p className="context-strip">
