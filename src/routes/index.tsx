@@ -7,17 +7,26 @@ import {
 } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import * as Tabs from "@radix-ui/react-tabs";
-import { BookOpen, HeartPulse, Info, Users } from "lucide-react";
+import { BookOpen, HeartPulse, Info, MapPin, Users } from "lucide-react";
 import {
   eixos,
   filtrarIndicadores,
   formatarPeriodo,
   formatarValor,
   indicadoresQueryOptions,
+  nomeDoEixo,
   normalizarEixo,
+  type Eixo,
   temDadosDeExemplo,
 } from "@/lib/indicadores";
 import { CartaoIndicador } from "@/components/cartao-indicador";
+
+const icones: Record<Eixo, typeof Users> = {
+  saude: HeartPulse,
+  educacao: BookOpen,
+  assistencia_social: Users,
+  contexto: MapPin,
+};
 import { EstadoCarregando, EstadoErro, EstadoVazio } from "@/components/estados";
 import { metaDaPagina } from "@/lib/site";
 
@@ -105,8 +114,7 @@ function Index() {
       >
         <Tabs.List className="axis-tabs" aria-label="Eixos dos indicadores">
           {eixos.map((item) => {
-            const Icon =
-              item.id === "saude" ? HeartPulse : item.id === "educacao" ? BookOpen : Users;
+            const Icon = icones[item.id];
             return (
               <Tabs.Trigger className="axis-tab" key={item.id} value={item.id}>
                 <Icon size={18} aria-hidden="true" />
@@ -119,7 +127,7 @@ function Index() {
         {eixos.map((item) => (
           <Tabs.Content key={item.id} value={item.id} className="axis-content">
             <div className="section-heading">
-              <h2>{item.nome}</h2>
+              <h2>{nomeDoEixo(item.id)}</h2>
               <span>Indicadores do município</span>
             </div>
             <div className="indicator-grid">

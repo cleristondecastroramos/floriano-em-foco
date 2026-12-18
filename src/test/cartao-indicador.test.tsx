@@ -45,6 +45,15 @@ describe("CartaoIndicador", () => {
     expect(await screen.findByText("97,9%")).toBeInTheDocument();
   });
 
+  it("escreve o real antes do número, sem quebrar a linha", async () => {
+    await renderizarComRotas(
+      <CartaoIndicador indicador={{ ...base, unidade: "R$", valor: 2108.95, casas_decimais: 2 }} />,
+    );
+    // O texto é comparado com espaços normalizados; o caractere exato é conferido em seguida.
+    const valor = await screen.findByText("R$ 2.108,95");
+    expect(valor.textContent).toBe("R$\u00a02.108,95");
+  });
+
   it("mostra valor, período, fonte com link e data de atualização", async () => {
     await renderizarComRotas(<CartaoIndicador indicador={base} />);
     expect(
