@@ -21,6 +21,7 @@ import * as inepIdeb from "./fontes/inep-ideb.ts";
 import * as inepRendimento from "./fontes/inep-rendimento.ts";
 import * as inepSinopse from "./fontes/inep-sinopse.ts";
 import * as mdsMisocial from "./fontes/mds-misocial.ts";
+import * as tesouroSiconfi from "./fontes/tesouro-siconfi.ts";
 
 export type ModuloFonte = {
   CODIGO_FONTE: string;
@@ -37,6 +38,7 @@ export const fontes: readonly ModuloFonte[] = [
   inepIdeb,
   inepRendimento,
   mdsMisocial,
+  tesouroSiconfi,
 ];
 
 export type Resultado =
