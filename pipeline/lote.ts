@@ -53,6 +53,7 @@ export const esquemaIndicador = z.object({
     "economia",
     "saneamento",
     "meio_ambiente",
+    "conectividade",
     "contexto",
   ]),
   nome: z.string().min(1),

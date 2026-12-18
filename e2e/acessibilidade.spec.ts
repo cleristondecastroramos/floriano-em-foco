@@ -7,6 +7,7 @@ const paginas = [
   "/?eixo=economia",
   "/?eixo=saneamento",
   "/?eixo=meio_ambiente",
+  "/?eixo=conectividade",
   "/indicadores/mds_cadunico_familias",
   "/indicadores/cnes_hospitais",
   "/glossario",

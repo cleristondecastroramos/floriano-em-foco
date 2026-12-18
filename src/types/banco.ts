@@ -12,6 +12,7 @@ export const eixosDoBanco = [
   "economia",
   "saneamento",
   "meio_ambiente",
+  "conectividade",
   "contexto",
 ] as const;
 export const situacoesValor = ["ok", "suprimido", "indisponivel"] as const;

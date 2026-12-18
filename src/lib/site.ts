@@ -35,7 +35,7 @@ export function metaDaPagina({ titulo, descricao, caminho, tipo = "website" }: P
       {
         property: "og:image:alt",
         content:
-          "Floriano em Foco: dados públicos de saúde, educação, assistência social, economia, saneamento e meio ambiente",
+          "Floriano em Foco: dados públicos de saúde, educação, assistência social, economia, saneamento, meio ambiente e conectividade",
       },
       { name: "twitter:card", content: "summary_large_image" },
     ],

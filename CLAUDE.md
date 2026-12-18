@@ -111,8 +111,8 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
 - Arquivos `*.server.ts` só rodam no servidor; `*.functions.ts` e rotas vão para o bundle do
   cliente — não importar código com segredos no topo desses arquivos.
 - Seleção de eixo fica no search param da URL (`?eixo=`), para links e recarregamentos.
-- Eixos (tipo `public.eixo`): `saude`, `educacao`, `assistencia_social`, `economia`, `saneamento`, `meio_ambiente`
-  e `contexto`.
+- Eixos (tipo `public.eixo`): `saude`, `educacao`, `assistencia_social`, `economia`, `saneamento`, `meio_ambiente`,
+  `conectividade` e `contexto`.
   Eixo novo exige migração (`alter type ... add value`), `pipeline/lote.ts`, `src/types/banco.ts`
   e `src/lib/indicadores.ts` (nome e ordem da aba) e o ícone em `src/routes/index.tsx`.
 - Leituras públicas via server function com chave publishable e sem sessão: as políticas
