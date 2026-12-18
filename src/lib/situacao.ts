@@ -11,7 +11,47 @@ export const rotinas: Record<string, { como: string; prazoDias: number }> = {
     prazoDias: 400,
   },
   mds_misocial: { como: "automática, toda segunda-feira", prazoDias: 10 },
+  ibge_pib_municipios: {
+    como: "automática, toda segunda-feira (o IBGE publica um ano novo em dezembro)",
+    prazoDias: 10,
+  },
+  ibge_cempre: {
+    como: "automática, toda segunda-feira (o IBGE publica um ano novo no meio do ano)",
+    prazoDias: 10,
+  },
+  ibge_pam: {
+    como: "automática, toda segunda-feira (o IBGE publica um ano novo em setembro)",
+    prazoDias: 10,
+  },
+  ibge_ppm: {
+    como: "automática, toda segunda-feira (o IBGE publica um ano novo em setembro)",
+    prazoDias: 10,
+  },
+  tesouro_siconfi: {
+    como: "automática, toda segunda-feira (a prefeitura entrega as contas do ano até abril e o relatório do 6º bimestre até janeiro)",
+    prazoDias: 10,
+  },
+  fnde_siope: {
+    como: "automática, toda segunda-feira (o município declara ao FNDE; usamos o ano fechado)",
+    prazoDias: 10,
+  },
+  tse_eleicoes: {
+    como: "automática, toda segunda-feira (o TSE publica os números de cada eleição e as correções)",
+    prazoDias: 10,
+  },
+  anatel_acessos: {
+    como: "automática, toda segunda-feira (a Anatel publica os números de cada mês; usamos dezembro)",
+    prazoDias: 10,
+  },
+  inpe_queimadas: {
+    como: "automática, toda segunda-feira (o INPE publica o ano fechado no início do ano seguinte)",
+    prazoDias: 10,
+  },
   ms_cnes_estabelecimentos: { como: "manual, uma vez por mês", prazoDias: 40 },
+  sinisa: {
+    como: "manual, quando o Ministério das Cidades divulga um novo ano do SINISA (uma vez por ano)",
+    prazoDias: 400,
+  },
   inep_sinopse_educacao_basica: {
     como: "manual, quando o INEP publica uma nova Sinopse (uma vez por ano)",
     prazoDias: 400,

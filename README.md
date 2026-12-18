@@ -57,6 +57,7 @@ npm run dev            # http://localhost:3000 (ou a próxima porta livre)
 | `npm run ingestao:cnes`                   | rotina mensal: grava só o CNES (ver docs/operacao.md)                    |
 | `npm run ingestao:censo`                  | Censo 2022 por bairro e por área urbana/rural (sob demanda)              |
 | `npm run ingestao:ips`                    | IPS Brasil (bloqueado até a confirmação da licença dos dados)            |
+| `npm run ingestao:sinisa`                 | SINISA: água, esgoto e resíduos sólidos (uma vez por ano)                |
 
 ## Variáveis de ambiente
 

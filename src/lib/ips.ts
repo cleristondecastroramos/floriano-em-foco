@@ -7,7 +7,7 @@
  *   - a ingestão recusa gravar a fonte ips_brasil no banco (o modo seco continua funcionando);
  *   - o site não mostra a página /ips, a seção do IPS nem o link no sitemap.
  * Para publicar: confirmar a licença, trocar para true, aplicar a migração do farol
- * (20261220120000_farol_de_desempenho) e rodar `npm run ingestao:ips`. Ver docs/ingestao.md.
+ * (20261227120000_farol_de_desempenho) e rodar `npm run ingestao:ips`. Ver docs/ingestao.md.
  *
  * Este arquivo é lido pelo site e pelo pipeline: não importe nada com alias "@/" aqui.
  */

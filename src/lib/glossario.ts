@@ -21,16 +21,52 @@ export const termosIps: Termo[] = [
 
 const termosGerais: Termo[] = [
   {
+    id: "5g",
+    termo: "5G",
+    definicao:
+      "Quinta geração da telefonia celular, mais rápida que o 4G. Só funciona com aparelho, plano e antena compatíveis.",
+  },
+  {
+    id: "abstencao",
+    termo: "Abstenção",
+    definicao:
+      "Eleitores aptos que não foram votar numa eleição. Inclui quem se mudou para outra cidade e ainda não transferiu o título.",
+  },
+  {
+    id: "anatel",
+    termo: "Anatel",
+    definicao:
+      "Agência Nacional de Telecomunicações, que regula internet, telefone e TV por assinatura. Recebe das empresas o número de contratos e linhas em cada município.",
+  },
+  {
     id: "atendimento-ambulatorial-sus",
     termo: "Atendimento ambulatorial pelo SUS",
     definicao:
       "Consultas, exames e procedimentos feitos sem internação e pagos pelo Sistema Único de Saúde (SUS).",
   },
   {
+    id: "aterro-sanitario",
+    termo: "Aterro sanitário",
+    definicao:
+      "Local preparado para receber o lixo sem contaminar o solo e a água, com impermeabilização, drenagem e tratamento do chorume. Lixões e aterros controlados não têm essas proteções e são considerados destino inadequado.",
+  },
+  {
+    id: "banda-larga-fixa",
+    termo: "Banda larga fixa",
+    definicao:
+      "Internet que chega a um endereço por cabo, fibra, rádio ou satélite, contratada com um provedor. Cada contrato conta como um acesso.",
+  },
+  {
     id: "bolsa-familia",
     termo: "Bolsa Família",
     definicao:
       "Programa do governo federal que transfere renda todo mês para famílias em situação de pobreza. Para receber, a família precisa estar no Cadastro Único.",
+  },
+  {
+    id: "cadastro-central-de-empresas",
+    termo: "Cadastro Central de Empresas (CEMPRE)",
+    definicao:
+      "Cadastro do IBGE com as empresas e outras organizações formais (com CNPJ), inclusive órgãos públicos e entidades sem fins lucrativos. Informa quantas existem em cada município, quantas pessoas trabalham nelas e quanto ganham. Mudou de método em 2022.",
   },
   {
     id: "cadastro-unico",
@@ -55,6 +91,12 @@ const termosGerais: Termo[] = [
     termo: "CNES (Cadastro Nacional de Estabelecimentos de Saúde)",
     definicao:
       "Cadastro oficial do Ministério da Saúde com todos os estabelecimentos de saúde do país, públicos e privados: hospitais, postos, clínicas, consultórios e outros.",
+  },
+  {
+    id: "coleta-seletiva",
+    termo: "Coleta seletiva",
+    definicao:
+      "Coleta separada dos materiais recicláveis (papel, plástico, metal, vidro) e, às vezes, dos restos orgânicos, para que sejam reaproveitados.",
   },
   {
     id: "cras",
@@ -87,16 +129,46 @@ const termosGerais: Termo[] = [
       "Dia em que o valor foi gravado ou alterado neste site, a partir da fonte oficial. Não é o período a que o número se refere.",
   },
   {
+    id: "despesa-liquidada",
+    termo: "Despesa liquidada",
+    definicao:
+      "Gasto público já reconhecido: o serviço foi prestado ou o bem foi entregue, e a prefeitura confirmou que deve pagar. Pode ainda não ter sido pago. É a medida usada nos indicadores de gasto por área.",
+  },
+  {
     id: "educacao-basica",
     termo: "Educação básica",
     definicao:
       "Reúne a educação infantil (creche e pré-escola), o ensino fundamental e o ensino médio, além de modalidades como a educação de jovens e adultos (EJA) e a educação profissional.",
   },
   {
+    id: "eleitor-apto",
+    termo: "Eleitor apto",
+    definicao:
+      "Pessoa com título de eleitor válido no município, que pode votar na eleição. Não é o mesmo que morador: o título fica onde a pessoa se cadastrou.",
+  },
+  {
     id: "estimativa-de-populacao",
     termo: "Estimativa de população",
     definicao:
       "Cálculo anual do IBGE do número de moradores de cada município nos anos em que não há censo. Por ser estimativa, pode diferir do número contado no censo seguinte.",
+  },
+  {
+    id: "fibra-optica",
+    termo: "Fibra óptica",
+    definicao:
+      "Cabo que leva a internet por luz. É a tecnologia mais rápida e estável para internet fixa.",
+  },
+  {
+    id: "foco-de-queimada",
+    termo: "Foco de queimada",
+    definicao:
+      "Ponto de fogo na vegetação visto por um satélite, porque está bem mais quente que o terreno em volta. Um incêndio grande pode aparecer como vários focos, e uma queimada pequena ou sob nuvens pode não aparecer.",
+  },
+  {
+    id: "fundeb",
+    termo: "FUNDEB",
+    definicao:
+      "Fundo que reúne parte dos impostos de estados e municípios, com complemento da União, e redistribui o dinheiro conforme o número de alunos da educação básica. Pelo menos 70% dele deve pagar os profissionais da educação.",
   },
   {
     id: "ideb",
@@ -123,10 +195,28 @@ const termosGerais: Termo[] = [
       "Registro de um estudante em uma turma no Censo Escolar. O total de matrículas não é exatamente o número de pessoas estudando.",
   },
   {
+    id: "mde",
+    termo: "MDE (Manutenção e Desenvolvimento do Ensino)",
+    definicao:
+      "Gastos que contam para o mínimo constitucional da educação: salários de professores, construção e reforma de escolas, material e transporte escolar, entre outros. O município tem de aplicar nisso pelo menos 25% das receitas de impostos.",
+  },
+  {
+    id: "perdas-de-agua",
+    termo: "Perdas de água",
+    definicao:
+      "Água tratada que entra na rede e não chega ao consumidor, por vazamentos, ligações clandestinas ou falhas de medição.",
+  },
+  {
     id: "periodo-de-referencia",
     termo: "Período de referência",
     definicao:
       "Ano ou mês a que o número se refere. Por exemplo, matrículas de 2025 contam a situação do Censo Escolar de 2025.",
+  },
+  {
+    id: "pib",
+    termo: "PIB (Produto Interno Bruto)",
+    definicao:
+      "Soma do valor de tudo o que foi produzido num lugar durante o ano, descontado o que foi gasto para produzir. O IBGE calcula o PIB de cada município com cerca de dois anos de atraso.",
   },
   {
     id: "razao-de-sexo",
@@ -141,10 +231,28 @@ const termosGerais: Termo[] = [
       "Provas de português e matemática aplicadas pelo INEP a cada dois anos nas escolas. As notas entram no cálculo do Ideb.",
   },
   {
+    id: "satelite-de-referencia",
+    termo: "Satélite de referência",
+    definicao:
+      "Satélite que o INPE usa para contar os focos de queimada sempre do mesmo jeito, ano após ano. Desde 2002 é o AQUA, da NASA. Por isso os números servem para comparar anos, mas mostram só uma parte das queimadas.",
+  },
+  {
     id: "serie-historica",
     termo: "Série histórica",
     definicao:
       "Os valores de um mesmo indicador ao longo do tempo: por mês, por ano ou, no Ideb, a cada dois anos. Serve para ver se o número aumentou ou diminuiu.",
+  },
+  {
+    id: "sinisa",
+    termo: "SINISA",
+    definicao:
+      "Sistema Nacional de Informações em Saneamento Básico, do Ministério das Cidades. Reúne dados de água, esgoto, lixo e drenagem informados pelas empresas de saneamento e pelas prefeituras. Substituiu o SNIS a partir dos dados de 2023.",
+  },
+  {
+    id: "siope",
+    termo: "SIOPE",
+    definicao:
+      "Sistema do FNDE em que estados e municípios declaram quanto arrecadam e gastam com educação. O FNDE calcula a partir disso se os mínimos legais foram cumpridos.",
   },
   {
     id: "situacao-do-domicilio",
@@ -165,10 +273,34 @@ const termosGerais: Termo[] = [
       "Mostram o que aconteceu com os alunos no fim do ano: aprovados, reprovados ou que abandonaram a escola. As três taxas somam 100%.",
   },
   {
+    id: "tse",
+    termo: "TSE (Tribunal Superior Eleitoral)",
+    definicao:
+      "Tribunal que organiza as eleições no Brasil e publica, como dados abertos, o número de eleitores, de votos e de abstenções de cada município.",
+  },
+  {
     id: "unidade-basica-de-saude",
     termo: "Unidade básica de saúde (UBS)",
     definicao:
       "Posto ou centro de saúde do bairro, onde ficam as equipes de saúde da família. É o primeiro lugar de atendimento no SUS.",
+  },
+  {
+    id: "unidade-local",
+    termo: "Unidade local",
+    definicao:
+      "Endereço onde uma empresa ou organização funciona. Uma empresa com duas lojas na mesma cidade tem duas unidades locais.",
+  },
+  {
+    id: "valor-adicionado-bruto",
+    termo: "Valor adicionado bruto",
+    definicao:
+      "Valor que cada atividade (agropecuária, indústria, serviços, administração pública) acrescenta à economia: o que produziu menos o que consumiu para produzir. É a base do PIB.",
+  },
+  {
+    id: "zona-eleitoral",
+    termo: "Zona eleitoral",
+    definicao:
+      "Área atendida por um cartório eleitoral. Um município pode ter mais de uma zona, e uma zona pode atender mais de um município.",
   },
 ];
 

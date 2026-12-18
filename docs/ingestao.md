@@ -31,7 +31,7 @@ npm run ingestao -- --seco ibge_estimativas_populacao
 ```
 
 O modo seco não precisa de variáveis de ambiente: ele baixa, transforma, valida e mostra um
-resumo. A gravação real de IBGE e MDS roda no GitHub Actions; CNES e INEP rodam no computador
+resumo. A gravação real de IBGE, MDS e Tesouro roda no GitHub Actions; CNES e INEP rodam no computador
 do mantenedor (ver "Execução local").
 
 ## Execução local (CNES e INEP)
@@ -58,6 +58,7 @@ npm run ingestao:local             # grava CNES e INEP
 npm run ingestao:cnes              # rotina mensal: só o CNES (não baixa a Sinopse do INEP)
 npm run ingestao:censo             # Censo 2022 por bairro e por área (só quando o IBGE revisar)
 npm run ingestao:ips               # IPS Brasil (bloqueado até a licença; ver abaixo)
+npm run ingestao:sinisa            # SINISA: água, esgoto e resíduos (uma vez por ano)
 ```
 
 O **Censo 2022** (`ibge_censo_2022`) também roda só no computador, sob demanda: os arquivos
@@ -78,7 +79,7 @@ e a ingestão sem nomes de fonte a deixa de fora. O modo seco funciona
 
 **Publicar o IPS** (só com a licença dos dados confirmada por escrito):
 
-1. Mantenedor: aplicar a migração `20261220120000_farol_de_desempenho.sql` no Lovable Cloud
+1. Mantenedor: aplicar a migração `20261227120000_farol_de_desempenho.sql` no Lovable Cloud
    (`docs/migracoes.md`). Ela só acrescenta a coluna `farol`; o site atual continua funcionando.
 2. Trocar `IPS_PUBLICADO` para `true`, registrar a licença confirmada em `FONTE.licenca`
    (`pipeline/fontes/ips-brasil.ts`) e abrir o PR. O teste "fica bloqueado" e o e2e
@@ -123,7 +124,7 @@ autenticada a mais no pipeline para economizar um download que acontece uma vez 
 ## Agendamento (GitHub Actions)
 
 O workflow `.github/workflows/ingestao.yml` roda toda segunda-feira às 9h UTC (6h em Brasília),
-só com IBGE e MDS, e pode ser disparado à mão em _Actions → Ingestão de dados → Run workflow_,
+só com IBGE (população e economia), MDS, Tesouro (Siconfi), INPE (queimadas), Anatel (acessos), TSE (eleições) e FNDE (SIOPE), e pode ser disparado à mão em _Actions → Ingestão de dados → Run workflow_,
 escolhendo fontes e o modo seco. Para ativá-lo:
 
 1. Crie o token de ingestão e registre o hash no banco (ver `docs/migracoes.md`).

@@ -232,6 +232,7 @@ main:focus {
 }
 .axis-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 7px;
   border-bottom: 1px solid var(--border);
   padding-bottom: 13px;
@@ -738,14 +739,19 @@ summary:focus-visible {
   .example-notice svg {
     margin-top: 2px;
   }
+  /* Cinco eixos não cabem numa linha no celular: grade de até três colunas. */
   .axis-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
     gap: 3px;
   }
   .axis-tab {
-    flex: 1;
+    justify-content: flex-start;
     gap: 6px;
-    padding: 11px 6px;
-    font-size: 11px;
+    padding: 9px 8px;
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: left;
   }
   .axis-tab svg {
     width: 15px;

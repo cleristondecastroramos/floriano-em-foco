@@ -17,6 +17,11 @@ export const eixos = [
   { id: "saude", nome: "Saúde" },
   { id: "educacao", nome: "Educação" },
   { id: "assistencia_social", nome: "Assistência Social" },
+  { id: "economia", nome: "Economia e trabalho" },
+  { id: "saneamento", nome: "Saneamento" },
+  { id: "meio_ambiente", nome: "Meio ambiente" },
+  { id: "conectividade", nome: "Conectividade" },
+  { id: "participacao", nome: "Participação" },
   { id: "contexto", nome: "Contexto" },
 ] as const;
 
@@ -26,6 +31,11 @@ const nomesDosEixos: Record<EixoDoBanco, string> = {
   saude: "Saúde",
   educacao: "Educação",
   assistencia_social: "Assistência Social",
+  economia: "Economia e trabalho",
+  saneamento: "Saneamento",
+  meio_ambiente: "Meio ambiente",
+  conectividade: "Conectividade",
+  participacao: "Participação",
   contexto: "Contexto do município",
 };
 

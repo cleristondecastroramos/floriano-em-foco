@@ -205,6 +205,52 @@ describe("ingestao_carregar", () => {
     expect(rows).toEqual([{ granularidade: "bienal", valor: "5.4" }]);
   });
 
+  it("aceita os eixos novos da Fase E, antes de contexto", async () => {
+    const economia = lote([], {
+      indicadores: [
+        {
+          codigo: "teste_pib",
+          eixo: "economia",
+          nome: "PIB de teste",
+          descricao: "Produto interno bruto",
+          unidade: "milhões de reais",
+          nivel_territorial: "municipio",
+        },
+      ],
+    });
+    economia.valores = [
+      {
+        indicador_codigo: "teste_pib",
+        territorio_codigo: "2203909",
+        periodo: "2023-01-01",
+        valor: 1693.5,
+        situacao: "ok",
+        observacao: null,
+      },
+    ];
+    await carregar(economia);
+    const { rows } = await comoAnon(() =>
+      db.query<{ eixo: string }>(
+        "select eixo::text from public.v_indicadores_recentes where indicador_codigo = 'teste_pib'",
+      ),
+    );
+    expect(rows).toEqual([{ eixo: "economia" }]);
+    const ordem = await db.query<{ eixos: string[] }>(
+      "select enum_range(null::public.eixo)::text[] as eixos",
+    );
+    expect(ordem.rows[0]?.eixos).toEqual([
+      "saude",
+      "educacao",
+      "assistencia_social",
+      "economia",
+      "saneamento",
+      "meio_ambiente",
+      "conectividade",
+      "participacao",
+      "contexto",
+    ]);
+  });
+
   const falhar = (fonte: Record<string, unknown>) =>
     comoAnon(() =>
       db.query<{ id: number }>(

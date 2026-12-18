@@ -1,0 +1,289 @@
+{
+  "1994": {
+    "arquivo": "detalhe_votacao_munzona_1994_PI.csv",
+    "tipo": "geral",
+    "data": "03/10/1994",
+    "zonas": [
+      {
+        "zona": "-3",
+        "aptos": 30885,
+        "comparecimento": 22915,
+        "abstencoes": 7970
+      }
+    ]
+  },
+  "1996": {
+    "arquivo": "detalhe_votacao_munzona_1996_PI.csv",
+    "tipo": "municipal",
+    "data": "03/10/1996",
+    "zonas": [
+      {
+        "zona": "-3",
+        "aptos": 32653,
+        "comparecimento": 23767,
+        "abstencoes": 8886
+      }
+    ]
+  },
+  "1998": {
+    "arquivo": "detalhe_votacao_munzona_1998_PI.csv",
+    "tipo": "geral",
+    "data": "04/10/1998",
+    "zonas": [
+      {
+        "zona": "9",
+        "aptos": 16152,
+        "comparecimento": 11408,
+        "abstencoes": 4744
+      },
+      {
+        "zona": "61",
+        "aptos": 17864,
+        "comparecimento": 12431,
+        "abstencoes": 5433
+      }
+    ]
+  },
+  "2000": {
+    "arquivo": "detalhe_votacao_munzona_2000_PI.csv",
+    "tipo": "municipal",
+    "data": "01/10/2000",
+    "zonas": [
+      {
+        "zona": "61",
+        "aptos": 15437,
+        "comparecimento": 14118,
+        "abstencoes": 1319
+      },
+      {
+        "zona": "9",
+        "aptos": 12531,
+        "comparecimento": 11480,
+        "abstencoes": 1051
+      }
+    ]
+  },
+  "2002": {
+    "arquivo": "detalhe_votacao_munzona_2002_PI.csv",
+    "tipo": "geral",
+    "data": "06/10/2002",
+    "zonas": [
+      {
+        "zona": "61",
+        "aptos": 17749,
+        "comparecimento": 15018,
+        "abstencoes": 2731
+      },
+      {
+        "zona": "9",
+        "aptos": 14067,
+        "comparecimento": 12126,
+        "abstencoes": 1941
+      }
+    ]
+  },
+  "2004": {
+    "arquivo": "detalhe_votacao_munzona_2004_PI.csv",
+    "tipo": "municipal",
+    "data": "03/10/2004",
+    "zonas": [
+      {
+        "zona": "9",
+        "aptos": 15527,
+        "comparecimento": 13227,
+        "abstencoes": 2300
+      },
+      {
+        "zona": "61",
+        "aptos": 19901,
+        "comparecimento": 17014,
+        "abstencoes": 2887
+      }
+    ]
+  },
+  "2006": {
+    "arquivo": "detalhe_votacao_munzona_2006_PI.csv",
+    "tipo": "geral",
+    "data": "01/10/2006",
+    "zonas": [
+      {
+        "zona": "61",
+        "aptos": 20787,
+        "comparecimento": 17187,
+        "abstencoes": 3600
+      },
+      {
+        "zona": "9",
+        "aptos": 16387,
+        "comparecimento": 13486,
+        "abstencoes": 2901
+      }
+    ]
+  },
+  "2008": {
+    "arquivo": "detalhe_votacao_munzona_2008_PI.csv",
+    "tipo": "municipal",
+    "data": "05/10/2008",
+    "zonas": [
+      {
+        "zona": "61",
+        "aptos": 22008,
+        "comparecimento": 18491,
+        "abstencoes": 3517
+      },
+      {
+        "zona": "9",
+        "aptos": 16719,
+        "comparecimento": 13876,
+        "abstencoes": 2843
+      }
+    ]
+  },
+  "2010": {
+    "arquivo": "detalhe_votacao_munzona_2010_PI.csv",
+    "tipo": "geral",
+    "data": "03/10/2010",
+    "zonas": [
+      {
+        "zona": "9",
+        "aptos": 17229,
+        "comparecimento": 13784,
+        "abstencoes": 3445
+      },
+      {
+        "zona": "61",
+        "aptos": 22834,
+        "comparecimento": 18247,
+        "abstencoes": 4587
+      }
+    ]
+  },
+  "2012": {
+    "arquivo": "detalhe_votacao_munzona_2012_PI.csv",
+    "tipo": "municipal",
+    "data": "07/10/2012",
+    "zonas": [
+      {
+        "zona": "9",
+        "aptos": 14828,
+        "comparecimento": 13478,
+        "abstencoes": 1350
+      },
+      {
+        "zona": "61",
+        "aptos": 22573,
+        "comparecimento": 20753,
+        "abstencoes": 1820
+      }
+    ]
+  },
+  "2014": {
+    "arquivo": "detalhe_votacao_munzona_2014_PI.csv",
+    "tipo": "geral",
+    "data": "05/10/2014",
+    "zonas": [
+      {
+        "zona": "61",
+        "aptos": 23668,
+        "comparecimento": 20019,
+        "abstencoes": 3649
+      },
+      {
+        "zona": "9",
+        "aptos": 15724,
+        "comparecimento": 13386,
+        "abstencoes": 2338
+      }
+    ]
+  },
+  "2016": {
+    "arquivo": "detalhe_votacao_munzona_2016_PI.csv",
+    "tipo": "municipal",
+    "data": "02/10/2016",
+    "zonas": [
+      {
+        "zona": "61",
+        "aptos": 25284,
+        "comparecimento": 21737,
+        "abstencoes": 3547
+      },
+      {
+        "zona": "9",
+        "aptos": 16722,
+        "comparecimento": 14246,
+        "abstencoes": 2476
+      }
+    ]
+  },
+  "2018": {
+    "arquivo": "detalhe_votacao_munzona_2018_PI.csv",
+    "tipo": "geral",
+    "data": "07/10/2018",
+    "zonas": [
+      {
+        "zona": "9",
+        "aptos": 42746,
+        "comparecimento": 34233,
+        "abstencoes": 8513
+      }
+    ]
+  },
+  "2020": {
+    "arquivo": "detalhe_votacao_munzona_2020_PI.csv",
+    "tipo": "municipal",
+    "data": "15/11/2020",
+    "zonas": [
+      {
+        "zona": "61",
+        "aptos": 21514,
+        "comparecimento": 17176,
+        "abstencoes": 4338
+      },
+      {
+        "zona": "9",
+        "aptos": 21365,
+        "comparecimento": 16808,
+        "abstencoes": 4557
+      }
+    ]
+  },
+  "2022": {
+    "arquivo": "detalhe_votacao_munzona_2022_PI.csv",
+    "tipo": "geral",
+    "data": "02/10/2022",
+    "zonas": [
+      {
+        "zona": "9",
+        "aptos": 44326,
+        "comparecimento": 35748,
+        "abstencoes": 8578
+      }
+    ]
+  },
+  "2024": {
+    "arquivo": "detalhe_votacao_munzona_2024_PI.csv",
+    "tipo": "municipal",
+    "data": "06/10/2024",
+    "zonas": [
+      {
+        "zona": "9",
+        "aptos": 44600,
+        "comparecimento": 36375,
+        "abstencoes": 8225
+      }
+    ]
+  },
+  "2026": {
+    "arquivo": "detalhe_votacao_munzona_2026_PI.csv",
+    "tipo": "geral",
+    "data": "04/10/2026",
+    "zonas": [
+      {
+        "zona": "9",
+        "aptos": 44923,
+        "comparecimento": 36689,
+        "abstencoes": 8234
+      }
+    ]
+  }
+}

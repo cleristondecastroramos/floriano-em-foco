@@ -14,14 +14,24 @@ import {
   type ResultadoCarga,
 } from "./cliente.ts";
 import type { Fonte, Lote } from "./lote.ts";
+import * as anatelAcessos from "./fontes/anatel-acessos.ts";
 import * as cnesEstabelecimentos from "./fontes/cnes-estabelecimentos.ts";
 import * as ibgeCenso2022 from "./fontes/ibge-censo-2022.ts";
 import * as ibgePopulacao from "./fontes/ibge-populacao.ts";
+import * as inpeQueimadas from "./fontes/inpe-queimadas.ts";
 import * as ipsBrasil from "./fontes/ips-brasil.ts";
 import * as inepIdeb from "./fontes/inep-ideb.ts";
 import * as inepRendimento from "./fontes/inep-rendimento.ts";
 import * as inepSinopse from "./fontes/inep-sinopse.ts";
+import * as ibgeCempre from "./fontes/ibge-cempre.ts";
+import * as ibgePam from "./fontes/ibge-pam.ts";
+import * as ibgePibMunicipios from "./fontes/ibge-pib-municipios.ts";
+import * as ibgePpm from "./fontes/ibge-ppm.ts";
 import * as mdsMisocial from "./fontes/mds-misocial.ts";
+import * as sinisa from "./fontes/sinisa.ts";
+import * as fndeSiope from "./fontes/fnde-siope.ts";
+import * as tesouroSiconfi from "./fontes/tesouro-siconfi.ts";
+import * as tseEleicoes from "./fontes/tse-eleicoes.ts";
 
 export type ModuloFonte = {
   CODIGO_FONTE: string;
@@ -43,6 +53,16 @@ export const fontes: readonly ModuloFonte[] = [
   inepIdeb,
   inepRendimento,
   mdsMisocial,
+  tesouroSiconfi,
+  ibgePibMunicipios,
+  ibgeCempre,
+  ibgePam,
+  ibgePpm,
+  sinisa,
+  inpeQueimadas,
+  anatelAcessos,
+  tseEleicoes,
+  fndeSiope,
   ipsBrasil,
 ];
 

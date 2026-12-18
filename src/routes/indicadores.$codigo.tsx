@@ -191,7 +191,11 @@ function PaginaIndicador() {
             </p>
           )}
           <details className="table-details" open={serie.length <= 12}>
-            <summary>Ver os {serie.length} valores em tabela</summary>
+            <summary>
+              {serie.length === 1
+                ? "Ver o valor em tabela"
+                : `Ver os ${serie.length} valores em tabela`}
+            </summary>
             <TabelaSerie
               serie={serie}
               granularidade={indicador.granularidade}

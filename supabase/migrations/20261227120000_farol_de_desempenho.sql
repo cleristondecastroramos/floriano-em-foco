@@ -11,7 +11,7 @@
 
 begin;
 
-insert into interno.migracoes (nome) values ('20261220120000_farol_de_desempenho');
+insert into interno.migracoes (nome) values ('20261227120000_farol_de_desempenho');
 
 create type public.farol as enum ('forte', 'neutro', 'fraco', 'sem_informacao');
 

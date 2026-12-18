@@ -6,14 +6,14 @@ vez em que aparecem.
 
 ## Peças do sistema
 
-| Peça                | Para que serve                                   | Onde fica                                           |
-| ------------------- | ------------------------------------------------ | --------------------------------------------------- |
-| Site                | páginas públicas                                 | Vercel (plano Hobby), `floriano-em-foco.vercel.app` |
-| Banco de dados      | números, fontes e registro das cargas            | Lovable Cloud (Postgres/Supabase)                   |
-| Código              | site, ingestão, testes e documentação            | GitHub, `cleristondecastroramos/floriano-em-foco`   |
-| Ingestão automática | IBGE e MDS, toda segunda-feira às 6h de Brasília | GitHub Actions, workflow "Ingestão de dados"        |
-| Ingestão manual     | CNES (mensal) e INEP (anual)                     | computador do mantenedor (`npm run ingestao:cnes`)  |
-| Medição de acessos  | quantas vezes cada página foi vista, sem cookies | GoatCounter, `cleriston.goatcounter.com`            |
+| Peça                | Para que serve                                                                                                                                               | Onde fica                                           |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| Site                | páginas públicas                                                                                                                                             | Vercel (plano Hobby), `floriano-em-foco.vercel.app` |
+| Banco de dados      | números, fontes e registro das cargas                                                                                                                        | Lovable Cloud (Postgres/Supabase)                   |
+| Código              | site, ingestão, testes e documentação                                                                                                                        | GitHub, `cleristondecastroramos/floriano-em-foco`   |
+| Ingestão automática | IBGE (população e economia), MDS, Tesouro (Siconfi), INPE (queimadas), Anatel (acessos), TSE (eleições) e FNDE (SIOPE), toda segunda-feira às 6h de Brasília | GitHub Actions, workflow "Ingestão de dados"        |
+| Ingestão manual     | CNES (mensal) e INEP (anual)                                                                                                                                 | computador do mantenedor (`npm run ingestao:cnes`)  |
+| Medição de acessos  | quantas vezes cada página foi vista, sem cookies                                                                                                             | GoatCounter, `cleriston.goatcounter.com`            |
 
 "Carga" é uma execução da ingestão para uma fonte: baixa os números oficiais, confere e grava.
 Cada carga fica registrada no banco, com data e resultado.
@@ -65,6 +65,11 @@ workflow agendado falha.
 - **IPS Brasil (quando publicado):** a cada edição nova do IPS, siga "Edição nova" em
   `docs/ingestao.md` (inclui reler o farol na página do município) e, depois do merge, rode
   `npm run ingestao:ips`. Enquanto a licença dos dados não for confirmada, nada a fazer.
+- **SINISA (em dezembro, quando o Ministério das Cidades divulga um ano novo):** na página de
+  resultados do SINISA, veja se Floriano voltou às planilhas de água e esgoto e se saiu a de
+  resíduos sólidos do ano seguinte. Troque os endereços e os nomes de arquivo em `ARQUIVOS`, no
+  arquivo `pipeline/fontes/sinisa.ts`, confira com `npm run ingestao -- --seco sinisa`, abra um
+  PR e, depois do merge, rode `npm run ingestao:sinisa` (baixa cerca de 50 MB).
 - **Tokens:** troque os dois tokens de ingestão (ver [Tokens](#tokens-de-ingestao)).
 - **Dependências:** rode `npm audit` e `npm outdated`; atualize em um PR, com o CI verde.
 
@@ -124,7 +129,7 @@ Existem dois tokens, cada um com um registro em `interno.tokens_ingestao`:
 ## Cuidados com as contas
 
 - **GitHub:** o agendamento é desligado pelo próprio GitHub depois de 60 dias sem atividade no
-  repositório. Se a `/situacao` mostrar IBGE e MDS atrasados, reative o workflow na aba _Actions_.
+  repositório. Se a `/situacao` mostrar IBGE, MDS e Tesouro atrasados, reative o workflow na aba _Actions_.
 - **Vercel (Hobby):** uso não comercial. Fique atento aos avisos de limite por e-mail.
 - **Lovable Cloud:** acompanhe o uso no painel do projeto; o banco é pequeno (menos de mil valores
   por fonte), mas cada carga e cada visita usam recursos.

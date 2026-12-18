@@ -29,14 +29,24 @@ describe("situação das fontes", () => {
 
   it("tem rotina para cada fonte implementada no pipeline", () => {
     expect(Object.keys(rotinas).sort()).toEqual([
+      "anatel_acessos",
+      "fnde_siope",
+      "ibge_cempre",
       "ibge_censo_2022",
       "ibge_estimativas_populacao",
+      "ibge_pam",
+      "ibge_pib_municipios",
+      "ibge_ppm",
       "inep_ideb",
       "inep_sinopse_educacao_basica",
       "inep_taxas_rendimento",
+      "inpe_queimadas",
       "ips_brasil",
       "mds_misocial",
       "ms_cnes_estabelecimentos",
+      "sinisa",
+      "tesouro_siconfi",
+      "tse_eleicoes",
     ]);
   });
 });

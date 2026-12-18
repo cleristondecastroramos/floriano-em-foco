@@ -27,23 +27,24 @@ O **Lovable Cloud** continua apenas como backend (banco Postgres/Supabase). Leia
 
 ## Comandos
 
-| Ação                   | Comando                                       |
-| ---------------------- | --------------------------------------------- |
-| Instalar               | `npm install` (CI: `npm ci`)                  |
-| Desenvolvimento        | `npm run dev` (porta 3000 ou a próxima livre) |
-| Build                  | `npm run build`                               |
-| Pré-visualizar build   | `npm run preview`                             |
-| Lint                   | `npm run lint`                                |
-| Formatar / conferir    | `npm run format` / `npm run format:check`     |
-| Typecheck              | `npm run typecheck`                           |
-| Testes                 | `npm test` (ou `npm run test:watch`)          |
-| Testes de navegador    | `npm run test:e2e` (Playwright + axe)         |
-| Ingestão (sem gravar)  | `npm run ingestao -- --seco`                  |
-| Ingestão CNES e INEP   | `npm run ingestao:local` (no computador)      |
-| Rotina mensal do CNES  | `npm run ingestao:cnes` (no computador)       |
-| Censo 2022 (bairros)   | `npm run ingestao:censo` (no computador)      |
-| IPS Brasil (bloqueado) | `npm run ingestao:ips` (no computador)        |
-| Malha do mapa (IBGE)   | `npm run geo:malha` (grava em `public/geo/`)  |
+| Ação                  | Comando                                       |
+| --------------------- | --------------------------------------------- |
+| Instalar              | `npm install` (CI: `npm ci`)                  |
+| Desenvolvimento       | `npm run dev` (porta 3000 ou a próxima livre) |
+| Build                 | `npm run build`                               |
+| Pré-visualizar build  | `npm run preview`                             |
+| Lint                  | `npm run lint`                                |
+| Formatar / conferir   | `npm run format` / `npm run format:check`     |
+| Typecheck             | `npm run typecheck`                           |
+| Testes                | `npm test` (ou `npm run test:watch`)          |
+| Testes de navegador   | `npm run test:e2e` (Playwright + axe)         |
+| Ingestão (sem gravar) | `npm run ingestao -- --seco`                  |
+| Ingestão CNES e INEP  | `npm run ingestao:local` (no computador)      |
+| Rotina mensal do CNES | `npm run ingestao:cnes` (no computador)       |
+| Censo 2022 (bairros)  | `npm run ingestao:censo` (no computador)      |
+| SINISA (saneamento)   | `npm run ingestao:sinisa` (no computador)     |
+| IPS Brasil (edições)  | `npm run ingestao:ips` (no computador)        |
+| Malha do mapa (IBGE)  | `npm run geo:malha` (grava em `public/geo/`)  |
 
 O CI (`.github/workflows/ci.yml`) roda lint, formatação, typecheck, testes e build em cada PR,
 e os testes de navegador (Playwright, desktop e celular, com axe-core) contra o build de produção.
@@ -111,6 +112,10 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
 - Arquivos `*.server.ts` só rodam no servidor; `*.functions.ts` e rotas vão para o bundle do
   cliente — não importar código com segredos no topo desses arquivos.
 - Seleção de eixo fica no search param da URL (`?eixo=`), para links e recarregamentos.
+- Eixos (tipo `public.eixo`): `saude`, `educacao`, `assistencia_social`, `economia`, `saneamento`, `meio_ambiente`,
+  `conectividade`, `participacao` e `contexto`.
+  Eixo novo exige migração (`alter type ... add value`), `pipeline/lote.ts`, `src/types/banco.ts`
+  e `src/lib/indicadores.ts` (nome e ordem da aba) e o ícone em `src/routes/index.tsx`.
 - Leituras públicas via server function com chave publishable e sem sessão: as políticas
   RLS de SELECT controlam o acesso.
 - Estados de carregamento, vazio e erro usam `src/components/estados.tsx`.
@@ -140,7 +145,7 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
   município (`pipeline/fontes/dados/ips-farol.json`), tabela por edição sem gráfico de linha, e
   sempre o aviso de comparabilidade e a explicação do grupo de 50 municípios. O IPS não entra
   nos cartões da home (`listarIndicadores` exclui a fonte). A coluna `valores.farol` só existe
-  depois da migração `20261220120000_farol_de_desempenho`: só `obterIps` a lê.
+  depois da migração `20261227120000_farol_de_desempenho`: só `obterIps` a lê.
 - Consultas de cartões e séries **sempre filtram pelo território** (`CODIGO_IBGE_FLORIANO`):
   as views têm uma linha por território, inclusive bairros e área urbana/rural.
 - Arquivos com fim de linha LF (`.gitattributes`).

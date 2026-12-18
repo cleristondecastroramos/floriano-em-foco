@@ -4,6 +4,11 @@ import { expect, test } from "@playwright/test";
 const paginas = [
   "/",
   "/?eixo=assistencia_social",
+  "/?eixo=economia",
+  "/?eixo=saneamento",
+  "/?eixo=meio_ambiente",
+  "/?eixo=conectividade",
+  "/?eixo=participacao",
   "/indicadores/mds_cadunico_familias",
   "/indicadores/cnes_hospitais",
   "/glossario",

@@ -5,7 +5,17 @@ import { z } from "zod";
 // tempo de execução com estes esquemas: se uma migração mudar a view, o erro aparece
 // na leitura, não na tela.
 
-export const eixosDoBanco = ["saude", "educacao", "assistencia_social", "contexto"] as const;
+export const eixosDoBanco = [
+  "saude",
+  "educacao",
+  "assistencia_social",
+  "economia",
+  "saneamento",
+  "meio_ambiente",
+  "conectividade",
+  "participacao",
+  "contexto",
+] as const;
 export const situacoesValor = ["ok", "suprimido", "indisponivel"] as const;
 export const granularidades = ["anual", "bienal", "mensal"] as const;
 export const niveisTerritoriais = [
@@ -94,7 +104,7 @@ export const colunasValorSerie = Object.keys(esquemaValorSerie.shape).join(", ")
 
 /**
  * IPS Brasil: valores de Floriano com o farol (v_valores, coluna criada em
- * 20261220120000_farol_de_desempenho). Só é lido quando IPS_PUBLICADO é true, porque a coluna
+ * 20261227120000_farol_de_desempenho). Só é lido quando IPS_PUBLICADO é true, porque a coluna
  * não existe no banco antes dessa migração.
  */
 export const esquemaValorIps = z.object({

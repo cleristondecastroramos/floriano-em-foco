@@ -201,6 +201,47 @@ texto e com essa explicação.
 comparáveis. Por isso as páginas do IPS mostram uma tabela por edição, sem gráfico de linha, e
 o aviso aparece em toda tela com mais de uma edição.
 
+## IBGE — Economia e trabalho (SIDRA)
+
+Quatro fontes do IBGE, todas lidas pela API de agregados v3 só para Floriano (`N6[2203909]`),
+com o código comum em `pipeline/fontes/sidra.ts`. Indicadores no eixo **`economia`** (aba
+"Economia e trabalho", criada pela migração `20261221120000_eixo_economia.sql`), anuais.
+Licença: dado público do IBGE; as tabelas não indicam licença específica. Carga automática,
+toda segunda-feira (GitHub Actions). Tabelas e códigos conferidos nos metadados em 17/12/2026.
+
+Símbolos do SIDRA: `X` → suprimido; `...` (não disponível) e `..` (não se aplica) **não geram
+linha**, porque o IBGE não publicou o número; outros símbolos (como `-`) → indisponível.
+Valores em reais são correntes, sem correção pela inflação.
+
+| Fonte (código)        | Tabela | Indicador                        | Variável (categoria) | Unidade          | Períodos  |
+| --------------------- | ------ | -------------------------------- | -------------------- | ---------------- | --------- |
+| `ibge_pib_municipios` | 5938   | `ibge_pib`                       | 37 ÷ 1.000           | milhões de reais | 2002–2023 |
+|                       |        | `ibge_vab_agropecuaria`          | 516                  | %                | 2002–2021 |
+|                       |        | `ibge_vab_industria`             | 520                  | %                | 2002–2021 |
+|                       |        | `ibge_vab_servicos`              | 6574                 | %                | 2002–2021 |
+|                       |        | `ibge_vab_administracao_publica` | 528                  | %                | 2002–2021 |
+| `ibge_cempre`         | 9509   | `ibge_cempre_unidades_locais`    | 706                  | unidades locais  | 2022–2024 |
+|                       |        | `ibge_cempre_pessoal_ocupado`    | 707                  | pessoas          | 2022–2024 |
+|                       |        | `ibge_cempre_assalariados`       | 708                  | pessoas          | 2022–2024 |
+|                       |        | `ibge_cempre_salario_medio`      | 1606                 | salários mínimos | 2022–2024 |
+| `ibge_pam`            | 5457   | `ibge_pam_valor_lavouras`        | 215 (782: 0) ÷ 1.000 | milhões de reais | 2002–2025 |
+| `ibge_ppm`            | 74     | `ibge_ppm_valor_producao_animal` | 215 (80: 0) ÷ 1.000  | milhões de reais | 2002–2025 |
+|                       | 3939   | `ibge_ppm_bovinos`               | 105 (79: 2670)       | cabeças          | 2002–2025 |
+|                       |        | `ibge_ppm_caprinos`              | 105 (79: 2681)       | cabeças          | 2002–2025 |
+|                       |        | `ibge_ppm_ovinos`                | 105 (79: 2677)       | cabeças          | 2002–2025 |
+|                       |        | `ibge_ppm_suinos`                | 105 (79: 32794)      | cabeças          | 2002–2025 |
+|                       |        | `ibge_ppm_galinaceos`            | 105 (79: 32796)      | cabeças          | 2002–2025 |
+
+**Setores do PIB.** Para Floriano, a tabela 5938 traz a participação das atividades no valor
+adicionado só até 2021 (2022 e 2023 vêm como `...`).
+
+**CEMPRE.** O IBGE mudou o método do Cadastro Central de Empresas em 2022 (Floriano: 1.856
+unidades locais em 2021 na tabela 1685 e 3.045 em 2022 na tabela 9509). Por decisão do projeto, a
+série antiga não é publicada: as duas não se comparam.
+
+**PAM e PPM.** As tabelas começam em 1974, com moedas anteriores ao real até 1993; usamos de
+2002 em diante, como o PIB.
+
 ## IBGE — Estimativas da população residente
 
 | Campo         | Valor                                                        |
@@ -335,6 +376,230 @@ administrativa "Total"). Unidade: %, uma casa decimal.
 
 Aprovação, reprovação e abandono somam 100% em cada etapa; a reprovação não é publicada aqui.
 "--" (etapa sem matrícula) vira `indisponivel`; qualquer outra marca faz a carga falhar.
+
+## Tesouro Nacional — Siconfi (finanças públicas)
+
+| Campo         | Valor                                                                                                     |
+| ------------- | --------------------------------------------------------------------------------------------------------- |
+| Código        | `tesouro_siconfi` (`pipeline/fontes/tesouro-siconfi.ts`)                                                  |
+| Órgão         | Tesouro Nacional (dados informados pela prefeitura)                                                       |
+| Endereço      | API de dados abertos do Siconfi: `https://apidatalake.tesouro.gov.br/ords/siconfi/tt/` (`dca` e `rreo`)   |
+| Periodicidade | anual (contas do ano entregues até abril; RREO do 6º bimestre até janeiro); retificações possíveis        |
+| Território    | só Floriano (`id_ente=2203909`)                                                                           |
+| Período       | exercício (`2024-01-01` = ano de 2024)                                                                    |
+| Licença       | **ODbL** (conjuntos `api-dca-entes` e `api-rreo-entes` do Tesouro Transparente, conferidos em 17/12/2026) |
+| Execução      | automática, toda segunda-feira (GitHub Actions)                                                           |
+
+**Licença ODbL.** Exige atribuição e que bases derivadas sejam oferecidas sob a mesma licença. A
+licença fica em `fontes.licenca`, e cada valor traz na `observacao` (que vai para o CSV) a
+origem: "Siconfi/Tesouro Nacional, DCA 2024 (Anexo I-E, despesa liquidada), licença ODbL".
+
+**Despesa por função** — DCA (Declaração de Contas Anuais), Anexo I-E, coluna "Despesas
+Liquidadas", de 2015 em diante. O total é a linha "Despesas Exceto Intraorçamentárias" (até 2016
+o rótulo vinha entre parênteses). As funções aparecem uma vez, sem as intraorçamentárias.
+
+| Indicador                                  | Aba         | Unidade          | Fórmula                                    |
+| ------------------------------------------ | ----------- | ---------------- | ------------------------------------------ |
+| `tesouro_despesa_total`                    | Contexto    | milhões de reais | total ÷ 1.000.000                          |
+| `tesouro_despesa_saude`                    | Saúde       | milhões de reais | função 10 – Saúde ÷ 1.000.000              |
+| `tesouro_despesa_saude_participacao`       | Saúde       | %                | 100 × função 10 ÷ total                    |
+| `tesouro_despesa_educacao`                 | Educação    | milhões de reais | função 12 – Educação ÷ 1.000.000           |
+| `tesouro_despesa_educacao_participacao`    | Educação    | %                | 100 × função 12 ÷ total                    |
+| `tesouro_despesa_assistencia`              | Assistência | milhões de reais | função 08 – Assistência Social ÷ 1.000.000 |
+| `tesouro_despesa_assistencia_participacao` | Assistência | %                | 100 × função 08 ÷ total                    |
+
+Valores em reais correntes, sem correção pela inflação.
+
+**Mínimos legais** — RREO (Relatório Resumido da Execução Orçamentária) do 6º bimestre, Anexo 14
+(demonstrativo simplificado), coluna "% Aplicado Até o Bimestre"; o mínimo do ano ("% Mínimo a
+Aplicar no Exercício") vai na `observacao`. Para Floriano essas linhas só existem de **2023** em
+diante. Os mínimos da **educação** (25% em MDE e 70% do Fundeb) vêm do SIOPE (`fnde_siope`, de
+2008 em diante); os do Siconfi foram retirados pela migração
+`20261226120000_remove_minimos_educacao_siconfi.sql` para não haver dois números para a mesma
+coisa.
+
+| Indicador              | Aba   | Conta (`cod_conta`, início)                                 | Mínimo |
+| ---------------------- | ----- | ----------------------------------------------------------- | ------ |
+| `tesouro_minimo_saude` | Saúde | `AplicacaoTotalDasDespesasComAcoesEServicosPublicosDeSaude` | 15%    |
+
+Exercício ainda não entregue vem vazio da API e não gera valor. Conta ausente ou repetida num
+exercício entregue interrompe a carga.
+
+## FNDE — SIOPE (aplicação mínima em educação)
+
+| Campo         | Valor                                                                                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Código        | `fnde_siope` (`pipeline/fontes/fnde-siope.ts`)                                                                                                     |
+| Órgão         | Fundo Nacional de Desenvolvimento da Educação (FNDE), a partir do que o município declara                                                          |
+| Endereço      | serviço OData `www.fnde.gov.br/olinda-ide/servico/DADOS_ABERTOS_SIOPE/versao/v1/odata`, função `Indicadores_Siope(Ano_Consulta, Num_Peri, Sig_UF)` |
+| Periodicidade | anual até 2016 (período 1); bimestral de 2017 em diante (usamos o 6º bimestre)                                                                     |
+| Território    | só Floriano (`COD_MUNI` = `220390`, código IBGE sem o dígito verificador)                                                                          |
+| Licença       | **Open Data Commons Open Database License (ODbL)** (dados.gov.br): citar o FNDE e manter a mesma licença em bases derivadas                        |
+| Execução      | automática, toda segunda-feira (GitHub Actions); uma consulta pequena por ano                                                                      |
+
+Os indicadores são os **calculados pelo FNDE**; não recalculamos nada. A consulta filtra no
+servidor o município e os indicadores `COD_EXIB` 1.1 e 1.2. Só entram anos fechados; o último ano
+pode faltar (ainda não declarado). Um ano antigo sem declaração fica **indisponível**.
+
+**Conferência.** O nome oficial do indicador tem de continuar o mesmo (ele ganhou referências a
+portarias ao longo dos anos, e o mínimo do Fundeb mudou de 60% para 70% em 2021); valor que não
+seja um número não negativo, linha de outro ano, período ou município param a carga. O nome
+oficial do ano fica na observação de cada valor.
+
+| Indicador                  | `COD_EXIB` | O que mede                                                             | Anos      |
+| -------------------------- | ---------- | ---------------------------------------------------------------------- | --------- |
+| `siope_mde`                | 1.1        | % das receitas de impostos e transferências aplicado em MDE (mín. 25%) | 2008–2025 |
+| `siope_fundeb_remuneracao` | 1.2        | % do Fundeb na remuneração (mín. 60% até 2020; 70% desde 2021)         | 2008–2025 |
+
+Eixo **`educacao`**. Muitos outros indicadores do SIOPE vêm como `0` onde o zero não faz sentido
+(por exemplo, despesa com pessoal), por isso só usamos esses dois.
+
+**SIOPS (saúde): adiado.** Em 18/12/2026 a API pública do SIOPS
+(`siops-consulta-publica-api.saude.gov.br`) estava sem documentação no ar, e o Fundo Nacional de
+Saúde só publicava receitas e despesas brutas, sem licença indicada. Entra quando houver fonte
+aberta documentada com os indicadores municipais.
+
+## TSE — eleitores aptos e abstenção (participação)
+
+| Campo         | Valor                                                                                                                                           |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Código        | `tse_eleicoes` (`pipeline/fontes/tse-eleicoes.ts`)                                                                                              |
+| Órgão         | Tribunal Superior Eleitoral (TSE)                                                                                                               |
+| Endereço      | `cdn.tse.jus.br/estatistica/sead/odsele/detalhe_votacao_munzona/detalhe_votacao_munzona_<ANO>.zip` ("Detalhe da apuração por município e zona") |
+| Periodicidade | a cada eleição (anos pares); 1º turno                                                                                                           |
+| Território    | só Floriano (código TSE `10774`; código IBGE `2203909`)                                                                                         |
+| Licença       | **Creative Commons Atribuição** (Portal de Dados Abertos do TSE)                                                                                |
+| Execução      | automática, toda segunda-feira (GitHub Actions); lê cerca de 25 KB por eleição                                                                  |
+
+**Leitura.** De cada zip lemos só `detalhe_votacao_munzona_<ANO>_PI.csv` (Latin 1, `;`, texto
+entre aspas; ver o `leiame.pdf` do próprio zip), por pedidos de faixa (`pipeline/zip-remoto.ts`).
+Ficam as linhas de Floriano com eleição ordinária (`CD_TIPO_ELEICAO` = 2), 1º turno, sem voto em
+trânsito e do cargo de referência: prefeito (`CD_CARGO` 11) nas eleições municipais e governador
+(`CD_CARGO` 3) nas gerais. As zonas eleitorais (9 e, em vários anos, 61) são somadas.
+
+**Conferência.** Em cada zona, comparecimento + abstenções tem de ser igual aos aptos. Valores
+`-1` (`#NULO`) ou `-3` (`#NE`), zona repetida ou código de município com outro nome param a carga.
+Só a eleição do ano corrente pode faltar (ainda não aconteceu ou não foi publicada).
+
+| Indicador             | Cálculo (1º turno)                                 | Unidade   | Anos               |
+| --------------------- | -------------------------------------------------- | --------- | ------------------ |
+| `tse_eleitores_aptos` | soma de `QT_APTOS` das zonas                       | eleitores | 1994–2026 (bienal) |
+| `tse_abstencao`       | soma de `QT_ABSTENCOES` ÷ soma de `QT_APTOS` × 100 | %         | 1994–2026 (bienal) |
+
+Eixo **`participacao`** (aba "Participação", migração `20261225120000_eixo_participacao.sql`).
+Nada sobre candidatos ou partidos é lido nem gravado.
+
+## Anatel — acessos de internet fixa e celular (conectividade)
+
+| Campo         | Valor                                                                                                                       |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Código        | `anatel_acessos` (`pipeline/fontes/anatel-acessos.ts`)                                                                      |
+| Órgão         | Agência Nacional de Telecomunicações (Anatel), dados informados pelas prestadoras                                           |
+| Endereço      | `www.anatel.gov.br/dadosabertos/paineis_de_dados/acessos/` (`acessos_banda_larga_fixa.zip` e `acessos_telefonia_movel.zip`) |
+| Periodicidade | mensal; usamos a situação em **dezembro** de cada ano                                                                       |
+| Território    | só Floriano (`Código IBGE Município` = `2203909`)                                                                           |
+| Licença       | **Creative Commons Atribuição** (dados.gov.br)                                                                              |
+| Execução      | automática, toda segunda-feira (GitHub Actions); lê cerca de 130 MB e leva cerca de 1 min                                   |
+
+**Leitura por faixas.** Os zips têm 1,1 GB e 3,3 GB. `pipeline/zip-remoto.ts` lê o índice do zip
+e baixa só as entradas usadas, com o cabeçalho HTTP `Range` (aceita ZIP64):
+
+- banda larga fixa: todos os `Acessos_Banda_Larga_Fixa_*_Colunas.csv` (um mês por coluna,
+  `AAAA-MM`; a ordem das colunas muda entre arquivos, por isso cada uma é achada pelo nome);
+- celular: os `Acessos_Telefonia_Movel_AAAA_2S_Colunas.csv` de 2022 em diante (o 2º semestre tem
+  dezembro); o semestre em curso, ainda sem dezembro, é ignorado;
+- os totais nacionais `Acessos_Banda_Larga_Fixa_Total.csv`, `Acessos_Telefonia_Movel_Total.csv`
+  e `Acessos_Telefonia_Movel_Pre_Pos_Total.csv`.
+
+**Conferência.** Em cada dezembro, a soma de todas as linhas do país tem de bater com o total
+nacional publicado no mesmo zip; se não bater, a carga para. O total oficial de linhas de
+celular exclui chips de máquinas (`M2M`) e pontos de serviço (`PONTO_DE_SERVICO`): somamos só
+`VOZ+DADOS`, `DADOS` e `VOZ`, e um tipo de produto desconhecido também para a carga. Células
+vazias valem zero (a Anatel deixa em branco o que não existe).
+
+**Celular só desde 2022.** Em agosto de 2022 a contagem de Floriano cai de cerca de 266 mil para
+94 mil linhas; os números anteriores não são comparáveis.
+
+| Indicador                            | Cálculo (dezembro)                                    | Unidade | Anos      |
+| ------------------------------------ | ----------------------------------------------------- | ------- | --------- |
+| `anatel_banda_larga_acessos`         | soma dos acessos de banda larga fixa de Floriano      | acessos | 2007–2025 |
+| `anatel_banda_larga_fibra`           | acessos com `Meio de Acesso` = `Fibra` ÷ total × 100  | %       | 2007–2025 |
+| `anatel_banda_larga_alta_velocidade` | acessos na faixa `> 34Mbps` ÷ total × 100             | %       | 2007–2025 |
+| `anatel_celular_linhas`              | linhas `VOZ+DADOS`, `DADOS` e `VOZ` de Floriano       | linhas  | 2022–2025 |
+| `anatel_celular_5g`                  | linhas com `Tecnologia Geração` = `5G` ÷ linhas × 100 | %       | 2022–2025 |
+
+Eixo **`conectividade`** (aba "Conectividade", migração `20261224120000_eixo_conectividade.sql`).
+Não usamos o arquivo de densidades da Anatel: para Floriano ele tem meses zerados e anos
+faltando.
+
+## INPE — focos de queimada (meio ambiente)
+
+| Campo         | Valor                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------ |
+| Código        | `inpe_queimadas` (`pipeline/fontes/inpe-queimadas.ts`)                                           |
+| Órgão         | Instituto Nacional de Pesquisas Espaciais (INPE), Programa Queimadas                             |
+| Endereço      | `dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/` (CSV dentro de `.zip`)           |
+| Periodicidade | anual (o ano fechado sai no início do ano seguinte)                                              |
+| Território    | só Floriano (registros com `estado` PIAUÍ e `municipio` FLORIANO)                                |
+| Licença       | **sem licença escrita**; gratuitos para qualquer pessoa, com citação ABNT (perguntas frequentes) |
+| Execução      | automática, toda segunda-feira (GitHub Actions); baixa cerca de 15 MB                            |
+
+**Arquivos.** Um por ano, do satélite de referência (AQUA, sensor MODIS, desde julho de 2002; a
+série começa em 2003). Usa o arquivo do Piauí (`EstadosBr_sat_ref/PI/focos_br_pi_ref_AAAA.zip`)
+e, se ele não existe, o do Brasil (`Brasil_sat_ref/focos_br_ref_AAAA.zip`). Só anos completos:
+o ano anterior ao atual pode faltar (ainda não publicado); qualquer ano mais antigo que falte
+interrompe a carga. Colunas diferentes de `id_bdq,foco_id,lat,lon,data_pas,pais,estado,municipio,bioma`
+também interrompem.
+
+| Indicador             | Cálculo                                             | Unidade | Anos      |
+| --------------------- | --------------------------------------------------- | ------- | --------- |
+| `inpe_focos_queimada` | contagem dos registros de Floriano no arquivo anual | focos   | 2003–2025 |
+
+Eixo **`meio_ambiente`** (aba "Meio ambiente", migração `20261223120000_eixo_meio_ambiente.sql`).
+A `observacao` de cada valor diz de qual arquivo veio a contagem.
+
+## Ministério das Cidades — SINISA (saneamento)
+
+| Campo         | Valor                                                                                        |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| Código        | `sinisa` (`pipeline/fontes/sinisa.ts`)                                                       |
+| Órgão         | Ministério das Cidades (dados informados pela prestadora de água e esgoto e pela prefeitura) |
+| Endereço      | página "Resultados SINISA" do Ministério das Cidades (planilhas `.xlsx` dentro de `.zip`)    |
+| Periodicidade | anual (divulgação em dezembro do ano seguinte ao de referência)                              |
+| Território    | só Floriano (linha com código `2203909` em cada aba)                                         |
+| Licença       | **CC BY-ND 3.0** (licença do portal gov.br; as planilhas não indicam licença própria)        |
+| Execução      | manual, no computador, uma vez por ano: `npm run ingestao:sinisa` (baixa cerca de 50 MB)     |
+
+**Sem transformação.** Pela licença sem derivações, os valores são copiados como publicados,
+sem recalcular nem somar; só a representação binária do `.xlsx` é arredondada a 2 casas (ex.:
+`159.55000000000001` → `159.55`). Cada valor traz na `observacao` a sigla, o ano e a licença.
+Células "Não Calc." ou em branco → `indisponivel`, com o texto original na `observacao`.
+
+**Anos.** Floriano está nas planilhas de água e de esgoto de referência **2023** (prestadora
+AGESPISA), mas não nas de referência 2024. Resíduos sólidos: referência **2024** (a de 2023 só
+existe em `.rar`). Cada indicador é achado pela sigla na linha de códigos da aba, não pela
+posição da coluna.
+
+| Indicador                               | Sigla   | Planilha (aba)                       | Unidade                   | Ano  |
+| --------------------------------------- | ------- | ------------------------------------ | ------------------------- | ---- |
+| `sinisa_agua_populacao_atendida`        | IAG0001 | Água, Base Municipal (Atendimento)   | %                         | 2023 |
+| `sinisa_agua_populacao_urbana_atendida` | IAG0002 | Água, Base Municipal (Atendimento)   | %                         | 2023 |
+| `sinisa_agua_perdas`                    | IAG2013 | Água (Estruturais e Operacionais)    | %                         | 2023 |
+| `sinisa_agua_consumo_per_capita`        | IAG2006 | Água (Estruturais e Operacionais)    | litros por pessoa por dia | 2023 |
+| `sinisa_esgoto_populacao_atendida`      | IES0001 | Esgoto, Base Municipal (Atendimento) | %                         | 2023 |
+| `sinisa_esgoto_domicilios_rede`         | IES0004 | Esgoto (Atendimento)                 | %                         | 2023 |
+| `sinisa_esgoto_domicilios_tratamento`   | IES0007 | Esgoto (Atendimento)                 | %                         | 2023 |
+| `sinisa_esgoto_tratado_coletado`        | IES2004 | Esgoto (Estruturais e Operacionais)  | %                         | 2023 |
+| `sinisa_residuos_coleta_populacao`      | IRS0001 | Resíduos, indicadores municipais     | %                         | 2024 |
+| `sinisa_residuos_coleta_rural`          | IRS0003 | Resíduos, indicadores municipais     | %                         | 2024 |
+| `sinisa_residuos_coleta_seletiva`       | IRS0005 | Resíduos, indicadores municipais     | %                         | 2024 |
+| `sinisa_residuos_massa_per_capita`      | IRS1004 | Resíduos, indicadores municipais     | kg por pessoa por dia     | 2024 |
+| `sinisa_residuos_disposicao_inadequada` | IRS3002 | Resíduos, indicadores municipais     | %                         | 2024 |
+
+Todos no eixo **`saneamento`** (aba "Saneamento", migração `20261222120000_eixo_saneamento.sql`).
+As fórmulas oficiais de água e esgoto ficam no campo `formula` (da aba "Nota metodológica").
+Os números do Censo 2022 sobre água, esgoto e lixo por domicílio continuam na aba Contexto: são
+outra fonte, com outro método (declaração dos moradores).
 
 ## MDS — MI Social (Cadastro Único, Bolsa Família e CadSUAS)
 
