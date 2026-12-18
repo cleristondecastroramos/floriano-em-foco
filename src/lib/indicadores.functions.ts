@@ -17,6 +17,7 @@ import {
   esquemaItemIps,
   esquemaValorIps,
   esquemaCarga,
+  esquemaFicha,
   esquemaStatusFonte,
   esquemaValorNoMunicipio,
   esquemaValorSerie,
@@ -140,9 +141,28 @@ export const obterIndicador = createServerFn({ method: "GET" })
     ]);
     if (recente.error) falhaDeConsulta("o indicador", recente.error.message);
     if (serie.error) falhaDeConsulta("o indicador", serie.error.message);
+    const indicador = validar(esquemaIndicadorRecente.nullable(), recente.data, "o indicador");
+    // Ficha: fórmula do indicador e periodicidade e licença da fonte (tabelas com leitura pública).
+    let ficha = null;
+    if (indicador) {
+      const [def, fonte] = await Promise.all([
+        cliente.from("indicadores").select("formula").eq("codigo", codigo).maybeSingle(),
+        cliente
+          .from("fontes")
+          .select("periodicidade, licenca")
+          .eq("codigo", indicador.fonte_codigo)
+          .maybeSingle(),
+      ]);
+      if (def.error) falhaDeConsulta("o indicador", def.error.message);
+      if (fonte.error) falhaDeConsulta("o indicador", fonte.error.message);
+      if (def.data && fonte.data) {
+        ficha = validar(esquemaFicha, { ...def.data, ...fonte.data }, "o indicador");
+      }
+    }
     return {
-      indicador: validar(esquemaIndicadorRecente.nullable(), recente.data, "o indicador"),
+      indicador,
       serie: validar(z.array(esquemaValorSerie), serie.data, "o indicador"),
+      ficha,
     };
   });
 

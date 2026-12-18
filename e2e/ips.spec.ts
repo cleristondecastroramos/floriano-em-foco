@@ -11,7 +11,7 @@ test.describe("IPS Brasil", () => {
     expect((await request.get("/ips")).status()).toBe(404);
     expect((await request.get("/indicadores/ips_indice")).status()).toBe(404);
     expect(await (await request.get("/sitemap.xml")).text()).not.toContain("/ips");
-    await page.goto("/?eixo=contexto");
+    await page.goto("/temas/contexto");
     await expect(page.getByText(/Progresso Social/)).toHaveCount(0);
   });
 

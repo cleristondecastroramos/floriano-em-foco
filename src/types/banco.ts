@@ -131,6 +131,18 @@ export const esquemaItemIps = z.object({
 
 export const colunasItemIps = Object.keys(esquemaItemIps.shape).join(", ");
 
+/**
+ * Ficha do indicador: fórmula (public.indicadores) e periodicidade e licença da fonte
+ * (public.fontes). Lida pela página do indicador.
+ */
+export const esquemaFicha = z.object({
+  formula: z.string(),
+  periodicidade: z.string(),
+  licenca: z.string(),
+});
+
+export type FichaDoIndicador = z.infer<typeof esquemaFicha>;
+
 /** Linha de public.fontes (dados descritivos e licença), lida pela página "Sobre os dados". */
 export const esquemaFonte = z.object({
   codigo: z.string(),

@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Download, Info } from "lucide-react";
+import { Download, Info, X } from "lucide-react";
 
 import { CartaoIndicador } from "@/components/cartao-indicador";
 import { Dica } from "@/components/dica";
@@ -18,7 +18,7 @@ import {
 import { TabelaSerie } from "@/components/tabela-serie";
 import { SeloTema } from "@/components/tema";
 import { Trilha } from "@/components/trilha";
-import { ICONES_DOS_EIXOS, estiloDoEixo } from "@/lib/temas";
+import { ICONES_DOS_EIXOS, estiloDoEixo, slugDoEixo } from "@/lib/temas";
 import { Button } from "@/components/ui/button";
 import { eixos, indicadorQueryOptions, indicadoresQueryOptions } from "@/lib/indicadores";
 import { metaDaPagina } from "@/lib/site";
@@ -172,7 +172,7 @@ function GuiaVisual() {
         <Trilha
           passos={[
             { rotulo: "Início", to: "/" },
-            { rotulo: "Educação", to: "/", eixo: "educacao" },
+            { rotulo: "Educação", eixo: "educacao" },
             { rotulo: "Matrículas na educação básica" },
           ]}
         />
@@ -181,7 +181,7 @@ function GuiaVisual() {
             const Icone = ICONES_DOS_EIXOS[e.id];
             return (
               <li key={e.id} style={estiloDoEixo(e.id)}>
-                <Link to="/" search={{ eixo: e.id }} className="tema-cartao">
+                <Link to="/temas/$tema" params={{ tema: slugDoEixo(e.id) }} className="tema-cartao">
                   <Icone size={22} aria-hidden="true" />
                   <span className="tema-nome">{e.nome}</span>
                   <span className="tema-contagem">exemplo de cartão de tema</span>
@@ -189,6 +189,54 @@ function GuiaVisual() {
               </li>
             );
           })}
+        </ul>
+      </section>
+
+      <section aria-labelledby="g-pagina-indicador">
+        <h2 id="g-pagina-indicador">Página do indicador: período, ficha e comparação</h2>
+        <p>
+          O período fica na URL (<code>?de=2015&amp;ate=2020</code>); com recorte, o título do
+          gráfico volta a ser descritivo. Os chips da comparação têm botão de remover de 44 px.
+        </p>
+        <form className="filtro-periodo" onSubmit={(e) => e.preventDefault()}>
+          <fieldset>
+            <legend>Período</legend>
+            <label>
+              De
+              <select defaultValue="2015">
+                <option>2015</option>
+                <option>2020</option>
+              </select>
+            </label>
+            <label>
+              até
+              <select defaultValue="2020">
+                <option>2015</option>
+                <option>2020</option>
+              </select>
+            </label>
+          </fieldset>
+        </form>
+        <dl className="ficha">
+          <div>
+            <dt>Fórmula</dt>
+            <dd>exemplo de fórmula</dd>
+          </div>
+          <div>
+            <dt>Periodicidade na fonte</dt>
+            <dd>anual</dd>
+          </div>
+        </dl>
+        <ul className="comparar-escolhidos">
+          {eixos.slice(0, 2).map((e) => (
+            <li key={e.id} style={estiloDoEixo(e.id)}>
+              <span>Indicador de {e.nome.toLowerCase()}</span>
+              <button type="button" className="comparar-remover">
+                <X size={16} aria-hidden="true" />
+                <span className="sr-only">Remover indicador de {e.nome.toLowerCase()}</span>
+              </button>
+            </li>
+          ))}
         </ul>
       </section>
 

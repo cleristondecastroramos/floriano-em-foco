@@ -42,7 +42,7 @@ test("no celular, os temas ficam num menu que abre, fecha com Esc e fecha ao nav
 
   await botao.click();
   await temas.getByRole("link", { name: "Educação" }).click();
-  await expect(page).toHaveURL(/eixo=educacao/);
+  await expect(page).toHaveURL(/\/temas\/educacao$/);
   await expect(botao).toHaveAttribute("aria-expanded", "false");
   await expect(page.getByRole("heading", { level: 1, name: "Educação" })).toBeVisible();
   await botao.click();
@@ -56,7 +56,7 @@ test("no computador, os temas ficam visíveis no cabeçalho, sem botão de menu"
   page,
 }, info) => {
   test.skip(info.project.name === "celular", "só no computador");
-  await page.goto("/?eixo=saneamento");
+  await page.goto("/temas/saneamento");
   await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
   const temas = page.getByRole("navigation", { name: "Temas" });
   await expect(temas.getByRole("link")).toHaveCount(9);

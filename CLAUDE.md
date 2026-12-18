@@ -57,7 +57,8 @@ Ver `docs/qualidade.md` (Lighthouse, cabeçalhos de segurança, SEO).
 ```
 src/
   routes/                 páginas (file-based). __root.tsx = shell, cabeçalho, rodapé, erro e 404
-                          index (início: busca, destaques, temas, perguntas; com ?eixo=, página do tema), indicadores.$codigo (série, tabela, CSV),
+                          index (início: busca, destaques, temas, perguntas; ?eixo= redireciona), temas.$tema (resumo e principais),
+                          indicadores.$codigo (série com período na URL, ficha, tabela, CSV, citação), comparar,
                           mapa (Leaflet + tabela), glossario, fontes ("Sobre os dados"),
                           situacao (status das fontes), metodologia, privacidade,
                           sitemap[.]xml (rota de servidor), design (guia visual interno, noindex)
@@ -116,9 +117,14 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
 - Imports com alias `@/` (ex.: `@/lib/indicadores`).
 - Arquivos `*.server.ts` só rodam no servidor; `*.functions.ts` e rotas vão para o bundle do
   cliente — não importar código com segredos no topo desses arquivos.
-- Seleção de eixo fica no search param da URL (`?eixo=`), para links e recarregamentos. Destaques
+- O tema fica no endereço (`/temas/<tema>`; o antigo `?eixo=` redireciona), para links e recarregamentos. Destaques
   e perguntas da página inicial ficam em `src/lib/inicio.ts` (um destaque por tema, variação
   calculada por `regraVariacao`); páginas internas usam a trilha (`src/components/trilha.tsx`).
+  Cada tema tem página em `/temas/<tema>` (hífen no lugar de `_`, `slugDoEixo`); resumos e
+  indicadores principais dos temas ficam em `src/lib/temas.ts` (texto editorial, revisado pelo
+  mantenedor). Filtros ficam na URL: período do indicador (`?de=&ate=`) e comparação
+  (`/comparar?indicadores=a,b`, até quatro, cada um com o próprio gráfico). Busca global no
+  cabeçalho com Ctrl+K.
 - Eixos (tipo `public.eixo`): `saude`, `educacao`, `assistencia_social`, `economia`, `saneamento`, `meio_ambiente`,
   `conectividade`, `participacao` e `contexto`.
   Eixo novo exige migração (`alter type ... add value`), `pipeline/lote.ts`, `src/types/banco.ts`
@@ -169,7 +175,7 @@ O `.env` foi versionado até a Fase 1 (só URL e chave pública); o histórico n
   as views têm uma linha por território, inclusive bairros e área urbana/rural.
 - Arquivos com fim de linha LF (`.gitattributes`).
 
-## Critérios de design e de painel (redesenho, Fases 0 a 2)
+## Critérios de design e de painel (redesenho, Fases 0 a 3)
 
 **Direção escolhida: proposta A, "Caderno de dados"** (`docs/design/direcao-visual.md`).
 
