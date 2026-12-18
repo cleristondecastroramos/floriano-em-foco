@@ -7,9 +7,9 @@
 //     total (exceto intraorçamentárias) e das funções 10 Saúde, 12 Educação e 08 Assistência
 //     Social. Floriano tem dados de 2015 em diante.
 //   - RREO (Relatório Resumido da Execução Orçamentária) do 6º bimestre, Anexo 14
-//     (demonstrativo simplificado): percentuais aplicados em saúde (ASPS), em educação (MDE) e
-//     do FUNDEB na remuneração dos profissionais. Para Floriano, essas linhas só existem a
-//     partir de 2023; os anos anteriores ficam para as fontes próprias (SIOPS e SIOPE).
+//     (demonstrativo simplificado): percentual aplicado em saúde (ASPS). Para Floriano, essas
+//     linhas só existem a partir de 2023. Os mínimos da educação vêm do SIOPE
+//     (fontes/fnde-siope.ts, de 2008 em diante), para não haver dois números para a mesma coisa.
 // Valores em reais correntes, sem correção pela inflação.
 
 import { z } from "zod";
@@ -48,7 +48,7 @@ export const FONTE: Fonte = {
   licenca: LICENCA,
   periodicidade: "anual",
   descricao:
-    "Despesa do município por função (Declaração de Contas Anuais) e percentuais mínimos aplicados em saúde e educação (Relatório Resumido da Execução Orçamentária), informados pela prefeitura ao Tesouro Nacional.",
+    "Despesa do município por função (Declaração de Contas Anuais) e percentual mínimo aplicado em saúde (Relatório Resumido da Execução Orçamentária), informados pela prefeitura ao Tesouro Nacional.",
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -120,28 +120,6 @@ const MINIMOS = [
     descricao:
       "Parte da receita de impostos e transferências que a prefeitura aplicou em ações e serviços públicos de saúde. A lei exige pelo menos 15%.",
     ordem: 510,
-  },
-  {
-    prefixo: "MinimoAnualDasReceitasDeImpostosNaManutencaoEDesenvolvimentoDoEnsino",
-    codigo: "tesouro_minimo_educacao",
-    minimo: 25,
-    lei: "Constituição Federal, art. 212",
-    eixo: "educacao",
-    nome: "Receita de impostos aplicada em educação (mínimo de 25%)",
-    descricao:
-      "Parte da receita de impostos e transferências que a prefeitura aplicou na manutenção e no desenvolvimento do ensino. A Constituição exige pelo menos 25%.",
-    ordem: 510,
-  },
-  {
-    prefixo: "MinimoAnualDoFUNDEBNaRemuneracao",
-    codigo: "tesouro_fundeb_remuneracao",
-    minimo: 70,
-    lei: "Lei 14.113/2020, art. 26",
-    eixo: "educacao",
-    nome: "FUNDEB usado na remuneração dos profissionais da educação (mínimo de 70%)",
-    descricao:
-      "Parte dos recursos do FUNDEB usada para pagar os profissionais da educação básica. A lei exige pelo menos 70%.",
-    ordem: 520,
   },
 ] as const;
 
@@ -216,9 +194,9 @@ export function transformar(bruto: unknown): Lote {
         return achados[0]!.valor;
       };
       const aplicado = linha("% Aplicado Até o Bimestre");
-      // O mínimo exibido vem da lei. O campo do relatório só confere: em 2025 Floriano informou
-      // o mínimo da educação como 0,25 (fração) em vez de 25. Outro número interrompe a carga,
-      // porque pode indicar um mínimo maior fixado na Lei Orgânica do município.
+      // O mínimo exibido vem da lei. O campo do relatório só confere: o relatório às vezes traz o
+      // mínimo como fração (0,25 em vez de 25). Outro número interrompe a carga, porque pode
+      // indicar um mínimo maior fixado na Lei Orgânica do município.
       const informado = linha("% Mínimo a Aplicar no Exercício");
       if (informado !== m.minimo && informado !== m.minimo / 100) {
         throw new Error(
