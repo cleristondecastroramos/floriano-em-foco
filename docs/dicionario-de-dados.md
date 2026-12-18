@@ -353,17 +353,51 @@ Valores em reais correntes, sem correção pela inflação.
 **Mínimos legais** — RREO (Relatório Resumido da Execução Orçamentária) do 6º bimestre, Anexo 14
 (demonstrativo simplificado), coluna "% Aplicado Até o Bimestre"; o mínimo do ano ("% Mínimo a
 Aplicar no Exercício") vai na `observacao`. Para Floriano essas linhas só existem de **2023** em
-diante; os anexos completos de saúde (12) e educação (8) não estão no Siconfi para municípios
-(vêm do SIOPS e do SIOPE, a avaliar em outro PR).
+diante. Os mínimos da **educação** (25% em MDE e 70% do Fundeb) vêm do SIOPE (`fnde_siope`, de
+2008 em diante); os do Siconfi foram retirados pela migração
+`20261226120000_remove_minimos_educacao_siconfi.sql` para não haver dois números para a mesma
+coisa.
 
-| Indicador                    | Aba      | Conta (`cod_conta`, início)                                            | Mínimo |
-| ---------------------------- | -------- | ---------------------------------------------------------------------- | ------ |
-| `tesouro_minimo_saude`       | Saúde    | `AplicacaoTotalDasDespesasComAcoesEServicosPublicosDeSaude`            | 15%    |
-| `tesouro_minimo_educacao`    | Educação | `MinimoAnualDasReceitasDeImpostosNaManutencaoEDesenvolvimentoDoEnsino` | 25%    |
-| `tesouro_fundeb_remuneracao` | Educação | `MinimoAnualDoFUNDEBNaRemuneracao`                                     | 70%    |
+| Indicador              | Aba   | Conta (`cod_conta`, início)                                 | Mínimo |
+| ---------------------- | ----- | ----------------------------------------------------------- | ------ |
+| `tesouro_minimo_saude` | Saúde | `AplicacaoTotalDasDespesasComAcoesEServicosPublicosDeSaude` | 15%    |
 
 Exercício ainda não entregue vem vazio da API e não gera valor. Conta ausente ou repetida num
 exercício entregue interrompe a carga.
+
+## FNDE — SIOPE (aplicação mínima em educação)
+
+| Campo         | Valor                                                                                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Código        | `fnde_siope` (`pipeline/fontes/fnde-siope.ts`)                                                                                                     |
+| Órgão         | Fundo Nacional de Desenvolvimento da Educação (FNDE), a partir do que o município declara                                                          |
+| Endereço      | serviço OData `www.fnde.gov.br/olinda-ide/servico/DADOS_ABERTOS_SIOPE/versao/v1/odata`, função `Indicadores_Siope(Ano_Consulta, Num_Peri, Sig_UF)` |
+| Periodicidade | anual até 2016 (período 1); bimestral de 2017 em diante (usamos o 6º bimestre)                                                                     |
+| Território    | só Floriano (`COD_MUNI` = `220390`, código IBGE sem o dígito verificador)                                                                          |
+| Licença       | **Open Data Commons Open Database License (ODbL)** (dados.gov.br): citar o FNDE e manter a mesma licença em bases derivadas                        |
+| Execução      | automática, toda segunda-feira (GitHub Actions); uma consulta pequena por ano                                                                      |
+
+Os indicadores são os **calculados pelo FNDE**; não recalculamos nada. A consulta filtra no
+servidor o município e os indicadores `COD_EXIB` 1.1 e 1.2. Só entram anos fechados; o último ano
+pode faltar (ainda não declarado). Um ano antigo sem declaração fica **indisponível**.
+
+**Conferência.** O nome oficial do indicador tem de continuar o mesmo (ele ganhou referências a
+portarias ao longo dos anos, e o mínimo do Fundeb mudou de 60% para 70% em 2021); valor que não
+seja um número não negativo, linha de outro ano, período ou município param a carga. O nome
+oficial do ano fica na observação de cada valor.
+
+| Indicador                  | `COD_EXIB` | O que mede                                                             | Anos      |
+| -------------------------- | ---------- | ---------------------------------------------------------------------- | --------- |
+| `siope_mde`                | 1.1        | % das receitas de impostos e transferências aplicado em MDE (mín. 25%) | 2008–2025 |
+| `siope_fundeb_remuneracao` | 1.2        | % do Fundeb na remuneração (mín. 60% até 2020; 70% desde 2021)         | 2008–2025 |
+
+Eixo **`educacao`**. Muitos outros indicadores do SIOPE vêm como `0` onde o zero não faz sentido
+(por exemplo, despesa com pessoal), por isso só usamos esses dois.
+
+**SIOPS (saúde): adiado.** Em 18/12/2026 a API pública do SIOPS
+(`siops-consulta-publica-api.saude.gov.br`) estava sem documentação no ar, e o Fundo Nacional de
+Saúde só publicava receitas e despesas brutas, sem licença indicada. Entra quando houver fonte
+aberta documentada com os indicadores municipais.
 
 ## TSE — eleitores aptos e abstenção (participação)
 
