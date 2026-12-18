@@ -31,6 +31,10 @@ export const rotinas: Record<string, { como: string; prazoDias: number }> = {
     como: "automática, toda segunda-feira (a prefeitura entrega as contas do ano até abril e o relatório do 6º bimestre até janeiro)",
     prazoDias: 10,
   },
+  inpe_queimadas: {
+    como: "automática, toda segunda-feira (o INPE publica o ano fechado no início do ano seguinte)",
+    prazoDias: 10,
+  },
   ms_cnes_estabelecimentos: { como: "manual, uma vez por mês", prazoDias: 40 },
   sinisa: {
     como: "manual, quando o Ministério das Cidades divulga um novo ano do SINISA (uma vez por ano)",
