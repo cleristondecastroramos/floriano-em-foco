@@ -15,7 +15,9 @@ async function abrirMapa(page: Page, caminho = "/mapa") {
     return rota.fulfill({ status: 200, contentType: "image/png", body: pixel });
   });
   await page.goto(caminho);
-  await expect(page.locator(".leaflet-container path.leaflet-interactive").first()).toBeVisible();
+  await expect(
+    page.locator(".leaflet-container path.area-do-mapa").filter({ visible: true }).first(),
+  ).toBeVisible();
   return blocos;
 }
 
