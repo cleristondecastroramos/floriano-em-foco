@@ -69,6 +69,12 @@ export const glossario: Termo[] = [
       "Dia em que o valor foi gravado ou alterado neste site, a partir da fonte oficial. Não é o período a que o número se refere.",
   },
   {
+    id: "despesa-liquidada",
+    termo: "Despesa liquidada",
+    definicao:
+      "Gasto público já reconhecido: o serviço foi prestado ou o bem foi entregue, e a prefeitura confirmou que deve pagar. Pode ainda não ter sido pago. É a medida usada nos indicadores de gasto por área.",
+  },
+  {
     id: "educacao-basica",
     termo: "Educação básica",
     definicao:
@@ -79,6 +85,12 @@ export const glossario: Termo[] = [
     termo: "Estimativa de população",
     definicao:
       "Cálculo anual do IBGE do número de moradores de cada município nos anos em que não há censo. Por ser estimativa, pode diferir do número contado no censo seguinte.",
+  },
+  {
+    id: "fundeb",
+    termo: "FUNDEB",
+    definicao:
+      "Fundo que reúne parte dos impostos de estados e municípios, com complemento da União, e redistribui o dinheiro conforme o número de alunos da educação básica. Pelo menos 70% dele deve pagar os profissionais da educação.",
   },
   {
     id: "ideb",

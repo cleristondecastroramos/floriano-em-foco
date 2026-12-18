@@ -11,6 +11,10 @@ export const rotinas: Record<string, { como: string; prazoDias: number }> = {
     prazoDias: 400,
   },
   mds_misocial: { como: "automática, toda segunda-feira", prazoDias: 10 },
+  tesouro_siconfi: {
+    como: "automática, toda segunda-feira (a prefeitura entrega as contas do ano até abril e o relatório do 6º bimestre até janeiro)",
+    prazoDias: 10,
+  },
   ms_cnes_estabelecimentos: { como: "manual, uma vez por mês", prazoDias: 40 },
   inep_sinopse_educacao_basica: {
     como: "manual, quando o INEP publica uma nova Sinopse (uma vez por ano)",

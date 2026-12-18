@@ -1,0 +1,684 @@
+{
+  "dca": {
+    "2015": [
+      {
+        "exercicio": 2015,
+        "cod_ibge": 2203909,
+        "conta": "Despesas (Exceto Intraorçamentárias)",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 101259806.12
+      },
+      {
+        "exercicio": 2015,
+        "cod_ibge": 2203909,
+        "conta": "08 - Assistência Social",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 2151594.64
+      },
+      {
+        "exercicio": 2015,
+        "cod_ibge": 2203909,
+        "conta": "10 - Saúde",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 36209387.27
+      },
+      {
+        "exercicio": 2015,
+        "cod_ibge": 2203909,
+        "conta": "12 - Educação",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 29166395.88
+      }
+    ],
+    "2016": [
+      {
+        "exercicio": 2016,
+        "cod_ibge": 2203909,
+        "conta": "Despesas (Exceto Intraorçamentárias)",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 118699573.8
+      },
+      {
+        "exercicio": 2016,
+        "cod_ibge": 2203909,
+        "conta": "08 - Assistência Social",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 2555380.53
+      },
+      {
+        "exercicio": 2016,
+        "cod_ibge": 2203909,
+        "conta": "10 - Saúde",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 45236416.78
+      },
+      {
+        "exercicio": 2016,
+        "cod_ibge": 2203909,
+        "conta": "12 - Educação",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 35196145.63
+      }
+    ],
+    "2017": [
+      {
+        "exercicio": 2017,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Exceto Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 109703680.87
+      },
+      {
+        "exercicio": 2017,
+        "cod_ibge": 2203909,
+        "conta": "08 - Assistência Social",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 2018045.39
+      },
+      {
+        "exercicio": 2017,
+        "cod_ibge": 2203909,
+        "conta": "10 - Saúde",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 38050474.63
+      },
+      {
+        "exercicio": 2017,
+        "cod_ibge": 2203909,
+        "conta": "12 - Educação",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 36903312.93
+      }
+    ],
+    "2018": [
+      {
+        "exercicio": 2018,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Exceto Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 136670314.2
+      },
+      {
+        "exercicio": 2018,
+        "cod_ibge": 2203909,
+        "conta": "08 - Assistência Social",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 2694271.58
+      },
+      {
+        "exercicio": 2018,
+        "cod_ibge": 2203909,
+        "conta": "10 - Saúde",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 50674742.21
+      },
+      {
+        "exercicio": 2018,
+        "cod_ibge": 2203909,
+        "conta": "12 - Educação",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 41604408.46
+      }
+    ],
+    "2019": [
+      {
+        "exercicio": 2019,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Exceto Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 137519660.54
+      },
+      {
+        "exercicio": 2019,
+        "cod_ibge": 2203909,
+        "conta": "08 - Assistência Social",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 2805671.2
+      },
+      {
+        "exercicio": 2019,
+        "cod_ibge": 2203909,
+        "conta": "10 - Saúde",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 46078612.12
+      },
+      {
+        "exercicio": 2019,
+        "cod_ibge": 2203909,
+        "conta": "12 - Educação",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 39439253.93
+      },
+      {
+        "exercicio": 2019,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 4054445.67
+      }
+    ],
+    "2020": [
+      {
+        "exercicio": 2020,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Exceto Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 167272468.84
+      },
+      {
+        "exercicio": 2020,
+        "cod_ibge": 2203909,
+        "conta": "08 - Assistência Social",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 3655060.61
+      },
+      {
+        "exercicio": 2020,
+        "cod_ibge": 2203909,
+        "conta": "10 - Saúde",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 64801648.41
+      },
+      {
+        "exercicio": 2020,
+        "cod_ibge": 2203909,
+        "conta": "12 - Educação",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 40677969
+      },
+      {
+        "exercicio": 2020,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 5176830.44
+      }
+    ],
+    "2021": [
+      {
+        "exercicio": 2021,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Exceto Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 180862823.16
+      },
+      {
+        "exercicio": 2021,
+        "cod_ibge": 2203909,
+        "conta": "08 - Assistência Social",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 3164671.87
+      },
+      {
+        "exercicio": 2021,
+        "cod_ibge": 2203909,
+        "conta": "10 - Saúde",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 66889681.8
+      },
+      {
+        "exercicio": 2021,
+        "cod_ibge": 2203909,
+        "conta": "12 - Educação",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 39188079.72
+      },
+      {
+        "exercicio": 2021,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 6993956.22
+      }
+    ],
+    "2022": [
+      {
+        "exercicio": 2022,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Exceto Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 214268399.37
+      },
+      {
+        "exercicio": 2022,
+        "cod_ibge": 2203909,
+        "conta": "08 - Assistência Social",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 3947559.61
+      },
+      {
+        "exercicio": 2022,
+        "cod_ibge": 2203909,
+        "conta": "10 - Saúde",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 75024378.11
+      },
+      {
+        "exercicio": 2022,
+        "cod_ibge": 2203909,
+        "conta": "12 - Educação",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 59768854.53
+      },
+      {
+        "exercicio": 2022,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 10726547.72
+      }
+    ],
+    "2023": [
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Exceto Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 264273174.75
+      },
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "08 - Assistência Social",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 4777339.72
+      },
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "10 - Saúde",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 88460095.38
+      },
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "12 - Educação",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 70509539.45
+      },
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 14203336.37
+      }
+    ],
+    "2024": [
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Exceto Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 296232092.09
+      },
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "08 - Assistência Social",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 5162438.28
+      },
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "10 - Saúde",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 97589499.52
+      },
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "12 - Educação",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 79124402.81
+      },
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 15309117.34
+      }
+    ],
+    "2025": [
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Exceto Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 316493098.12
+      },
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "08 - Assistência Social",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 4502102.14
+      },
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "10 - Saúde",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 109717627.76
+      },
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "12 - Educação",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 96066259.56
+      },
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "Despesas Intraorçamentárias",
+        "cod_conta": "TotalDespesas",
+        "coluna": "Despesas Liquidadas",
+        "valor": 11872293.56
+      }
+    ],
+    "2026": []
+  },
+  "rreo": {
+    "2023": [
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo Anual de <18% / 25%> das Receitas de Impostos na Manutenção e Desenvolvimento do Ensino",
+        "cod_conta": "MinimoAnualDasReceitasDeImpostosNaManutencaoEDesenvolvimentoDoEnsinoDemonstrativoSimplificado",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 25
+      },
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo Anual de <18% / 25%> das Receitas de Impostos na Manutenção e Desenvolvimento do Ensino",
+        "cod_conta": "MinimoAnualDasReceitasDeImpostosNaManutencaoEDesenvolvimentoDoEnsinoDemonstrativoSimplificado",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 30.27
+      },
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo Anual de 70% do FUNDEB na Remuneração dos Profissionais da Educação Básica",
+        "cod_conta": "MinimoAnualDoFUNDEBNaRemuneracaoDoMagisterioComEducacaoInfantilEnsinoFundamentalEMedioDemonstrativoSimplificado",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 70
+      },
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo Anual de 70% do FUNDEB na Remuneração dos Profissionais da Educação Básica",
+        "cod_conta": "MinimoAnualDoFUNDEBNaRemuneracaoDoMagisterioComEducacaoInfantilEnsinoFundamentalEMedioDemonstrativoSimplificado",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 96.18
+      },
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "Percentual de 50% da Complementação da União ao FUNDEB (VAAT) na Educação Infantil",
+        "cod_conta": "ComplementacaoDaUniaoAoFUNDEBEducacaoInfantil",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 50
+      },
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "Percentual de 50% da Complementação da União ao FUNDEB (VAAT) na Educação Infantil",
+        "cod_conta": "ComplementacaoDaUniaoAoFUNDEBEducacaoInfantil",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 78.33
+      },
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo de 15% da Complementação da União ao FUNDEB (VAAT) em Despesas de Capital",
+        "cod_conta": "ComplementacaoDaUniaoAoFUNDEBEmDespesasDeCapital",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 15
+      },
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo de 15% da Complementação da União ao FUNDEB (VAAT) em Despesas de Capital",
+        "cod_conta": "ComplementacaoDaUniaoAoFUNDEBEmDespesasDeCapital",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 16.29
+      },
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "Despesas com Ações e Serviços Públicos de Saúde Executadas com Recursos de Impostos",
+        "cod_conta": "AplicacaoTotalDasDespesasComAcoesEServicosPublicosDeSaude",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 15
+      },
+      {
+        "exercicio": 2023,
+        "cod_ibge": 2203909,
+        "conta": "Despesas com Ações e Serviços Públicos de Saúde Executadas com Recursos de Impostos",
+        "cod_conta": "AplicacaoTotalDasDespesasComAcoesEServicosPublicosDeSaude",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 18.6
+      }
+    ],
+    "2024": [
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo Anual de <18% / 25%> das Receitas de Impostos na Manutenção e Desenvolvimento do Ensino",
+        "cod_conta": "MinimoAnualDasReceitasDeImpostosNaManutencaoEDesenvolvimentoDoEnsinoDemonstrativoSimplificado",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 25
+      },
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo Anual de <18% / 25%> das Receitas de Impostos na Manutenção e Desenvolvimento do Ensino",
+        "cod_conta": "MinimoAnualDasReceitasDeImpostosNaManutencaoEDesenvolvimentoDoEnsinoDemonstrativoSimplificado",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 26.63
+      },
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo Anual de 70% do FUNDEB na Remuneração dos Profissionais da Educação Básica",
+        "cod_conta": "MinimoAnualDoFUNDEBNaRemuneracaoDoMagisterioComEducacaoInfantilEnsinoFundamentalEMedioDemonstrativoSimplificado",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 70
+      },
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo Anual de 70% do FUNDEB na Remuneração dos Profissionais da Educação Básica",
+        "cod_conta": "MinimoAnualDoFUNDEBNaRemuneracaoDoMagisterioComEducacaoInfantilEnsinoFundamentalEMedioDemonstrativoSimplificado",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 93.53
+      },
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "Percentual de 50% da Complementação da União ao FUNDEB (VAAT) na Educação Infantil",
+        "cod_conta": "ComplementacaoDaUniaoAoFUNDEBEducacaoInfantil",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 52.65
+      },
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "Percentual de 50% da Complementação da União ao FUNDEB (VAAT) na Educação Infantil",
+        "cod_conta": "ComplementacaoDaUniaoAoFUNDEBEducacaoInfantil",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 57.96
+      },
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo de 15% da Complementação da União ao FUNDEB (VAAT) em Despesas de Capital",
+        "cod_conta": "ComplementacaoDaUniaoAoFUNDEBEmDespesasDeCapital",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 15
+      },
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo de 15% da Complementação da União ao FUNDEB (VAAT) em Despesas de Capital",
+        "cod_conta": "ComplementacaoDaUniaoAoFUNDEBEmDespesasDeCapital",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 17.63
+      },
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "Despesas com Ações e Serviços Públicos de Saúde Executadas com Recursos de Impostos",
+        "cod_conta": "AplicacaoTotalDasDespesasComAcoesEServicosPublicosDeSaude",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 15
+      },
+      {
+        "exercicio": 2024,
+        "cod_ibge": 2203909,
+        "conta": "Despesas com Ações e Serviços Públicos de Saúde Executadas com Recursos de Impostos",
+        "cod_conta": "AplicacaoTotalDasDespesasComAcoesEServicosPublicosDeSaude",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 18.8
+      }
+    ],
+    "2025": [
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo Anual de <18% / 25%> das Receitas de Impostos na Manutenção e Desenvolvimento do Ensino",
+        "cod_conta": "MinimoAnualDasReceitasDeImpostosNaManutencaoEDesenvolvimentoDoEnsinoDemonstrativoSimplificado",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 0.25
+      },
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo Anual de <18% / 25%> das Receitas de Impostos na Manutenção e Desenvolvimento do Ensino",
+        "cod_conta": "MinimoAnualDasReceitasDeImpostosNaManutencaoEDesenvolvimentoDoEnsinoDemonstrativoSimplificado",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 26.26
+      },
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo Anual de 70% do FUNDEB na Remuneração dos Profissionais da Educação Básica",
+        "cod_conta": "MinimoAnualDoFUNDEBNaRemuneracaoDoMagisterioComEducacaoInfantilEnsinoFundamentalEMedioDemonstrativoSimplificado",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 70
+      },
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo Anual de 70% do FUNDEB na Remuneração dos Profissionais da Educação Básica",
+        "cod_conta": "MinimoAnualDoFUNDEBNaRemuneracaoDoMagisterioComEducacaoInfantilEnsinoFundamentalEMedioDemonstrativoSimplificado",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 86.38
+      },
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "Percentual da Complementação da União ao FUNDEB (VAAT) na Educação Infantil (Indicador IEI)",
+        "cod_conta": "ComplementacaoDaUniaoAoFUNDEBEducacaoInfantil",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 50
+      },
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "Percentual da Complementação da União ao FUNDEB (VAAT) na Educação Infantil (Indicador IEI)",
+        "cod_conta": "ComplementacaoDaUniaoAoFUNDEBEducacaoInfantil",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 57.75
+      },
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo de 15% da Complementação da União ao FUNDEB (VAAT) em Despesas de Capital",
+        "cod_conta": "ComplementacaoDaUniaoAoFUNDEBEmDespesasDeCapital",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 15
+      },
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "Mínimo de 15% da Complementação da União ao FUNDEB (VAAT) em Despesas de Capital",
+        "cod_conta": "ComplementacaoDaUniaoAoFUNDEBEmDespesasDeCapital",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 25.25
+      },
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "Despesas com Ações e Serviços Públicos de Saúde Executadas com Recursos de Impostos",
+        "cod_conta": "AplicacaoTotalDasDespesasComAcoesEServicosPublicosDeSaude",
+        "coluna": "% Mínimo a Aplicar no Exercício",
+        "valor": 15
+      },
+      {
+        "exercicio": 2025,
+        "cod_ibge": 2203909,
+        "conta": "Despesas com Ações e Serviços Públicos de Saúde Executadas com Recursos de Impostos",
+        "cod_conta": "AplicacaoTotalDasDespesasComAcoesEServicosPublicosDeSaude",
+        "coluna": "% Aplicado Até o Bimestre",
+        "valor": 20.4
+      }
+    ],
+    "2026": []
+  }
+}

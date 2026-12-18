@@ -6,14 +6,14 @@ vez em que aparecem.
 
 ## Peças do sistema
 
-| Peça                | Para que serve                                   | Onde fica                                           |
-| ------------------- | ------------------------------------------------ | --------------------------------------------------- |
-| Site                | páginas públicas                                 | Vercel (plano Hobby), `floriano-em-foco.vercel.app` |
-| Banco de dados      | números, fontes e registro das cargas            | Lovable Cloud (Postgres/Supabase)                   |
-| Código              | site, ingestão, testes e documentação            | GitHub, `cleristondecastroramos/floriano-em-foco`   |
-| Ingestão automática | IBGE e MDS, toda segunda-feira às 6h de Brasília | GitHub Actions, workflow "Ingestão de dados"        |
-| Ingestão manual     | CNES (mensal) e INEP (anual)                     | computador do mantenedor (`npm run ingestao:cnes`)  |
-| Medição de acessos  | quantas vezes cada página foi vista, sem cookies | GoatCounter, `cleriston.goatcounter.com`            |
+| Peça                | Para que serve                                                      | Onde fica                                           |
+| ------------------- | ------------------------------------------------------------------- | --------------------------------------------------- |
+| Site                | páginas públicas                                                    | Vercel (plano Hobby), `floriano-em-foco.vercel.app` |
+| Banco de dados      | números, fontes e registro das cargas                               | Lovable Cloud (Postgres/Supabase)                   |
+| Código              | site, ingestão, testes e documentação                               | GitHub, `cleristondecastroramos/floriano-em-foco`   |
+| Ingestão automática | IBGE, MDS e Tesouro (Siconfi), toda segunda-feira às 6h de Brasília | GitHub Actions, workflow "Ingestão de dados"        |
+| Ingestão manual     | CNES (mensal) e INEP (anual)                                        | computador do mantenedor (`npm run ingestao:cnes`)  |
+| Medição de acessos  | quantas vezes cada página foi vista, sem cookies                    | GoatCounter, `cleriston.goatcounter.com`            |
 
 "Carga" é uma execução da ingestão para uma fonte: baixa os números oficiais, confere e grava.
 Cada carga fica registrada no banco, com data e resultado.
@@ -121,7 +121,7 @@ Existem dois tokens, cada um com um registro em `interno.tokens_ingestao`:
 ## Cuidados com as contas
 
 - **GitHub:** o agendamento é desligado pelo próprio GitHub depois de 60 dias sem atividade no
-  repositório. Se a `/situacao` mostrar IBGE e MDS atrasados, reative o workflow na aba _Actions_.
+  repositório. Se a `/situacao` mostrar IBGE, MDS e Tesouro atrasados, reative o workflow na aba _Actions_.
 - **Vercel (Hobby):** uso não comercial. Fique atento aos avisos de limite por e-mail.
 - **Lovable Cloud:** acompanhe o uso no painel do projeto; o banco é pequeno (menos de mil valores
   por fonte), mas cada carga e cada visita usam recursos.
