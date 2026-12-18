@@ -46,7 +46,15 @@ export const esquemaTerritorio = z.object({
 
 export const esquemaIndicador = z.object({
   codigo: codigoSlug,
-  eixo: z.enum(["saude", "educacao", "assistencia_social", "economia", "saneamento", "contexto"]),
+  eixo: z.enum([
+    "saude",
+    "educacao",
+    "assistencia_social",
+    "economia",
+    "saneamento",
+    "meio_ambiente",
+    "contexto",
+  ]),
   nome: z.string().min(1),
   descricao: z.string().min(1),
   unidade: z.string().min(1),
